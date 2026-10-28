@@ -41,9 +41,13 @@ public final class PBMEffects {
     public static final RegistryObject<MobEffect> MARKED = EFFECTS.register("marked_debuff", MarkedDebuff::new);
     public static final RegistryObject<MobEffect> CHAINED = EFFECTS.register("chained_debuff", ChainedDebuff::new);
     public static final RegistryObject<MobEffect> FROZEN = EFFECTS.register("frozen_debuff", FrozenDebuff::new);
+    public static final RegistryObject<MobEffect> FRAGILITY = EFFECTS.register("fragility_debuff", com.rave.projectbabylonmaterials.effect.FragilityDebuff::new);
+    public static final RegistryObject<MobEffect> FROST_SHOCK = EFFECTS.register("frost_shock_debuff", com.rave.projectbabylonmaterials.effect.FrostShockDebuff::new);
     public static final RegistryObject<MobEffect> BRIMSTONE_FLAMES = EFFECTS.register("brimstone_flames_debuff", BrimstoneFlamesDebuff::new);
     public static final RegistryObject<MobEffect> BRIMSTONE_FIRE = EFFECTS.register("brimstone_fire_debuff", BrimstoneFireDebuff::new);
     public static final RegistryObject<MobEffect> CONCUSSED = EFFECTS.register("concussed_debuff", ConcussedDebuff::new);
+    public static final RegistryObject<MobEffect> MAGIC_BRAND = EFFECTS.register("magic_brand_debuff", com.rave.projectbabylonmaterials.effect.MagicBrandDebuff::new);
+    public static final RegistryObject<MobEffect> MAGICAL_EXHAUSTION = EFFECTS.register("magical_exhaustion_debuff", com.rave.projectbabylonmaterials.effect.MagicalExhaustionDebuff::new);
     public static final RegistryObject<MobEffect> EXHAUSTED = EFFECTS.register("exhausted_debuff", ExhaustedDebuff::new);
     public static final RegistryObject<MobEffect> PHYSICAL_RESISTANCE = EFFECTS.register("physical_resistance_buff", PhysicalResistanceEffect::new);
     public static final RegistryObject<MobEffect> MAGICAL_RESISTANCE = EFFECTS.register("magical_resistance_buff", MagicalResistanceEffect::new);

@@ -283,13 +283,13 @@ final class PhotonAmbientEffects {
             double riseSpeed = 0.075D + (0.03D * layerProgress);
             float size = (float) Mth.lerp(layerProgress, 0.44D, 0.2D);
             int color = (i & 1) == 0 ? 0xFFFFC95A : 0xFFFF6A1E;
-            ResourceLocation flameTexture = (i & 1) == 0 ? FIRE_TEXTURE_1 : FIRE_TEXTURE_2;
+            ResourceLocation flameTexture = fireParticle(i + entity.tickCount);
             createTrailEmitterNoBloom(flameTexture, size, 10, color, inwardX, riseSpeed, inwardZ, (i & 1) == 0 ? 22.0F : -22.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, toVector(position), IDENTITY_ROTATION, UNIT_SCALE);
 
             if ((i % 3) != 1) {
                 Vec3 smokePos = origin.add(-cos * (layerRadius * 0.58F), layerHeight * 0.85F, -sin * (layerRadius * 0.58F));
-                createTrailEmitterNoBloom((i % 4 == 0) ? SMOKE_TEXTURE_1 : SMOKE_TEXTURE_2, size * 0.85F, 12, 0xFF252525, inwardX * 0.65D, 0.035D, inwardZ * 0.65D, (i & 1) == 0 ? 12.0F : -12.0F)
+                createTrailEmitterNoBloom(smokeParticle(i + entity.tickCount), size * 0.85F, 12, 0xFF252525, inwardX * 0.65D, 0.035D, inwardZ * 0.65D, (i & 1) == 0 ? 12.0F : -12.0F)
                         .emmit(effect, toVector(smokePos), IDENTITY_ROTATION, UNIT_SCALE);
             }
         }
@@ -303,7 +303,7 @@ final class PhotonAmbientEffects {
             double ribbonY = origin.y + (height * (0.18D + (0.16D * ribbon)));
             double tangentX = -Math.sin(ribbonAngle) * 0.085D;
             double tangentZ = Math.cos(ribbonAngle) * 0.085D;
-            ResourceLocation ribbonTexture = (ribbon & 1) == 0 ? FIRE_TEXTURE_1 : FIRE_TEXTURE_2;
+            ResourceLocation ribbonTexture = fireParticle(ribbon + entity.tickCount);
             int ribbonColor = (ribbon & 1) == 0 ? 0xFFFFE08A : 0xFFFFA040;
             createTrailEmitterNoBloom(ribbonTexture,
                     0.34F + (progress * 0.08F),
@@ -367,13 +367,13 @@ final class PhotonAmbientEffects {
             double lowerSpeed = 0.12D + ((i & 1) == 0 ? 0.02D : 0.0D);
             double upperSpeed = 0.085D + ((i % 3) * 0.01D);
 
-            createTrailEmitter(SNOW_TEXTURE, 0.48F, 16, 0xC8D8F4FF, cos * lowerSpeed, 0.012D, sin * lowerSpeed, (i & 1) == 0 ? 18.0F : -18.0F)
+            createTrailEmitter(snowParticle(i + entity.tickCount), 0.48F, 16, 0xC8D8F4FF, cos * lowerSpeed, 0.012D, sin * lowerSpeed, (i & 1) == 0 ? 18.0F : -18.0F)
                     .emmit(effect, new Vector3f((float) origin.x, (float) baseY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.55F, 1.0F, 1.55F));
-            createTrailEmitter(SNOWFLAKE_TEXTURE, 0.28F, 14, 0xE8FFFFFF, cos * upperSpeed, 0.018D, sin * upperSpeed, (i & 1) == 0 ? 24.0F : -24.0F)
+            createTrailEmitter(snowflakeParticle(i + entity.tickCount), 0.28F, 14, 0xE8FFFFFF, cos * upperSpeed, 0.018D, sin * upperSpeed, (i & 1) == 0 ? 24.0F : -24.0F)
                     .emmit(effect, new Vector3f((float) origin.x, (float) upperY, (float) origin.z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(SNOW_TEXTURE, 0.62F, 18, 0xB8E8F7FF, 0.0D, 0.01D, 0.0D, 10.0F)
+        createTrailEmitter(snowParticle(entity.tickCount), 0.62F, 18, 0xB8E8F7FF, 0.0D, 0.01D, 0.0D, 10.0F)
                 .emmit(effect, new Vector3f((float) origin.x, (float) baseY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.8F, 1.0F, 1.8F));
     }
 
@@ -403,14 +403,14 @@ final class PhotonAmbientEffects {
             double tangentX = -Math.sin(angle) * 0.018D;
             double tangentZ = Math.cos(angle) * 0.018D;
             double rise = 0.03D + ((i % 3) * 0.008D);
-            ResourceLocation texture = (i % 4 == 0) ? HOLY_TEXTURE : HEAL_TEXTURE;
+            ResourceLocation texture = (i % 4 == 0) ? holyParticle(i + entity.tickCount) : healParticle(i + entity.tickCount);
             int color = (i % 4 == 0) ? 0xFFFFFFFF : 0xFFFFF1C8;
             float size = (i % 4 == 0) ? 0.18F : 0.22F;
             createTrailEmitter(texture, size, 18, color, tangentX, rise, tangentZ, (i & 1) == 0 ? 14.0F : -14.0F)
                     .emmit(effect, new Vector3f((float) x, (float) y, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(HEAL_TEXTURE, 0.26F, 20, 0xFFFFF1C8, 0.0D, 0.04D, 0.0D, 10.0F)
+        createTrailEmitter(healParticle(entity.tickCount), 0.26F, 20, 0xFFFFF1C8, 0.0D, 0.04D, 0.0D, 10.0F)
                 .emmit(effect, new Vector3f((float) centerX, (float) midY, (float) centerZ), IDENTITY_ROTATION, new Vector3f(1.1F, 1.0F, 1.1F));
     }
     public static void spawnBlessingAbsorptionPulse(Entity entity) {
@@ -438,7 +438,7 @@ final class PhotonAmbientEffects {
             double tangentX = -Math.sin(angle) * 0.02D;
             double tangentZ = Math.cos(angle) * 0.02D;
             double rise = 0.028D + ((i % 3) * 0.008D);
-            ResourceLocation texture = (i % 4 == 0) ? HOLY_TEXTURE : ABSORPTION_TEXTURE;
+            ResourceLocation texture = (i % 4 == 0) ? holyParticle(i + entity.tickCount) : ABSORPTION_TEXTURE;
             int color = (i % 4 == 0) ? 0xFFFFFFFF : 0xFFFFD977;
             float size = (i % 4 == 0) ? 0.2F : 0.24F;
             createTrailEmitter(texture, size, 20, color, tangentX, rise, tangentZ, (i & 1) == 0 ? 16.0F : -16.0F)
@@ -475,7 +475,7 @@ final class PhotonAmbientEffects {
         double centerY = entity.getY();
         double centerZ = entity.getZ();
         spawnAbsorptionShieldRing(effect, centerX, centerY + (height * 0.24F), centerZ, lowerRadius, baseAngle, 5, size, 14, goldColor, ABSORPTION_TEXTURE, 0.02D, 0.004D, 16.0F);
-        spawnAbsorptionShieldRing(effect, centerX, centerY + (height * 0.54F), centerZ, radius, baseAngle + 0.7F, 6, size * 1.08F, 16, holyColor, HOLY_TEXTURE, 0.024D, 0.008D, -18.0F);
+        spawnAbsorptionShieldRing(effect, centerX, centerY + (height * 0.54F), centerZ, radius, baseAngle + 0.7F, 6, size * 1.08F, 16, holyColor, HOLY_MEDIUM_TEXTURE, 0.024D, 0.008D, -18.0F);
         spawnAbsorptionShieldRing(effect, centerX, centerY + (height * 0.82F), centerZ, upperRadius, baseAngle + 1.35F, 5, size * 0.94F, 14, goldColor, ABSORPTION_TEXTURE, 0.018D, 0.012D, 20.0F);
         createTrailEmitter(ABSORPTION_TEXTURE, size * 1.8F, 12, withAlpha(0xFFFFE7A6, Mth.clamp((int) (56.0F + (clampedProgress * 56.0F)), 0, 255)), 0.0D, 0.012D, 0.0D, 12.0F)
                 .emmit(effect, new Vector3f((float) centerX, (float) (centerY + (height * 0.5F)), (float) centerZ), IDENTITY_ROTATION, new Vector3f(1.15F + (clampedProgress * 0.2F), 1.0F, 1.15F + (clampedProgress * 0.2F)));
@@ -622,7 +622,7 @@ final class PhotonAmbientEffects {
             double vz = cos * tangentSpeed;
             float startRoll = angle * Mth.RAD_TO_DEG;
             float spin = ((i & 1) == 0) ? rollPerTick : -rollPerTick;
-            createTrailEmitter(texture, size, lifetime, color, vx, riseSpeed, vz, spin, startRoll)
+            createTrailEmitter(texture == HOLY_MEDIUM_TEXTURE ? holyParticle(i) : texture, size, lifetime, color, vx, riseSpeed, vz, spin, startRoll)
                     .emmit(effect, new Vector3f((float) x, (float) centerY, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
         }
     }
@@ -642,7 +642,7 @@ final class PhotonAmbientEffects {
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
             double outerSpeed = 0.085D + ((i & 1) == 0 ? 0.012D : 0.0D);
-            createTrailEmitter((i % 4 == 0) ? HEAL_TEXTURE : HOLY_TEXTURE, 0.24F, 18, (i % 4 == 0) ? 0xFFFFF1C8 : 0xFFFFFFFF,
+            createTrailEmitter((i % 4 == 0) ? healParticle(i + entity.tickCount) : holyParticle(i + entity.tickCount), 0.24F, 18, (i % 4 == 0) ? 0xFFFFF1C8 : 0xFFFFFFFF,
                     cos * outerSpeed, -0.008D, sin * outerSpeed, (i & 1) == 0 ? 20.0F : -20.0F)
                     .emmit(effect, new Vector3f((float) origin.x, (float) groundY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.45F, 1.0F, 1.45F));
         }
@@ -652,12 +652,12 @@ final class PhotonAmbientEffects {
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
             double innerSpeed = 0.055D + ((i % 3) * 0.005D);
-            createTrailEmitter((i % 3 == 0) ? HEAL_TEXTURE : HOLY_TEXTURE, 0.18F, 18, (i % 3 == 0) ? 0xFFFFF1C8 : 0xFFFFFFFF,
+            createTrailEmitter((i % 3 == 0) ? healParticle(i + entity.tickCount) : holyParticle(i + entity.tickCount), 0.18F, 18, (i % 3 == 0) ? 0xFFFFF1C8 : 0xFFFFFFFF,
                     cos * innerSpeed, -0.03D, sin * innerSpeed, (i & 1) == 0 ? 16.0F : -16.0F)
                     .emmit(effect, new Vector3f((float) origin.x, (float) torsoY, (float) origin.z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(HOLY_TEXTURE, 0.34F, 16, 0xFFFFFFFF, 0.0D, -0.022D, 0.0D, 18.0F)
+        createTrailEmitter(holyParticle(entity.tickCount), 0.34F, 16, 0xFFFFFFFF, 0.0D, -0.022D, 0.0D, 18.0F)
                 .emmit(effect, new Vector3f((float) origin.x, (float) torsoY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.15F, 1.0F, 1.15F));
     }
 
@@ -677,7 +677,7 @@ final class PhotonAmbientEffects {
             double sin = Math.sin(angle);
             double outerSpeed = 0.13D + ((i & 1) == 0 ? 0.02D : 0.0D);
             double innerSpeed = 0.08D + ((i % 3) * 0.008D);
-            ResourceLocation texture = (i % 4 == 0) ? HEAL_TEXTURE : HOLY_TEXTURE;
+            ResourceLocation texture = (i % 4 == 0) ? healParticle(i + entity.tickCount) : holyParticle(i + entity.tickCount);
             int color = (i % 4 == 0) ? 0xFFFFF1C8 : 0xFFFFFFFF;
 
             createTrailEmitter(texture, 0.28F, 16, color, cos * outerSpeed, 0.004D, sin * outerSpeed, (i & 1) == 0 ? 24.0F : -24.0F)
@@ -686,9 +686,9 @@ final class PhotonAmbientEffects {
                     .emmit(effect, new Vector3f((float) origin.x, (float) torsoY, (float) origin.z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(HOLY_TEXTURE, 0.42F, 14, 0xFFFFFFFF, 0.0D, -0.02D, 0.0D, 18.0F)
+        createTrailEmitter(holyParticle(entity.tickCount), 0.42F, 14, 0xFFFFFFFF, 0.0D, -0.02D, 0.0D, 18.0F)
                 .emmit(effect, new Vector3f((float) origin.x, (float) torsoY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.35F, 1.0F, 1.35F));
-        createTrailEmitter(HEAL_TEXTURE, 0.5F, 16, 0xFFFFF1C8, 0.0D, 0.008D, 0.0D, -14.0F)
+        createTrailEmitter(healParticle(entity.tickCount), 0.5F, 16, 0xFFFFF1C8, 0.0D, 0.008D, 0.0D, -14.0F)
                 .emmit(effect, new Vector3f((float) origin.x, (float) groundY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.9F, 1.0F, 1.9F));
     }
 

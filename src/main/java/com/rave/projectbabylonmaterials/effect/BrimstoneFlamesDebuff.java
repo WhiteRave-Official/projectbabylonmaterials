@@ -35,7 +35,8 @@ public class BrimstoneFlamesDebuff extends MobEffect {
             return;
         }
 
-        event.setAmount(event.getAmount() * (1.0F + FIRE_DAMAGE_BONUS));
+        int level = Math.max(1, event.getEntity().getEffect(PBMEffects.BRIMSTONE_FLAMES.get()).getAmplifier() + 1);
+        event.setAmount(event.getAmount() * (1.0F + FIRE_DAMAGE_BONUS * level));
     }
 }
 

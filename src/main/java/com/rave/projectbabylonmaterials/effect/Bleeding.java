@@ -57,6 +57,18 @@ public final class Bleeding {
         return value > 0 ? value : 100;
     }
 
+    public static void recordTransferred(LivingEntity target, LivingEntity owner) {
+        var effect = target.getEffect(PBMEffects.BLEED_DEBUFF.get());
+        if (effect == null || target.level().isClientSide()) return;
+        var event = new BleedApplyingEvent(target, owner, 1, effect.getDuration(), effect.getAmplifier());
+        MinecraftForge.EVENT_BUS.post(event);
+        var record = new BleedOwnerData(owner.getUUID(), owner.level().dimension().location().toString(), owner instanceof Player,
+                power(owner, SPELL_POWER), power(owner, BLOOD_POWER));
+        BleedOwnerData.recordApplication(target.getPersistentData(), record, true);
+        target.getPersistentData().putInt(INTERVAL, event.interval());
+        MinecraftForge.EVENT_BUS.post(new BleedAppliedEvent(target, owner, effect));
+    }
+
     public static void clearSchedule(LivingEntity target) { target.getPersistentData().remove(INTERVAL); }
 
     public static void tick(LivingEntity target, int amplifier) {

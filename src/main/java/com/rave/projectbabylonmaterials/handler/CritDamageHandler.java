@@ -1,5 +1,6 @@
 package com.rave.projectbabylonmaterials.handler;
 
+import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.init.PBAttributes;
 import com.rave.projectbabylonmaterials.init.PBMEffects;
 import com.rave.projectbabylonmaterials.network.PBNetwork;
@@ -46,12 +47,19 @@ public final class CritDamageHandler {
             return;
         }
 
-        float finalDamage = (float) (event.getAmount() * (1.0D + critDamage));
+        float originalDamage = event.getAmount();
+        float finalDamage = (float) (originalDamage * (1.0D + critDamage));
         if (event.getEntity().hasEffect(PBMEffects.CRIT_RESISTANCE.get())) {
             finalDamage *= CRIT_RESISTANCE_MULTIPLIER;
         }
 
         event.setAmount(finalDamage);
+        if (ProjectBabylonMaterials.LOGGER.isDebugEnabled()) {
+            ProjectBabylonMaterials.LOGGER.debug("CRITICAL_DAMAGE tick={} source={} hit={} attacker={} target={} direct={} before={} chance={} bonus={} after={}",
+                    attacker.level().getGameTime(), event.getSource().getMsgId(), System.identityHashCode(event.getSource()),
+                    attacker.getId(), event.getEntity().getId(), event.getSource().getDirectEntity(),
+                    originalDamage, critChance, critDamage, finalDamage);
+        }
         markCriticalHit(attacker, event.getEntity(), finalDamage);
         spawnCritFeedback(event.getEntity(), attacker);
     }

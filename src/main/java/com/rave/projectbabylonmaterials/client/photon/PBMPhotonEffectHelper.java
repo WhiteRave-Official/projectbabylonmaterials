@@ -15,6 +15,25 @@ public final class PBMPhotonEffectHelper {
     private PBMPhotonEffectHelper() {
     }
 
+    public static void spawnManaStep(ClientLevel level, Vec3 from, Vec3 to) { ManaStepPhotonEffects.spawn(level, from, to); }
+    public static void spawnSchoolFire(ClientLevel level, int kind, Vec3 from, Vec3 to, float radius, int lifetime) {
+        SchoolFirePhotonEffects.spawn(level, kind, from, to, radius, lifetime);
+    }
+    public static void spawnSchoolIce(ClientLevel level, int kind, Vec3 center, float radius, int lifetime) {
+        SchoolIcePhotonEffects.spawn(level, kind, center, radius, lifetime);
+    }
+    public static void spawnIceSpearLaunch(ClientLevel level, Vec3 center, Vec3 movement) { IceSpearPhotonEffects.launch(level, center, movement); }
+    public static void spawnIceSpearFlight(Entity entity, Vec3 movement) { IceSpearPhotonEffects.flight(entity, movement); }
+    public static void spawnBengalFireFlight(Entity entity, float scale) { BengalFirePhotonEffects.flight(entity, scale); }
+    public static void updateFirePuddle(ClientLevel level, java.util.UUID id, Vec3 center, float radius, int lifetime) {
+        FirePuddlePhotonEffects.refresh(level, id, center, radius, lifetime);
+    }
+    public static void spawnFireVolleyOrbit(Entity entity, Vec3 center, int slot) { FireVolleyPhotonEffects.orbit(entity, center, slot); }
+    public static void spawnFireVolleyFlight(Entity entity) { FireVolleyPhotonEffects.flight(entity); }
+    public static void spawnFireStormSeal(Entity entity, Vec3 center, Vec3 direction, float scale) {
+        FireStormPhotonEffects.seal(entity, center, direction, scale);
+    }
+
     public static void startArclightAwakening(Entity entity) { PhotonPersistentEffects.startArclightAwakening(entity); }
     public static void burstArclightAwakening(Entity entity) { PhotonPersistentEffects.burstArclightAwakening(entity); }
     public static void stopArclightAwakening(Entity entity) { PhotonPersistentEffects.stopArclightAwakening(entity); }
@@ -26,6 +45,8 @@ public final class PBMPhotonEffectHelper {
     public static void startFireStormCast(Entity entity) { PhotonPersistentEffects.startFireStormCast(entity); }
     public static void burstFireStormCast(Entity entity) { PhotonPersistentEffects.burstFireStormCast(entity); }
     public static void stopFireStormCast(Entity entity) { PhotonPersistentEffects.stopFireStormCast(entity); }
+    public static void startWandSpellBarrier(Entity entity) { PhotonPersistentEffects.startWandSpellBarrier(entity); }
+    public static void stopWandSpellBarrier(Entity entity) { PhotonPersistentEffects.stopWandSpellBarrier(entity); }
     public static void startMagicalVeil(Entity entity) { PhotonPersistentEffects.startMagicalVeil(entity); }
     public static void stopMagicalVeil(Entity entity) { PhotonPersistentEffects.stopMagicalVeil(entity); }
     public static void startBastionFrostAura(Entity entity, float radiusBlocks) { PhotonPersistentEffects.startBastionFrostAura(entity, radiusBlocks); }
@@ -91,6 +112,11 @@ public final class PBMPhotonEffectHelper {
     public static void spawnLightBreachPreparation(Entity caster, int age) {
         LightBreachPhotonEffects.preparation(caster, age);
     }
+
+    public static void spawnEternalSplitCharge(Entity owner) { EternalSplitPhotonEffects.spawn(owner, false); }
+    public static void spawnEternalSplitBurst(Entity owner) { EternalSplitPhotonEffects.spawn(owner, true); }
+
+    public static void spawnHeavyStep(Entity owner) { HeavyStepPhotonEffects.spawn(owner); }
 
     public static LightBreachColumnVisual createLightBreachColumn(Entity controller, Vec3 base,
                                                                  float radius, float height) {

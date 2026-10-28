@@ -44,6 +44,8 @@ final class PhotonPersistentEffects {
     private static final Map<Integer, OrbitState> ACTIVE_ARCLIGHT_AWAKENINGS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_GLACIER_CASTS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_FIRE_STORM_CASTS = new ConcurrentHashMap<>();
+    private static final Map<Integer, OrbitState> ACTIVE_WAND_SPELL_BARRIERS = new ConcurrentHashMap<>();
+    private static ClientLevel wandBarrierLevel;
     private static final Map<Integer, OrbitState> ACTIVE_MAGICAL_VEILS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_BASTION_FROST_AURAS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_BASTION_RULE_AURAS = new ConcurrentHashMap<>();
@@ -144,6 +146,16 @@ final class PhotonPersistentEffects {
         }
 
         ACTIVE_FIRE_STORM_CASTS.remove(entity.getId());
+    }
+
+    public static void startWandSpellBarrier(Entity entity) {
+        if (!(entity.level() instanceof ClientLevel level) || !entity.isAlive()) return;
+        if (wandBarrierLevel != level) { ACTIVE_WAND_SPELL_BARRIERS.clear(); wandBarrierLevel = level; }
+        ACTIVE_WAND_SPELL_BARRIERS.put(entity.getId(), new OrbitState(entity.getId()));
+    }
+
+    public static void stopWandSpellBarrier(Entity entity) {
+        if (entity != null) ACTIVE_WAND_SPELL_BARRIERS.remove(entity.getId());
     }
 
     public static void startMagicalVeil(Entity entity) {
@@ -253,6 +265,7 @@ final class PhotonPersistentEffects {
         }
 
         ClientLevel level = minecraft.level;
+        if (wandBarrierLevel != level) { ACTIVE_WAND_SPELL_BARRIERS.clear(); wandBarrierLevel = level; }
         if (level == null) {
             ACTIVE_DRAGON_DESCEND_CASTS.clear();
             ACTIVE_ARCLIGHT_AWAKENINGS.clear();
@@ -316,6 +329,17 @@ final class PhotonPersistentEffects {
             if (!ShadowFormClientState.isConcealed(entity) && shouldRenderPersistentEffect(entity, state.tick)) {
                 spawnFireStormCastOrbit(effect, entity, state.tick);
             }
+            state.tick++;
+        }
+
+        for (OrbitState state : ACTIVE_WAND_SPELL_BARRIERS.values()) {
+            Entity entity = level.getEntity(state.entityId);
+            if (entity == null || !entity.isAlive()) {
+                ACTIVE_WAND_SPELL_BARRIERS.remove(state.entityId);
+                continue;
+            }
+            if (!ShadowFormClientState.isConcealed(entity) && shouldRenderPersistentEffect(entity, state.tick))
+                spawnMagicalVeilOrbit(effect, entity, state.tick);
             state.tick++;
         }
 
@@ -411,7 +435,7 @@ final class PhotonPersistentEffects {
             double sin = Math.sin(angle);
             double x = entity.getX() + cos * radius;
             double z = entity.getZ() + sin * radius;
-            createTrailEmitterNoBloom(SNOWFLAKE_TEXTURE, 0.22F, 18, 0xFFEAF9FF, -sin * 0.012D, 0.008D, cos * 0.012D, (i & 1) == 0 ? 10.0F : -10.0F, angle * Mth.RAD_TO_DEG)
+            createTrailEmitterNoBloom(snowflakeParticle(i + tick), 0.22F, 18, 0xFFEAF9FF, -sin * 0.012D, 0.008D, cos * 0.012D, (i & 1) == 0 ? 10.0F : -10.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) groundY, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
@@ -421,7 +445,7 @@ final class PhotonPersistentEffects {
             double sin = Math.sin(angle);
             double x = entity.getX() + cos * (radius * 0.62D);
             double z = entity.getZ() + sin * (radius * 0.62D);
-            createTrailEmitterNoBloom(SNOW_TEXTURE, 0.3F, 16, 0xFFCDEEFF, -cos * 0.006D, 0.016D, -sin * 0.006D, (i & 1) == 0 ? 8.0F : -8.0F, -angle * Mth.RAD_TO_DEG)
+            createTrailEmitterNoBloom(snowParticle(i + tick), 0.3F, 16, 0xFFCDEEFF, -cos * 0.006D, 0.016D, -sin * 0.006D, (i & 1) == 0 ? 8.0F : -8.0F, -angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) (groundY + 0.18D), (float) z), IDENTITY_ROTATION, new Vector3f(1.15F, 1.0F, 1.15F));
         }
     }
@@ -444,18 +468,18 @@ final class PhotonPersistentEffects {
             double tangentX = -sin * 0.035D;
             double tangentZ = cos * 0.035D;
             double rise = 0.045D + (i % 4) * 0.012D;
-            ResourceLocation flame = (i & 1) == 0 ? FIRE_TEXTURE_1 : FIRE_TEXTURE_2;
+            ResourceLocation flame = fireParticle(i + tick);
             int color = (i & 1) == 0 ? 0xFFFFC85A : 0xFFFF5A1E;
             createTrailEmitterNoBloom(flame, 0.28F, 13, color, tangentX, rise, tangentZ, (i & 1) == 0 ? 24.0F : -24.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) (baseY + height), (float) z), IDENTITY_ROTATION, UNIT_SCALE);
 
             if ((i % 3) == 0) {
-                createTrailEmitterNoBloom(SMOKE_TEXTURE_1, 0.24F, 18, 0xFF242424, tangentX * 0.55D, rise * 0.55D, tangentZ * 0.55D, 10.0F)
+                createTrailEmitterNoBloom(smokeParticle(i + tick), 0.24F, 18, 0xFF242424, tangentX * 0.55D, rise * 0.55D, tangentZ * 0.55D, 10.0F)
                         .emmit(effect, new Vector3f((float) x, (float) (baseY + height + 0.06D), (float) z), IDENTITY_ROTATION, UNIT_SCALE);
             }
         }
 
-        createTrailEmitterNoBloom(FIRE_TEXTURE_1, 0.38F, 12, 0xFFFFE08A, 0.0D, 0.04D, 0.0D, 28.0F)
+        createTrailEmitterNoBloom(fireParticle(tick), 0.38F, 12, 0xFFFFE08A, 0.0D, 0.04D, 0.0D, 28.0F)
                 .emmit(effect, new Vector3f((float) entity.getX(), (float) (baseY + 0.22D), (float) entity.getZ()), IDENTITY_ROTATION, new Vector3f(1.35F, 1.0F, 1.35F));
     }
     private static void spawnBastionFrostAura(StaticLevelEffect effect, Entity entity, int tick, float radiusBlocks) {
@@ -471,7 +495,7 @@ final class PhotonPersistentEffects {
             double radius = outerRadius + (((i & 1) == 0 ? 0.18D : -0.06D) * outerScale);
             double x = entity.getX() + (cos * radius);
             double z = entity.getZ() + (sin * radius);
-            createTrailEmitter(SNOWFLAKE_TEXTURE, 0.24F, 14, 0xFFE8F6FF, -sin * 0.02D, 0.012D, cos * 0.02D, (i & 1) == 0 ? 16.0F : -16.0F, angle * Mth.RAD_TO_DEG)
+            createTrailEmitter(snowflakeParticle(i + tick), 0.24F, 14, 0xFFE8F6FF, -sin * 0.02D, 0.012D, cos * 0.02D, (i & 1) == 0 ? 16.0F : -16.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) baseY, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
@@ -481,7 +505,7 @@ final class PhotonPersistentEffects {
             double sin = Math.sin(angle);
             double x = entity.getX() + (cos * innerRadius);
             double z = entity.getZ() + (sin * innerRadius);
-            createTrailEmitter(SNOW_TEXTURE, 0.32F, 12, 0xFFBFE8FF, -cos * 0.012D, 0.02D, -sin * 0.012D, (i & 1) == 0 ? 10.0F : -10.0F, -angle * Mth.RAD_TO_DEG)
+            createTrailEmitter(snowParticle(i + tick), 0.32F, 12, 0xFFBFE8FF, -cos * 0.012D, 0.02D, -sin * 0.012D, (i & 1) == 0 ? 10.0F : -10.0F, -angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) (baseY + 0.36D), (float) z), IDENTITY_ROTATION, new Vector3f(1.25F, 1.0F, 1.25F));
         }
     }
@@ -521,7 +545,7 @@ final class PhotonPersistentEffects {
             float angle = baseAngle + ((Mth.TWO_PI / photonCount(9)) * i);
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
-            createTrailEmitter(HOLY_TEXTURE, 0.28F, 15, 0xFFFFF6D8, -sin * 0.018D, 0.014D, cos * 0.018D, (i & 1) == 0 ? 14.0F : -14.0F, angle * Mth.RAD_TO_DEG)
+            createTrailEmitter(holyParticle(i + tick), 0.28F, 15, 0xFFFFF6D8, -sin * 0.018D, 0.014D, cos * 0.018D, (i & 1) == 0 ? 14.0F : -14.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) (entity.getX() + (cos * outerRadius)), (float) groundY, (float) (entity.getZ() + (sin * outerRadius))), IDENTITY_ROTATION, new Vector3f(1.18F, 1.0F, 1.18F));
         }
 
@@ -529,7 +553,7 @@ final class PhotonPersistentEffects {
             float angle = -baseAngle * 0.72F + ((Mth.TWO_PI / photonCount(6)) * i);
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
-            createTrailEmitter(HEAL_TEXTURE, 0.24F, 13, 0xFFE9FFE6, -cos * 0.01D, 0.03D, -sin * 0.01D, (i & 1) == 0 ? 10.0F : -10.0F, -angle * Mth.RAD_TO_DEG)
+            createTrailEmitter(healParticle(i + tick), 0.24F, 13, 0xFFE9FFE6, -cos * 0.01D, 0.03D, -sin * 0.01D, (i & 1) == 0 ? 10.0F : -10.0F, -angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) (entity.getX() + (cos * middleRadius)), (float) (groundY + 0.18D), (float) (entity.getZ() + (sin * middleRadius))), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
@@ -537,7 +561,7 @@ final class PhotonPersistentEffects {
             float angle = baseAngle * 1.35F + ((Mth.TWO_PI / photonCount(4)) * i);
             double cos = Math.cos(angle);
             double sin = Math.sin(angle);
-            createTrailEmitter(HOLY_TEXTURE, 0.34F, 12, 0xFFFFFFFF, -sin * 0.012D, 0.018D, cos * 0.012D, (i & 1) == 0 ? 12.0F : -12.0F, angle * Mth.RAD_TO_DEG)
+            createTrailEmitter(holyParticle(i + tick), 0.34F, 12, 0xFFFFFFFF, -sin * 0.012D, 0.018D, cos * 0.012D, (i & 1) == 0 ? 12.0F : -12.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) (entity.getX() + (cos * innerRadius)), (float) chestY, (float) (entity.getZ() + (sin * innerRadius))), IDENTITY_ROTATION, UNIT_SCALE);
         }
     }
@@ -649,12 +673,12 @@ final class PhotonPersistentEffects {
             double vy = 0.075D + (0.02D * (1.0D - progress));
             float size = (float) Mth.lerp(progress, 0.24D, 0.1D);
             int color = (i & 1) == 0 ? 0xE8FFFFFF : 0xC8D8F4FF;
-            ResourceLocation texture = (i % 3 == 0) ? SNOW_TEXTURE : SNOWFLAKE_TEXTURE;
+            ResourceLocation texture = (i % 3 == 0) ? snowParticle(i + tick) : snowflakeParticle(i + tick);
             createTrailEmitter(texture, size, 12, color, vx, vy, vz, (i & 1) == 0 ? 22.0F : -22.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) y, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(SNOW_TEXTURE, 0.38F, 10, 0x90D8F4FF, 0.0D, 0.1D, 0.0D, 16.0F)
+        createTrailEmitter(snowParticle(tick), 0.38F, 10, 0x90D8F4FF, 0.0D, 0.1D, 0.0D, 16.0F)
                 .emmit(effect, new Vector3f((float) baseX, (float) topY, (float) baseZ), IDENTITY_ROTATION, new Vector3f(1.15F, 1.0F, 1.15F));
     }
 
@@ -678,13 +702,13 @@ final class PhotonPersistentEffects {
             double vz = -sin * 0.04D;
             double vy = 0.075D + (0.03D * (1.0D - progress));
             float size = (float) Mth.lerp(progress, 0.28D, 0.12D);
-            ResourceLocation texture = (i & 1) == 0 ? FIRE_TEXTURE_1 : FIRE_TEXTURE_2;
+            ResourceLocation texture = fireParticle(i + tick);
             int color = (i & 1) == 0 ? 0xFFFFC95A : 0xFFFF6A1E;
             createTrailEmitterNoBloom(texture, size, 10, color, vx, vy, vz, (i & 1) == 0 ? 24.0F : -24.0F, angle * Mth.RAD_TO_DEG)
                     .emmit(effect, new Vector3f((float) x, (float) y, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
 
             if ((i % 3) == 0) {
-                createTrailEmitterNoBloom((i & 1) == 0 ? SMOKE_TEXTURE_1 : SMOKE_TEXTURE_2, size * 0.95F, 12, 0xFF262626, vx * 0.6D, 0.025D, vz * 0.6D, (i & 1) == 0 ? 14.0F : -14.0F)
+                createTrailEmitterNoBloom(smokeParticle(i + tick), size * 0.95F, 12, 0xFF262626, vx * 0.6D, 0.025D, vz * 0.6D, (i & 1) == 0 ? 14.0F : -14.0F)
                         .emmit(effect, new Vector3f((float) x, (float) y, (float) z), IDENTITY_ROTATION, UNIT_SCALE);
             }
         }
@@ -728,7 +752,7 @@ final class PhotonPersistentEffects {
             double sin = Math.sin(angle);
             double outerSpeed = 0.12D + ((i & 1) == 0 ? 0.03D : 0.0D);
             double innerSpeed = 0.08D + ((i % 3) * 0.01D);
-            ResourceLocation fireTexture = (i & 1) == 0 ? FIRE_TEXTURE_1 : FIRE_TEXTURE_2;
+            ResourceLocation fireTexture = fireParticle(i + entity.tickCount);
             int fireColor = (i & 1) == 0 ? 0xFFFFC95A : 0xFFFF6A1E;
 
             createTrailEmitterNoBloom(fireTexture, 0.28F, 14, fireColor, cos * outerSpeed, 0.01D, sin * outerSpeed, (i & 1) == 0 ? 26.0F : -26.0F)
@@ -737,12 +761,12 @@ final class PhotonPersistentEffects {
                     .emmit(effect, new Vector3f((float) origin.x, (float) torsoY, (float) origin.z), IDENTITY_ROTATION, UNIT_SCALE);
 
             if ((i % 3) == 0) {
-                createTrailEmitterNoBloom((i & 1) == 0 ? SMOKE_TEXTURE_1 : SMOKE_TEXTURE_2, 0.22F, 15, 0xFF242424, cos * (outerSpeed * 0.75D), 0.015D, sin * (outerSpeed * 0.75D), (i & 1) == 0 ? 12.0F : -12.0F)
+                createTrailEmitterNoBloom(smokeParticle(i + entity.tickCount), 0.22F, 15, 0xFF242424, cos * (outerSpeed * 0.75D), 0.015D, sin * (outerSpeed * 0.75D), (i & 1) == 0 ? 12.0F : -12.0F)
                         .emmit(effect, new Vector3f((float) origin.x, (float) groundY, (float) origin.z), IDENTITY_ROTATION, UNIT_SCALE);
             }
         }
 
-        createTrailEmitterNoBloom(FIRE_TEXTURE_1, 0.42F, 12, 0xFFFFE08A, 0.0D, 0.04D, 0.0D, 18.0F)
+        createTrailEmitterNoBloom(fireParticle(entity.tickCount), 0.42F, 12, 0xFFFFE08A, 0.0D, 0.04D, 0.0D, 18.0F)
                 .emmit(effect, new Vector3f((float) origin.x, (float) torsoY, (float) origin.z), IDENTITY_ROTATION, new Vector3f(1.35F, 1.0F, 1.35F));
     }
 

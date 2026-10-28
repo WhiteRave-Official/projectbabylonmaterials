@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.rave.projectbabylonmaterials.config.PBMClientConfig;
 import com.rave.projectbabylonmaterials.config.PBMServerConfig;
 import com.rave.projectbabylonmaterials.handler.CritDamageHandler;
+import com.rave.projectbabylonmaterials.handler.IssSpellBalanceEvents;
 import com.rave.projectbabylonmaterials.handler.LifestealHandler;
 import com.rave.projectbabylonmaterials.handler.LivingEntityHealthHandler;
 import com.rave.projectbabylonmaterials.handler.PlayerHealthHandler;
@@ -22,6 +23,7 @@ import com.rave.projectbabylonmaterials.setbonus.ArmorSetBonusManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -54,5 +56,6 @@ public class ProjectBabylonMaterials {
         forgeBus.register(LivingEntityHealthHandler.class);
         forgeBus.register(PlayerHealthHandler.class);
         forgeBus.register(VanillaEnchantmentRebalanceHandler.class);
+        if (ModList.get().isLoaded("irons_spellbooks")) forgeBus.register(IssSpellBalanceEvents.class);
     }
 }

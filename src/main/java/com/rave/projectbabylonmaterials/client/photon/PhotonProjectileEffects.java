@@ -177,11 +177,11 @@ final class PhotonProjectileEffects {
         Vec3 spiralOffset = right.scale(Math.cos(angle) * 0.1D).add(up.scale(Math.sin(angle) * 0.1D));
         Vec3 oppositeOffset = spiralOffset.scale(-1.0D);
 
-        createTrailEmitter(HOLY_TEXTURE, 0.24F, 12, 0xFFFFFFFF, 0.0D, 0.005D, 0.0D, 20.0F)
+        createTrailEmitter(holyParticle(projectile.tickCount), 0.24F, 12, 0xFFFFFFFF, 0.0D, 0.005D, 0.0D, 20.0F)
                 .emmit(effect, toVector(center.add(spiralOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(HEAL_TEXTURE, 0.2F, 10, 0xFFFFF1C8, 0.0D, 0.01D, 0.0D, -18.0F)
+        createTrailEmitter(healParticle(projectile.tickCount), 0.2F, 10, 0xFFFFF1C8, 0.0D, 0.01D, 0.0D, -18.0F)
                 .emmit(effect, toVector(center.add(oppositeOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(HOLY_TEXTURE, 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.0D, 0.0D, 26.0F)
+        createTrailEmitter(holyParticle(projectile.tickCount + 3), 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.0D, 0.0D, 26.0F)
                 .emmit(effect, toVector(center), IDENTITY_ROTATION, UNIT_SCALE);
     }
 
@@ -201,13 +201,13 @@ final class PhotonProjectileEffects {
             double vx = Math.cos(angle) * speed;
             double vz = Math.sin(angle) * speed;
             double vy = 0.02D + ((i % 2) * 0.008D);
-            ResourceLocation texture = (i % 3 == 0) ? HEAL_TEXTURE : HOLY_TEXTURE;
+            ResourceLocation texture = (i % 3 == 0) ? healParticle(i + projectile.tickCount) : holyParticle(i + projectile.tickCount);
             int color = (i % 3 == 0) ? 0xFFFFF1C8 : 0xFFFFFFFF;
             createTrailEmitter(texture, 0.22F, 12, color, vx, vy, vz, (i & 1) == 0 ? 26.0F : -26.0F)
                     .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(HOLY_TEXTURE, 0.3F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 32.0F)
+        createTrailEmitter(holyParticle(projectile.tickCount), 0.3F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 32.0F)
                 .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, new Vector3f(1.25F, 1.0F, 1.25F));
     }
 
@@ -234,11 +234,11 @@ final class PhotonProjectileEffects {
         Vec3 spiralOffset = right.scale(Math.cos(angle) * 0.12D).add(up.scale(Math.sin(angle) * 0.12D));
         Vec3 oppositeOffset = spiralOffset.scale(-1.0D);
 
-        createTrailEmitter(SNOWFLAKE_TEXTURE, 0.22F, 12, 0xFFFFFFFF, 0.0D, 0.01D, 0.0D, 22.0F)
+        createTrailEmitter(snowflakeParticle(projectile.tickCount), 0.22F, 12, 0xFFFFFFFF, 0.0D, 0.01D, 0.0D, 22.0F)
                 .emmit(effect, toVector(center.add(spiralOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(SNOW_TEXTURE, 0.2F, 11, 0xFFD8F4FF, 0.0D, 0.0D, 0.0D, -18.0F)
+        createTrailEmitter(snowParticle(projectile.tickCount), 0.2F, 11, 0xFFD8F4FF, 0.0D, 0.0D, 0.0D, -18.0F)
                 .emmit(effect, toVector(center.add(oppositeOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(SNOWFLAKE_TEXTURE, 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.004D, 0.0D, 28.0F)
+        createTrailEmitter(snowflakeParticle(projectile.tickCount + 3), 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.004D, 0.0D, 28.0F)
                 .emmit(effect, toVector(center), IDENTITY_ROTATION, UNIT_SCALE);
     }
 
@@ -258,13 +258,13 @@ final class PhotonProjectileEffects {
             double vx = Math.cos(angle) * speed;
             double vz = Math.sin(angle) * speed;
             double vy = 0.015D + ((i % 3) * 0.008D);
-            ResourceLocation texture = (i % 2 == 0) ? SNOWFLAKE_TEXTURE : SNOW_TEXTURE;
+            ResourceLocation texture = (i % 2 == 0) ? snowflakeParticle(i + projectile.tickCount) : snowParticle(i + projectile.tickCount);
             int color = (i % 2 == 0) ? 0xFFFFFFFF : 0xFFD8F4FF;
             createTrailEmitter(texture, 0.22F, 12, color, vx, vy, vz, (i & 1) == 0 ? 24.0F : -24.0F)
                     .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(SNOWFLAKE_TEXTURE, 0.3F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 30.0F)
+        createTrailEmitter(snowflakeParticle(projectile.tickCount), 0.3F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 30.0F)
                 .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, new Vector3f(1.25F, 1.0F, 1.25F));
     }
 
@@ -291,13 +291,13 @@ final class PhotonProjectileEffects {
         Vec3 flameOffset = right.scale(Math.cos(angle) * 0.14D).add(up.scale(Math.sin(angle) * 0.14D));
         Vec3 smokeOffset = flameOffset.scale(-0.75D);
 
-        createTrailEmitter(FIRE_TEXTURE_1, 0.24F, 11, 0xFFFFC95A, 0.0D, 0.012D, 0.0D, 20.0F)
+        createTrailEmitter(fireParticle(projectile.tickCount), 0.24F, 11, 0xFFFFC95A, 0.0D, 0.012D, 0.0D, 20.0F)
                 .emmit(effect, toVector(center.add(flameOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(FIRE_TEXTURE_2, 0.2F, 10, 0xFFFF6A1E, 0.0D, 0.016D, 0.0D, -18.0F)
+        createTrailEmitter(fireParticle(projectile.tickCount + 3), 0.2F, 10, 0xFFFF6A1E, 0.0D, 0.016D, 0.0D, -18.0F)
                 .emmit(effect, toVector(center), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(SMOKE_TEXTURE_1, 0.22F, 13, 0xFF1C1C1C, 0.0D, 0.004D, 0.0D, 12.0F)
+        createTrailEmitter(smokeParticle(projectile.tickCount), 0.22F, 13, 0xFF1C1C1C, 0.0D, 0.004D, 0.0D, 12.0F)
                 .emmit(effect, toVector(center.add(smokeOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(SMOKE_TEXTURE_2, 0.16F, 11, 0xFF2B2B2B, 0.0D, 0.002D, 0.0D, -10.0F)
+        createTrailEmitter(smokeParticle(projectile.tickCount + 3), 0.16F, 11, 0xFF2B2B2B, 0.0D, 0.002D, 0.0D, -10.0F)
                 .emmit(effect, toVector(center.add(smokeOffset.scale(0.55D))), IDENTITY_ROTATION, UNIT_SCALE);
     }
 
@@ -317,7 +317,7 @@ final class PhotonProjectileEffects {
             double vx = Math.cos(angle) * speed;
             double vz = Math.sin(angle) * speed;
             double vy = 0.03D + ((i % 3) * 0.015D);
-            ResourceLocation texture = (i % 2 == 0) ? FIRE_TEXTURE_1 : FIRE_TEXTURE_2;
+            ResourceLocation texture = fireParticle(i + projectile.tickCount);
             int color = (i % 2 == 0) ? 0xFFFFC95A : 0xFFFF6A1E;
             createTrailEmitter(texture, 0.3F, 14, color, vx, vy, vz, (i & 1) == 0 ? 24.0F : -24.0F)
                     .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, UNIT_SCALE);
@@ -328,11 +328,11 @@ final class PhotonProjectileEffects {
             double speed = 0.1D + ((i & 1) * 0.03D);
             double vx = Math.cos(angle) * speed;
             double vz = Math.sin(angle) * speed;
-            createTrailEmitter((i & 1) == 0 ? SMOKE_TEXTURE_1 : SMOKE_TEXTURE_2, 0.26F, 16, 0xFF242424, vx, 0.012D, vz, (i & 1) == 0 ? 12.0F : -12.0F)
+            createTrailEmitter(smokeParticle(i + projectile.tickCount), 0.26F, 16, 0xFF242424, vx, 0.012D, vz, (i & 1) == 0 ? 12.0F : -12.0F)
                     .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(FIRE_TEXTURE_1, 0.32F, 10, 0xFFFFE08A, 0.0D, 0.02D, 0.0D, 30.0F)
+        createTrailEmitter(fireParticle(projectile.tickCount), 0.32F, 10, 0xFFFFE08A, 0.0D, 0.02D, 0.0D, 30.0F)
                 .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, new Vector3f(1.25F, 1.0F, 1.25F));
     }
     public static void spawnGoldenProjectileFlight(Entity projectile, Vec3 movement) {
@@ -358,11 +358,11 @@ final class PhotonProjectileEffects {
         Vec3 spiralOffset = right.scale(Math.cos(angle) * 0.12D).add(up.scale(Math.sin(angle) * 0.12D));
         Vec3 oppositeOffset = spiralOffset.scale(-0.95D);
 
-        createTrailEmitter(GOLDEN_TEXTURE_2, 0.24F, 12, 0xFFFFF1B0, 0.0D, 0.008D, 0.0D, 24.0F)
+        createTrailEmitter(goldenParticle(projectile.tickCount), 0.24F, 12, 0xFFFFF1B0, 0.0D, 0.008D, 0.0D, 24.0F)
                 .emmit(effect, toVector(center.add(spiralOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(GOLDEN_TEXTURE, 0.2F, 10, 0xFFF5D46C, 0.0D, 0.012D, 0.0D, -18.0F)
+        createTrailEmitter(goldenParticle(projectile.tickCount + 3), 0.2F, 10, 0xFFF5D46C, 0.0D, 0.012D, 0.0D, -18.0F)
                 .emmit(effect, toVector(center.add(oppositeOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(GOLDEN_TEXTURE, 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.002D, 0.0D, 28.0F)
+        createTrailEmitter(goldenParticle(projectile.tickCount + 6), 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.002D, 0.0D, 28.0F)
                 .emmit(effect, toVector(center), IDENTITY_ROTATION, UNIT_SCALE);
     }
 
@@ -382,13 +382,13 @@ final class PhotonProjectileEffects {
             double vx = Math.cos(angle) * speed;
             double vz = Math.sin(angle) * speed;
             double vy = 0.018D + ((i % 2) * 0.01D);
-            ResourceLocation texture = (i % 3 == 0) ? GOLDEN_TEXTURE_2 : GOLDEN_TEXTURE;
+            ResourceLocation texture = goldenParticle(i + projectile.tickCount);
             int color = (i % 3 == 0) ? 0xFFFFF1B0 : ((i & 1) == 0 ? 0xFFF5D46C : 0xFFFFFFFF);
             createTrailEmitter(texture, 0.22F, 12, color, vx, vy, vz, (i & 1) == 0 ? 26.0F : -26.0F)
                     .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(GOLDEN_TEXTURE_2, 0.32F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 32.0F)
+        createTrailEmitter(goldenParticle(projectile.tickCount), 0.32F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 32.0F)
                 .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, new Vector3f(1.24F, 1.0F, 1.24F));
     }
 
@@ -415,11 +415,11 @@ final class PhotonProjectileEffects {
         Vec3 spiralOffset = right.scale(Math.cos(angle) * 0.11D).add(up.scale(Math.sin(angle) * 0.11D));
         Vec3 oppositeOffset = spiralOffset.scale(-1.0D);
 
-        createTrailEmitter(DIAMOND_TEXTURE_2, 0.22F, 12, 0xFFE6FFFF, 0.0D, 0.01D, 0.0D, 22.0F)
+        createTrailEmitter(diamondParticle(projectile.tickCount), 0.22F, 12, 0xFFE6FFFF, 0.0D, 0.01D, 0.0D, 22.0F)
                 .emmit(effect, toVector(center.add(spiralOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(DIAMOND_TEXTURE, 0.2F, 10, 0xFF7FE3FF, 0.0D, 0.014D, 0.0D, -20.0F)
+        createTrailEmitter(diamondParticle(projectile.tickCount + 3), 0.2F, 10, 0xFF7FE3FF, 0.0D, 0.014D, 0.0D, -20.0F)
                 .emmit(effect, toVector(center.add(oppositeOffset)), IDENTITY_ROTATION, UNIT_SCALE);
-        createTrailEmitter(DIAMOND_TEXTURE, 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.004D, 0.0D, 28.0F)
+        createTrailEmitter(diamondParticle(projectile.tickCount + 6), 0.16F, 9, 0xFFFFFFFF, 0.0D, 0.004D, 0.0D, 28.0F)
                 .emmit(effect, toVector(center), IDENTITY_ROTATION, UNIT_SCALE);
     }
 
@@ -439,13 +439,13 @@ final class PhotonProjectileEffects {
             double vx = Math.cos(angle) * speed;
             double vz = Math.sin(angle) * speed;
             double vy = 0.015D + ((i % 3) * 0.009D);
-            ResourceLocation texture = (i % 4 == 0) ? DIAMOND_TEXTURE_2 : DIAMOND_TEXTURE;
+            ResourceLocation texture = diamondParticle(i + projectile.tickCount);
             int color = (i % 4 == 0) ? 0xFFFFFFFF : ((i & 1) == 0 ? 0xFFB7F6FF : 0xFF7FE3FF);
             createTrailEmitter(texture, 0.22F, 12, color, vx, vy, vz, (i & 1) == 0 ? 28.0F : -28.0F)
                     .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, UNIT_SCALE);
         }
 
-        createTrailEmitter(DIAMOND_TEXTURE_2, 0.32F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 34.0F)
+        createTrailEmitter(diamondParticle(projectile.tickCount), 0.32F, 10, 0xFFFFFFFF, 0.0D, 0.015D, 0.0D, 34.0F)
                 .emmit(effect, toVector(hitPos.add(0.0D, 0.08D, 0.0D)), IDENTITY_ROTATION, new Vector3f(1.26F, 1.0F, 1.26F));
     }
 

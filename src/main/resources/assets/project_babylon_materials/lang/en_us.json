@@ -203,5 +203,6 @@
   "effect.project_babylon_materials.magical_exhaustion_debuff": "Magical Exhaustion",
   "effect.project_babylon_materials.magic_brand_debuff": "Magic Brand",
     "effect.project_babylon_materials.fragility_debuff": "Fragility",
-    "effect.project_babylon_materials.frost_shock_debuff": "Frost Shock"
+    "effect.project_babylon_materials.frost_shock_debuff": "Frost Shock",
+    "effect.project_babylon_materials.nature_curse_debuff": "Curse"
 }

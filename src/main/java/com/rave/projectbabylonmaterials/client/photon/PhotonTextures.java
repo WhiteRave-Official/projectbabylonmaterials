@@ -85,20 +85,13 @@ final class PhotonTextures {
     }
 
     static ParticleEmitter mixedEmitter(ParticleEmitter source, IntFunction<ResourceLocation> palette) {
-        var variants = new ParticleConfig[3];
-        var settings = source.config.serializeNBT();
-        for (int variant = 0; variant < variants.length; variant++) {
-            var config = new ParticleConfig();
-            config.deserializeNBT(settings);
-            PhotonEmitterFactory.applySharedMaterial(config, palette.apply(variant * 3), 0);
-            variants[variant] = config;
-        }
-        var emitter = new ParticleEmitter(source.config) {
+        var emitter = new PhotonSharedEmitter(source.config) {
             private int emitted;
 
             @Override
             protected TileParticle createNewParticle() {
-                return new TileParticle(this, variants[paletteVariant(emitted++)], getThreadSafeRandomSource());
+                return new PhotonBatchParticle(this, config, getThreadSafeRandomSource(),
+                        PhotonBatchRenderTypes.get(config, palette.apply(paletteVariant(emitted++) * 3)));
             }
         };
         emitter.setName(source.getName());

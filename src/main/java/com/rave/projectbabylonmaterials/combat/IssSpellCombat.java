@@ -25,6 +25,7 @@ public final class IssSpellCombat {
         return "irons_spellbooks".equals(spell.getSpellResource().getNamespace())
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:ice_spear")
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:fire_storm")
+                || spell.getSpellResource().toString().equals("project_babylon_rpg:living_tree")
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:bengal_fire");
     }
 

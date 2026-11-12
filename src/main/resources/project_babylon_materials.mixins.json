@@ -6,6 +6,7 @@
   "refmap": "project_babylon_materials.refmap.json",
   "mixins": [
     "LivingEntityArmorMixin",
+    "NatureCurseItemMixin",
     "IronsSpellbooksDamageSourcesMixin",
     "IronsManaRegenerationMixin",
     "IssAbstractSpellBalanceMixin",
@@ -31,6 +32,7 @@
   ],
   "client": [
     "MinecraftGlowingMixin",
+    "ShaderSamplerLocationsMixin",
     "IssSpellTooltipMixin",
     "AbstractTrailParticleMixin",
     "HumanoidArmorLayerMixin",

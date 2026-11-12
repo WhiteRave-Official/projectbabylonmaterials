@@ -39,7 +39,7 @@ import static com.rave.projectbabylonmaterials.client.photon.PhotonTextures.*;
 
 final class PhotonEmitterFactory {
     static ParticleEmitter createBreathEmitter() {
-        ParticleEmitter emitter = new ParticleEmitter();
+        ParticleEmitter emitter = new PhotonSharedEmitter();
         ParticleConfig config = emitter.config;
 
         emitter.setName("dragon_descend_breath");
@@ -124,7 +124,7 @@ final class PhotonEmitterFactory {
     static ParticleEmitter createTrailEmitter(ResourceLocation texture, float size, int lifetime, int color,
                                                       double vx, double vy, double vz, float rollPerTickDegrees,
                                                       float startRollDegrees, boolean bloom, boolean fadeOverLifetime) {
-        ParticleEmitter emitter = new ParticleEmitter();
+        ParticleEmitter emitter = new PhotonSharedEmitter();
         ParticleConfig config = emitter.config;
 
         emitter.setName("projectile_trail");

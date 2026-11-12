@@ -43,6 +43,7 @@ public final class PBMEffects {
     public static final RegistryObject<MobEffect> FROZEN = EFFECTS.register("frozen_debuff", FrozenDebuff::new);
     public static final RegistryObject<MobEffect> FRAGILITY = EFFECTS.register("fragility_debuff", com.rave.projectbabylonmaterials.effect.FragilityDebuff::new);
     public static final RegistryObject<MobEffect> FROST_SHOCK = EFFECTS.register("frost_shock_debuff", com.rave.projectbabylonmaterials.effect.FrostShockDebuff::new);
+    public static final RegistryObject<MobEffect> NATURE_CURSE = EFFECTS.register("nature_curse_debuff", com.rave.projectbabylonmaterials.effect.NatureCurseDebuff::new);
     public static final RegistryObject<MobEffect> BRIMSTONE_FLAMES = EFFECTS.register("brimstone_flames_debuff", BrimstoneFlamesDebuff::new);
     public static final RegistryObject<MobEffect> BRIMSTONE_FIRE = EFFECTS.register("brimstone_fire_debuff", BrimstoneFireDebuff::new);
     public static final RegistryObject<MobEffect> CONCUSSED = EFFECTS.register("concussed_debuff", ConcussedDebuff::new);

@@ -45,7 +45,7 @@ final class PhotonPersistentEffects {
     private static final Map<Integer, OrbitState> ACTIVE_GLACIER_CASTS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_FIRE_STORM_CASTS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_WAND_SPELL_BARRIERS = new ConcurrentHashMap<>();
-    private static ClientLevel wandBarrierLevel;
+    private static Level effectLevel;
     private static final Map<Integer, OrbitState> ACTIVE_MAGICAL_VEILS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_BASTION_FROST_AURAS = new ConcurrentHashMap<>();
     private static final Map<Integer, OrbitState> ACTIVE_BASTION_RULE_AURAS = new ConcurrentHashMap<>();
@@ -59,6 +59,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_ARCLIGHT_AWAKENINGS.put(entity.getId(), new OrbitState(entity.getId()));
     }
 
@@ -83,6 +84,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_DRAGON_DESCEND_CASTS.put(entity.getId(), new OrbitState(entity.getId()));
     }
 
@@ -108,6 +110,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_GLACIER_CASTS.put(entity.getId(), new OrbitState(entity.getId()));
     }
 
@@ -124,6 +127,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_FIRE_STORM_CASTS.put(entity.getId(), new OrbitState(entity.getId()));
     }
 
@@ -150,7 +154,8 @@ final class PhotonPersistentEffects {
 
     public static void startWandSpellBarrier(Entity entity) {
         if (!(entity.level() instanceof ClientLevel level) || !entity.isAlive()) return;
-        if (wandBarrierLevel != level) { ACTIVE_WAND_SPELL_BARRIERS.clear(); wandBarrierLevel = level; }
+        ensureLevel(level);
+        ensureLevel(entity.level());
         ACTIVE_WAND_SPELL_BARRIERS.put(entity.getId(), new OrbitState(entity.getId()));
     }
 
@@ -163,6 +168,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_MAGICAL_VEILS.put(entity.getId(), new OrbitState(entity.getId()));
     }
 
@@ -179,6 +185,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_BASTION_FROST_AURAS.put(entity.getId(), new OrbitState(entity.getId(), radiusBlocks));
     }
 
@@ -195,6 +202,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_BASTION_RULE_AURAS.put(entity.getId(), new OrbitState(entity.getId(), radiusBlocks));
     }
 
@@ -211,6 +219,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_BASTION_HEAVENS_GIFT_AURAS.put(entity.getId(), new OrbitState(entity.getId(), radiusBlocks));
     }
 
@@ -226,6 +235,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_ARMOR_ICE_AURAS.put(entity.getId(), new OrbitState(entity.getId(), radiusBlocks));
     }
 
@@ -242,6 +252,7 @@ final class PhotonPersistentEffects {
             return;
         }
 
+        ensureLevel(entity.level());
         ACTIVE_ARMOR_NETHERITE_FIRE_RINGS.put(entity.getId(), new OrbitState(entity.getId(), radiusBlocks));
     }
 
@@ -265,20 +276,8 @@ final class PhotonPersistentEffects {
         }
 
         ClientLevel level = minecraft.level;
-        if (wandBarrierLevel != level) { ACTIVE_WAND_SPELL_BARRIERS.clear(); wandBarrierLevel = level; }
-        if (level == null) {
-            ACTIVE_DRAGON_DESCEND_CASTS.clear();
-            ACTIVE_ARCLIGHT_AWAKENINGS.clear();
-            ACTIVE_GLACIER_CASTS.clear();
-            ACTIVE_FIRE_STORM_CASTS.clear();
-            ACTIVE_MAGICAL_VEILS.clear();
-            ACTIVE_BASTION_FROST_AURAS.clear();
-            ACTIVE_BASTION_RULE_AURAS.clear();
-            ACTIVE_BASTION_HEAVENS_GIFT_AURAS.clear();
-            ACTIVE_ARMOR_ICE_AURAS.clear();
-            ACTIVE_ARMOR_NETHERITE_FIRE_RINGS.clear();
-            return;
-        }
+        ensureLevel(level);
+        if (level == null) return;
 
         StaticLevelEffect effect = new StaticLevelEffect(level);
         for (OrbitState state : ACTIVE_ARCLIGHT_AWAKENINGS.values()) {
@@ -799,6 +798,22 @@ final class PhotonPersistentEffects {
             ParticleEmitter emitter = createTrailEmitter(PORTAL_TEXTURE, 0.34F, 11, 0xFFFFFFFF, vx, vy, vz, rollPerTickDegrees, startRollDegrees);
             emitter.emmit(effect, new Vector3f((float) entity.getX(), (float) baseY, (float) entity.getZ()), IDENTITY_ROTATION, UNIT_SCALE);
         }
+    }
+
+    private static void ensureLevel(Level current) {
+        if (effectLevel == current) return;
+        effectLevel = current;
+        ACTIVE_DRAGON_DESCEND_CASTS.clear();
+        ACTIVE_ARCLIGHT_AWAKENINGS.clear();
+        ACTIVE_GLACIER_CASTS.clear();
+        ACTIVE_FIRE_STORM_CASTS.clear();
+        ACTIVE_WAND_SPELL_BARRIERS.clear();
+        ACTIVE_MAGICAL_VEILS.clear();
+        ACTIVE_BASTION_FROST_AURAS.clear();
+        ACTIVE_BASTION_RULE_AURAS.clear();
+        ACTIVE_BASTION_HEAVENS_GIFT_AURAS.clear();
+        ACTIVE_ARMOR_ICE_AURAS.clear();
+        ACTIVE_ARMOR_NETHERITE_FIRE_RINGS.clear();
     }
 
     private static final class OrbitState {

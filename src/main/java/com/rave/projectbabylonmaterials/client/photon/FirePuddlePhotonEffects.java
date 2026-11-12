@@ -31,7 +31,7 @@ public final class FirePuddlePhotonEffects {
         final List<ParticleEmitter> emitters = new ArrayList<>();
         long until;
         Puddle(ClientLevel level, Vec3 center) { this.level = level; this.center = center; }
-        void close() { emitters.forEach(emitter -> emitter.remove(true)); }
+        void close() { emitters.forEach(emitter -> emitter.remove(false)); }
     }
     private static final Map<UUID, Puddle> ACTIVE = new LinkedHashMap<>();
     private FirePuddlePhotonEffects() { }
@@ -70,7 +70,7 @@ public final class FirePuddlePhotonEffects {
                     config.setLooping(true);
                     config.setDuration(20);
                     config.setMaxParticles(count);
-                    config.emission.getBursts().get(0).setCount(NumberFunction.constant(Math.max(1, count * 3 / 4)));
+                    config.emission.getBursts().clear();
                     config.emission.setEmissionRate(NumberFunction.constant(count / (float)life));
                     var cone = new Cone();
                     cone.setRadius(layer == 0 ? radius : Math.max(.1F, radius - .2F));
@@ -79,10 +79,10 @@ public final class FirePuddlePhotonEffects {
                     config.shape.setShape(cone);
                     config.setStartSpeed(NumberFunction.constant(0));
                     config.sizeOverLifetime.setEnable(true);
-                    var sizeCurve = LightBreachPhotonTimeline.size(2, life - 6, 4, 0);
+                    var sizeCurve = LightBreachPhotonTimeline.size(6, Math.max(0, life - 14), 8, 0);
                     config.sizeOverLifetime.setSize(new NumberFunction3(sizeCurve, sizeCurve, sizeCurve));
                     config.colorOverLifetime.setEnable(true);
-                    config.colorOverLifetime.setColor(LightBreachPhotonTimeline.opacity(2, life - 6, 4));
+                    config.colorOverLifetime.setColor(LightBreachPhotonTimeline.opacity(6, Math.max(0, life - 14), 8));
                     emitter.emmit(effect, toVector(center.add(0, .1, 0)), IDENTITY_ROTATION, UNIT_SCALE);
                     puddle.emitters.add(emitter);
                 }

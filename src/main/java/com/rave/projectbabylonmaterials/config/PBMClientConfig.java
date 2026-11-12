@@ -24,7 +24,6 @@ public final class PBMClientConfig {
     }
 
     public enum TooltipStyle {
-        CLASSIC,
         MODERN
     }
 

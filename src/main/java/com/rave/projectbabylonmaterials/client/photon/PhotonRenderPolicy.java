@@ -40,6 +40,39 @@ final class PhotonRenderPolicy {
     static final double PHOTON_MAX_DISTANCE_SQR = 64.0D * 64.0D;
     static final double PHOTON_OCCLUDED_MAX_DISTANCE_SQR = 5.0D * 5.0D;
     static boolean distanceLitePhotonEffect;
+    private static ClientLevel sightLevel;
+    private static long sightTick = Long.MIN_VALUE;
+    private static final Map<Entity, EntitySight> ENTITY_SIGHT = new java.util.IdentityHashMap<>();
+    private static final Map<Sight, Boolean> POINT_SIGHT = new java.util.HashMap<>();
+    private record Sight(Vec3 from, Vec3 to) { }
+    private record EntitySight(Sight ray, boolean visible) { }
+
+    static void clearVisibilityCache() {
+        ENTITY_SIGHT.clear();
+        POINT_SIGHT.clear();
+        sightLevel = null;
+        sightTick = Long.MIN_VALUE;
+        distanceLitePhotonEffect = false;
+    }
+
+    private static void prepareVisibility(ClientLevel level) {
+        if (sightLevel != level || sightTick != level.getGameTime()) {
+            clearVisibilityCache();
+            sightLevel = level;
+            sightTick = level.getGameTime();
+        }
+    }
+
+    private static boolean entityVisible(Entity entity) {
+        var minecraft = Minecraft.getInstance();
+        prepareVisibility(minecraft.level);
+        var ray = new Sight(minecraft.player.getEyePosition(), entity.getEyePosition());
+        var cached = ENTITY_SIGHT.get(entity);
+        if (cached != null && cached.ray().equals(ray)) return cached.visible();
+        boolean visible = minecraft.player.hasLineOfSight(entity);
+        if (ENTITY_SIGHT.size() < 512) ENTITY_SIGHT.put(entity, new EntitySight(ray, visible));
+        return visible;
+    }
 
     static boolean useLitePhotonEffects() {
         return PBMClientConfig.useLitePhotonEffects() || distanceLitePhotonEffect;
@@ -83,7 +116,7 @@ final class PhotonRenderPolicy {
             return false;
         }
 
-        boolean visible = minecraft.player.hasLineOfSight(entity);
+        boolean visible = entityVisible(entity);
         if (!visible && distanceSqr > PHOTON_OCCLUDED_MAX_DISTANCE_SQR) {
             return false;
         }
@@ -109,7 +142,7 @@ final class PhotonRenderPolicy {
             return false;
         }
 
-        boolean visible = minecraft.player.hasLineOfSight(entity);
+        boolean visible = entityVisible(entity);
         if (!visible && distanceSqr > PHOTON_OCCLUDED_MAX_DISTANCE_SQR) {
             return false;
         }
@@ -155,12 +188,18 @@ final class PhotonRenderPolicy {
     }
 
     static boolean hasLineOfSight(ClientLevel level, Vec3 from, Vec3 to) {
-        return level.clip(new net.minecraft.world.level.ClipContext(
+        prepareVisibility(level);
+        var ray = new Sight(from, to);
+        Boolean cached = POINT_SIGHT.get(ray);
+        if (cached != null) return cached;
+        boolean visible = level.clip(new net.minecraft.world.level.ClipContext(
                 from,
                 to,
                 net.minecraft.world.level.ClipContext.Block.COLLIDER,
                 net.minecraft.world.level.ClipContext.Fluid.NONE,
                 Minecraft.getInstance().player
         )).getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+        if (POINT_SIGHT.size() < 2048) POINT_SIGHT.put(ray, visible);
+        return visible;
     }
 }

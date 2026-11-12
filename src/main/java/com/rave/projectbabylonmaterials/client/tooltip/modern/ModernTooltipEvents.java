@@ -2,7 +2,6 @@ package com.rave.projectbabylonmaterials.client.tooltip.modern;
 
 import com.mojang.datafixers.util.Either;
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
-import com.rave.projectbabylonmaterials.config.PBMClientConfig;
 import com.rave.projectbabylonmaterials.setbonus.ArmorPieceTooltipData;
 import com.rave.projectbabylonmaterials.setbonus.ArmorSetBonusManager;
 import com.rave.projectbabylonmaterials.setbonus.ArmorSetBonusTooltipData;
@@ -28,7 +27,7 @@ public final class ModernTooltipEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void gather(RenderTooltipEvent.GatherComponents event) {
-        if (!PBMClientConfig.modernTooltips() || event.getItemStack().isEmpty() || event.getTooltipElements().isEmpty()) {
+        if (event.getItemStack().isEmpty() || event.getTooltipElements().isEmpty()) {
             return;
         }
         var elements = event.getTooltipElements();

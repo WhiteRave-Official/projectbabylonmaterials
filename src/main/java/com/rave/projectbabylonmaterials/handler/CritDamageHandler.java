@@ -1,6 +1,5 @@
 package com.rave.projectbabylonmaterials.handler;
 
-import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.init.PBAttributes;
 import com.rave.projectbabylonmaterials.init.PBMEffects;
 import com.rave.projectbabylonmaterials.network.PBNetwork;
@@ -54,12 +53,6 @@ public final class CritDamageHandler {
         }
 
         event.setAmount(finalDamage);
-        if (ProjectBabylonMaterials.LOGGER.isDebugEnabled()) {
-            ProjectBabylonMaterials.LOGGER.debug("CRITICAL_DAMAGE tick={} source={} hit={} attacker={} target={} direct={} before={} chance={} bonus={} after={}",
-                    attacker.level().getGameTime(), event.getSource().getMsgId(), System.identityHashCode(event.getSource()),
-                    attacker.getId(), event.getEntity().getId(), event.getSource().getDirectEntity(),
-                    originalDamage, critChance, critDamage, finalDamage);
-        }
         markCriticalHit(attacker, event.getEntity(), finalDamage);
         spawnCritFeedback(event.getEntity(), attacker);
     }

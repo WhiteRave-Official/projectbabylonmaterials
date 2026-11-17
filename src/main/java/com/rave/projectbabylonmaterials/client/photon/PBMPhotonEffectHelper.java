@@ -12,6 +12,9 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = ProjectBabylonMaterials.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class PBMPhotonEffectHelper {
+    public static void spawnSchoolEnder(net.minecraft.client.multiplayer.ClientLevel level, Vec3 center, Vec3 endpoint, int kind, float radius, int lifetime) {
+        SchoolEnderPhotonEffects.spawn(level, center, endpoint, kind, radius, lifetime);
+    }
     public static void spawnFairyTrail(Entity entity, Vec3 from, Vec3 to) { SchoolHolyPhotonEffects.fairyTrail(entity, from, to); }
     public static void spawnSchoolHoly(Entity entity, int kind, float radius, int lifetime) { SchoolHolyPhotonEffects.spawn(entity, kind, radius, lifetime); }
     public static void spawnSchoolNature(Entity entity, int kind, float radius, int lifetime) { SchoolNaturePhotonEffects.spawn(entity, kind, radius, lifetime); }

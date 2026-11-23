@@ -3,6 +3,7 @@ package com.rave.projectbabylonmaterials;
 import com.mojang.logging.LogUtils;
 import com.rave.projectbabylonmaterials.config.PBMClientConfig;
 import com.rave.projectbabylonmaterials.config.PBMServerConfig;
+import com.rave.projectbabylonmaterials.fixes.PBMFixesConfig;
 import com.rave.projectbabylonmaterials.handler.CritDamageHandler;
 import com.rave.projectbabylonmaterials.handler.IssSpellBalanceEvents;
 import com.rave.projectbabylonmaterials.handler.LifestealHandler;
@@ -37,6 +38,8 @@ public class ProjectBabylonMaterials {
     public ProjectBabylonMaterials(FMLJavaModLoadingContext context) {
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, PBMClientConfig.SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, PBMServerConfig.SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, PBMFixesConfig.SPEC,
+                MODID + "-fixes.toml");
         IEventBus modBus = context.getModEventBus();
         IEventBus forgeBus = MinecraftForge.EVENT_BUS;
 

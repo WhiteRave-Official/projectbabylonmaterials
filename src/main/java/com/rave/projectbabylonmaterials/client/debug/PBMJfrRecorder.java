@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.client.debug;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.debug.PBMHttpProfiler;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -53,12 +54,21 @@ final class PBMJfrRecorder {
             next.enable("jdk.FileRead").withThreshold(Duration.ofMillis(1)).withStackTrace();
             next.enable("jdk.FileWrite").withThreshold(Duration.ofMillis(1)).withStackTrace();
             next.enable("jdk.ThreadCPULoad").withPeriod(Duration.ofSeconds(1));
+            next.enable("jdk.ThreadAllocationStatistics").withPeriod(Duration.ofSeconds(1));
+            next.enable("jdk.ObjectAllocationSample").withStackTrace();
+            next.enable("jdk.GarbageCollection");
+            next.enable("jdk.GCHeapSummary");
+            next.enable("projectbabylon.HttpClientOwner");
+            next.enable("projectbabylon.HttpThread");
+            next.enable("projectbabylon.HttpSummary");
             next.start();
+            PBMHttpProfiler.start(seconds);
             recording = next;
             destination = path;
             onSaved = completion;
             ProjectBabylonMaterials.LOGGER.info("[PB JFR] Started: {}. Java/native sample period=5ms; max size=128MiB; other recordings are untouched",
                     path);
+            ProjectBabylonMaterials.LOGGER.info("[PB HTTP Profile] Enabled for this JFR: owner registration, HTTP thread CPU/allocation deltas and TLS stacks every 5s; no request URLs, headers or bodies are recorded by these diagnostics");
             return path;
         } catch (Exception exception) {
             if (next != null) next.close();
@@ -78,6 +88,7 @@ final class PBMJfrRecorder {
         saving = true;
         Thread writer = new Thread(() -> {
             try (current) {
+                PBMHttpProfiler.stop();
                 if (current.getState() == RecordingState.RUNNING) current.stop();
                 if (!Files.isRegularFile(path) || Files.size(path) == 0) throw new IOException("Recording file is empty: " + path);
                 ProjectBabylonMaterials.LOGGER.info("[PB JFR] Saved: {} ({} bytes)", path, Files.size(path));

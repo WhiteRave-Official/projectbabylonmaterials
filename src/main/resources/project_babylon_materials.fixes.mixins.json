@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.rave.projectbabylonmaterials.fixes.mixin",
+  "plugin": "com.rave.projectbabylonmaterials.compat.mixin.PBMRenderMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "project_babylon_materials.refmap.json",
+  "mixins": [
+    "ironslib.PatreonRequestsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

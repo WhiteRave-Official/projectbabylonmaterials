@@ -255,6 +255,33 @@ final class PhotonAmbientEffects {
             }
         }
     }
+    public static void spawnFireAbyssCharge(Entity entity, float progress) {
+        if (!(entity.level() instanceof ClientLevel level) || !shouldRenderTransientEffect(entity, entity.tickCount)) return;
+        StaticLevelEffect effect = new StaticLevelEffect(level);
+        Vec3 origin = entity.position();
+        int count = Math.max(2, photonCount(9));
+        for (int i = 0; i < count; i++) {
+            float height = i / (float) (count - 1);
+            double angle = entity.tickCount * 0.58D + height * 5.5D;
+            double radius = Mth.lerp(progress, 1.12F, 0.56F) + 0.16D * Math.sin(height * Math.PI);
+            for (int side = 0; side < 2; side++) {
+                double cos = Math.cos(angle + side * Math.PI);
+                double sin = Math.sin(angle + side * Math.PI);
+                Vec3 point = origin.add(cos * radius, 0.12D + height * entity.getBbHeight(), sin * radius);
+                int seed = entity.tickCount + i + side;
+                createTrailEmitterNoBloom(fireParticle(seed), 0.26F + progress * 0.14F, 8,
+                        side == 0 ? 0xFFFFDE88 : 0xFFFF5821, -sin * 0.095D - cos * 0.035D, 0.065D,
+                        cos * 0.095D - sin * 0.035D, side == 0 ? 24.0F : -24.0F)
+                        .emmit(effect, toVector(point), IDENTITY_ROTATION, UNIT_SCALE);
+                if (side == 1 && i % 3 == 0) {
+                    createTrailEmitterNoBloom(smokeParticle(seed), 0.32F, 12, 0xFF343036,
+                            -sin * 0.045D, 0.08D, cos * 0.045D, 12.0F)
+                            .emmit(effect, toVector(point), IDENTITY_ROTATION, UNIT_SCALE);
+                }
+            }
+        }
+    }
+
     public static void spawnFireStorm(Entity entity, float progress, float height, float radius, int tickCount) {
         if (!(entity.level() instanceof ClientLevel level)) {
             return;

@@ -188,5 +188,6 @@
     "effect.project_babylon_materials.frost_shock_debuff": "Морозный Шок",
     "effect.project_babylon_materials.nature_curse_debuff": "Проклятие",
     "effect.project_babylon_materials.abyss_chains_debuff": "Цепи Бездны",
-    "effect.project_babylon_materials.abyss_suspension_debuff": "Сингулярность"
+    "effect.project_babylon_materials.abyss_suspension_debuff": "Сингулярность",
+    "effect.project_babylon_materials.spores_debuff": "Споры"
 }

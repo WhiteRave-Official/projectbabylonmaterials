@@ -18,8 +18,16 @@ public final class PBMRenderMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (!"com.rave.projectbabylonmaterials.mixin.ShaderSamplerLocationsMixin".equals(mixinClassName)) return true;
         var mods = FMLLoader.getLoadingModList();
+        String requiredMod = switch (mixinClassName) {
+            case "com.rave.projectbabylonmaterials.mixin.IronsHttpProfileMixin" -> "irons_lib";
+            case "com.rave.projectbabylonmaterials.fixes.mixin.ironslib.PatreonRequestsMixin" -> "irons_lib";
+            case "com.rave.projectbabylonmaterials.mixin.EpicFightHttpProfileMixin" -> "epicfight";
+            case "com.rave.projectbabylonmaterials.mixin.ResourcefulHttpProfileMixin" -> "resourcefulconfig";
+            default -> null;
+        };
+        if (requiredMod != null) return mods != null && mods.getModFileById(requiredMod) != null;
+        if (!"com.rave.projectbabylonmaterials.mixin.ShaderSamplerLocationsMixin".equals(mixinClassName)) return true;
         return mods == null || mods.getModFileById("embeddium") == null;
     }
 

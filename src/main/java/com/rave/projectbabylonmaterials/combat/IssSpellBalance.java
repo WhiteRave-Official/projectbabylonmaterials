@@ -31,8 +31,9 @@ public final class IssSpellBalance {
     }
 
     public static float damage(String spell, int level, int maximum) {
+        if (spell.equals("icicle")) return maximum <= 1 ? 4 : 4 + 4F * (level(level, maximum) - 1) / (maximum - 1);
         float value = switch (spell) {
-            case "firebolt", "icicle", "magic_missile" -> 4;
+            case "firebolt", "magic_missile" -> 4;
             case "fireball" -> 12;
             case "lightning_lance" -> 14;
             case "ray_of_frost" -> 8;

@@ -19,6 +19,16 @@ public abstract class IssAbstractSpellBalanceMixin {
     @Shadow protected int baseSpellPower;
     @Shadow protected int spellPowerPerLevel;
 
+    @Inject(method = "getManaCost", at = @At("HEAD"), cancellable = true, remap = false)
+    private void pbm$icicleMana(int level, CallbackInfoReturnable<Integer> cir) {
+        if (((AbstractSpell)(Object)this).getSpellResource().toString().equals("irons_spellbooks:icicle")) cir.setReturnValue(30);
+    }
+
+    @Inject(method = "getSpellCooldown", at = @At("HEAD"), cancellable = true, remap = false)
+    private void pbm$icicleCooldown(CallbackInfoReturnable<Integer> cir) {
+        if (((AbstractSpell)(Object)this).getSpellResource().toString().equals("irons_spellbooks:icicle")) cir.setReturnValue(140);
+    }
+
     @Inject(method = "getSpellPower", at = @At("HEAD"), cancellable = true, remap = false)
     private void pbm$basePower(int level, Entity source, CallbackInfoReturnable<Float> cir) {
         AbstractSpell spell = (AbstractSpell)(Object)this;

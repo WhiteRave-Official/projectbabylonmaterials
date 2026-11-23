@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "project_babylon_materials.refmap.json",
   "mixins": [
+    "IronsHttpProfileMixin",
     "LivingEntityArmorMixin",
     "NatureCurseItemMixin",
     "IronsSpellbooksDamageSourcesMixin",
@@ -32,6 +33,8 @@
     "ItemStackDurabilityMixin"
   ],
   "client": [
+    "EpicFightHttpProfileMixin",
+    "ResourcefulHttpProfileMixin",
     "MinecraftGlowingMixin",
     "ShaderSamplerLocationsMixin",
     "IssSpellTooltipMixin",

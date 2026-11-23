@@ -73,6 +73,7 @@ public final class PBMPhotonEffectHelper {
     public static void spawnStormArrowFlight(Entity entity, Vec3 movement) { PhotonAmbientEffects.spawnStormArrowFlight(entity, movement); }
     public static void spawnStormArrowShot(Entity entity) { PhotonAmbientEffects.spawnStormArrowShot(entity); }
     public static void spawnFireStorm(Entity entity, float progress, float height, float radius, int tickCount) { PhotonAmbientEffects.spawnFireStorm(entity, progress, height, radius, tickCount); }
+    public static void spawnFireAbyssCharge(Entity entity, float progress) { PhotonAmbientEffects.spawnFireAbyssCharge(entity, progress); }
     public static void startBlessingCast(Entity entity) { PhotonAmbientEffects.startBlessingCast(entity); }
     public static void burstBlessingCast(Entity entity) { PhotonAmbientEffects.burstBlessingCast(entity); }
     public static void stopBlessingCast(Entity entity) { PhotonAmbientEffects.stopBlessingCast(entity); }

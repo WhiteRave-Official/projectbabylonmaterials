@@ -28,6 +28,7 @@ public final class IssSpellCombat {
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:living_tree")
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:ender_teleport")
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:reality_rift")
+                || spell.getSpellResource().toString().equals("project_babylon_rpg:thunder_circuit")
                 || spell.getSpellResource().toString().equals("project_babylon_rpg:bengal_fire");
     }
 

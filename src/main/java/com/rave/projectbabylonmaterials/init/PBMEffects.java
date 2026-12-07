@@ -14,7 +14,6 @@ import com.rave.projectbabylonmaterials.effect.FearDebuff;
 import com.rave.projectbabylonmaterials.effect.FrozenDebuff;
 import com.rave.projectbabylonmaterials.effect.HolySigilEffect;
 import com.rave.projectbabylonmaterials.effect.InShadowsEffect;
-import com.rave.projectbabylonmaterials.effect.MagicBrokenArmorDebuff;
 import com.rave.projectbabylonmaterials.effect.MagicalResistanceEffect;
 import com.rave.projectbabylonmaterials.effect.MarkedDebuff;
 import com.rave.projectbabylonmaterials.effect.PhysicalResistanceEffect;
@@ -36,7 +35,6 @@ public final class PBMEffects {
     public static final RegistryObject<MobEffect> BLEED_DEBUFF = EFFECTS.register("bleed_debuff", BleedDebuff::new);
     public static final RegistryObject<MobEffect> BROKEN_ARMOR_DEBUFF = EFFECTS.register("broken_armor_debuff", BrokenArmorDebuff::new);
     public static final RegistryObject<MobEffect> WEAPON_CHIP = EFFECTS.register("weapon_chip_debuff", WeaponChipDebuff::new);
-    public static final RegistryObject<MobEffect> MAGIC_BROKEN_ARMOR = EFFECTS.register("magic_broken_armor_debuff", MagicBrokenArmorDebuff::new);
     public static final RegistryObject<MobEffect> FEAR_DEBUFF = EFFECTS.register("fear_debuff", FearDebuff::new);
     public static final RegistryObject<MobEffect> MARKED = EFFECTS.register("marked_debuff", MarkedDebuff::new);
     public static final RegistryObject<MobEffect> CHAINED = EFFECTS.register("chained_debuff", ChainedDebuff::new);

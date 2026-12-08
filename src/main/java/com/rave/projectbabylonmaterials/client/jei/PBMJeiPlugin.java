@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.client.jei;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.client.gui.screen.CobaltFurnaceScreen;
 import com.rave.projectbabylonmaterials.init.PBMBlocks;
 import com.rave.projectbabylonmaterials.init.PBMItems;
 import com.rave.projectbabylonmaterials.init.PBMRecipes;
@@ -8,6 +9,7 @@ import com.rave.projectbabylonmaterials.recipe.MagicalInfuserRecipe;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
@@ -29,6 +31,9 @@ public class PBMJeiPlugin implements IModPlugin {
     public static final RecipeType<HammerPlatingJeiRecipe> HAMMER_PLATING_RECIPE_TYPE =
             RecipeType.create(ProjectBabylonMaterials.MODID, "hammer_plating", HammerPlatingJeiRecipe.class);
 
+    public static final RecipeType<CobaltFurnaceJeiRecipe> COBALT_FURNACE_RECIPE_TYPE =
+            RecipeType.create(ProjectBabylonMaterials.MODID, "cobalt_furnace", CobaltFurnaceJeiRecipe.class);
+
     @Override
     public ResourceLocation getPluginUid() {
         return PLUGIN_UID;
@@ -38,7 +43,8 @@ public class PBMJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         registration.addRecipeCategories(
                 new MagicalInfuserRecipeCategory(registration.getJeiHelpers().getGuiHelper()),
-                new HammerPlatingRecipeCategory(registration.getJeiHelpers().getGuiHelper())
+                new HammerPlatingRecipeCategory(registration.getJeiHelpers().getGuiHelper()),
+                new CobaltFurnaceRecipeCategory(registration.getJeiHelpers().getGuiHelper())
         );
     }
 
@@ -46,16 +52,25 @@ public class PBMJeiPlugin implements IModPlugin {
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(MAGICAL_INFUSER_RECIPE_TYPE, getMagicalInfuserRecipes());
         registration.addRecipes(HAMMER_PLATING_RECIPE_TYPE, HammerPlatingRecipeCategory.createRecipes());
+        var level = Minecraft.getInstance().level;
+        if (level != null) registration.addRecipes(COBALT_FURNACE_RECIPE_TYPE, CobaltFurnaceJeiRecipe.recipes(level));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(PBMBlocks.MAGICAL_INFUSER_BLOCK.get()), MAGICAL_INFUSER_RECIPE_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(PBMBlocks.COBALT_FURNACE.get()), COBALT_FURNACE_RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(PBMItems.IRON_SMITHHAMMER.get()), HAMMER_PLATING_RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(PBMItems.GOLDEN_SMITHHAMMER.get()), HAMMER_PLATING_RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(PBMItems.DIAMOND_SMITHHAMMER.get()), HAMMER_PLATING_RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(PBMItems.NETHERITE_SMITHHAMMER.get()), HAMMER_PLATING_RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(PBMItems.BOWL_AND_MORTAR.get()), RecipeTypes.CRAFTING);
+    }
+
+    @Override
+    public void registerGuiHandlers(IGuiHandlerRegistration registration) {
+        registration.addRecipeClickArea(CobaltFurnaceScreen.class, 52, 38, 118, 8, COBALT_FURNACE_RECIPE_TYPE);
+        registration.addRecipeClickArea(CobaltFurnaceScreen.class, 52, 65, 118, 8, COBALT_FURNACE_RECIPE_TYPE);
     }
 
     private static List<MagicalInfuserRecipe> getMagicalInfuserRecipes() {

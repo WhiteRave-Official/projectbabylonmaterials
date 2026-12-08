@@ -1,0 +1,18 @@
+{
+  "type": "project_babylon_materials:cobalt_smelting",
+  "category": "misc",
+  "ingredient": [
+    {
+      "item": "project_babylon_materials:raw_cobalt_ore"
+    },
+    {
+      "item": "project_babylon_materials:cobalt_ore"
+    },
+    {
+      "item": "project_babylon_materials:deepslate_cobalt_ore"
+    }
+  ],
+  "result": "project_babylon_materials:cobalt_ingot",
+  "experience": 1,
+  "cookingtime": 100
+}

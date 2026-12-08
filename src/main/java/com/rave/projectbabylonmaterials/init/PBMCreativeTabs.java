@@ -73,6 +73,13 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.RUBY_BLOCK_ITEM.get());
                         output.accept(PBMItems.RUBY_ORE_ITEM.get());
                         output.accept(PBMItems.RUBY_DEEPSLATE_ORE_ITEM.get());
+                        output.accept(PBMItems.COBALT_FURNACE.get());
+                        output.accept(PBMItems.COBALT_BLOCK_ITEM.get());
+                        output.accept(PBMItems.COBALT_ORE_ITEM.get());
+                        output.accept(PBMItems.DEEPSLATE_COBALT_ORE_ITEM.get());
+                        output.accept(PBMItems.RAW_COBALT_ORE.get());
+                        output.accept(PBMItems.COBALT_NUGGET.get());
+                        output.accept(PBMItems.COBALT_INGOT.get());
                     })
                     .build());
 

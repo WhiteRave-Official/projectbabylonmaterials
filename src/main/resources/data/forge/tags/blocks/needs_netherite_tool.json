@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "project_babylon_materials:cobalt_block",
+    "project_babylon_materials:cobalt_ore",
+    "project_babylon_materials:deepslate_cobalt_ore"
+  ]
+}

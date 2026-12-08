@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "BCM",
+    "CLC"
+  ],
+  "key": {
+    "S": {
+      "item": "project_babylon_materials:steel_ingot"
+    },
+    "C": { "item": "project_babylon_materials:raw_cobalt_ore" },
+    "B": {
+      "item": "minecraft:blast_furnace"
+    },
+    "M": {
+      "item": "minecraft:smoker"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "item": "project_babylon_materials:cobalt_furnace"
+  }
+}

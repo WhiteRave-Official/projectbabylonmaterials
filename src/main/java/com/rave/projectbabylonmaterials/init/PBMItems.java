@@ -39,6 +39,11 @@ public final class PBMItems {
     public static final RegistryObject<Item> NETHERITE_PLATE = registerSimpleItem("netherite_plate");
     public static final RegistryObject<Item> NETHERITE_NUGGET = registerSimpleItem("netherite_nugget");
 
+    public static final RegistryObject<Item> RAW_COBALT_ORE = registerSimpleItem("raw_cobalt_ore");
+    public static final RegistryObject<Item> COBALT_INGOT = registerSimpleItem("cobalt_ingot");
+
+    public static final RegistryObject<Item> COBALT_NUGGET = registerSimpleItem("cobalt_nugget");
+
     public static final RegistryObject<Item> CLOTH = registerSimpleItem("cloth");
     public static final RegistryObject<Item> DIAMOND_CLOTH = registerSimpleItem("diamond_cloth");
     public static final RegistryObject<Item> GOLDEN_CLOTH = registerSimpleItem("golden_cloth");
@@ -95,8 +100,17 @@ public final class PBMItems {
             () -> new BlockItem(PBMBlocks.RUBY_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RUBY_DEEPSLATE_ORE_ITEM = ITEMS.register("ruby_deepslate_ore",
             () -> new BlockItem(PBMBlocks.RUBY_DEEPSLATE_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> COBALT_BLOCK_ITEM = ITEMS.register("cobalt_block",
+            () -> new BlockItem(PBMBlocks.COBALT_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> COBALT_ORE_ITEM = ITEMS.register("cobalt_ore",
+            () -> new BlockItem(PBMBlocks.COBALT_ORE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DEEPSLATE_COBALT_ORE_ITEM = ITEMS.register("deepslate_cobalt_ore",
+            () -> new BlockItem(PBMBlocks.DEEPSLATE_COBALT_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MAGICAL_INFUSER_BLOCK_ITEM = ITEMS.register("magical_infuser_block",
             () -> new BlockItem(PBMBlocks.MAGICAL_INFUSER_BLOCK.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> COBALT_FURNACE = ITEMS.register("cobalt_furnace",
+            () -> new BlockItem(PBMBlocks.COBALT_FURNACE.get(), new Item.Properties()));
 
     private PBMItems() {
     }

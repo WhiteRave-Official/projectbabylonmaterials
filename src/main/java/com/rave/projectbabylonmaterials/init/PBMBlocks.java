@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.block.custom.CobaltFurnaceBlock;
 import com.rave.projectbabylonmaterials.block.custom.MagicalInfuserBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
@@ -85,12 +86,42 @@ public final class PBMBlocks {
                     .sound(SoundType.DEEPSLATE)
                     .requiresCorrectToolForDrops()));
 
+    public static final RegistryObject<Block> COBALT_BLOCK = BLOCKS.register("cobalt_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> COBALT_ORE = BLOCKS.register("cobalt_ore",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(3.0F, 3.0F)
+                    .sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> DEEPSLATE_COBALT_ORE = BLOCKS.register("deepslate_cobalt_ore",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .strength(4.5F, 3.0F)
+                    .sound(SoundType.DEEPSLATE)
+                    .requiresCorrectToolForDrops()));
+
     public static final RegistryObject<Block> MAGICAL_INFUSER_BLOCK = BLOCKS.register("magical_infuser_block",
             () -> new MagicalInfuserBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
                     .strength(3.0F, 6.0F)
                     .noOcclusion()
                     .sound(SoundType.WOOD)));
+
+    public static final RegistryObject<Block> COBALT_FURNACE = BLOCKS.register("cobalt_furnace",
+            () -> new CobaltFurnaceBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE)
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)
+                    .lightLevel(state -> state.getValue(CobaltFurnaceBlock.LIT) ? 13 : 0)
+                    .noOcclusion()
+                    .requiresCorrectToolForDrops()));
 
     private PBMBlocks() {
     }

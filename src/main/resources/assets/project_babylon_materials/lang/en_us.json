@@ -1,4 +1,21 @@
 {
+    "block.project_babylon_materials.cobalt_furnace": "Cobalt Furnace",
+    "gui.project_babylon_materials.cobalt_furnace.fuel": "Fuel",
+    "block.project_babylon_materials.cobalt_block": "Block of Cobalt",
+    "item.project_babylon_materials.cobalt_nugget": "Cobalt Nugget",
+    "block.project_babylon_materials.cobalt_ore": "Cobalt Ore",
+    "block.project_babylon_materials.deepslate_cobalt_ore": "Deepslate Cobalt Ore",
+    "item.project_babylon_materials.raw_cobalt_ore": "Raw Cobalt",
+    "item.project_babylon_materials.cobalt_ingot": "Cobalt Ingot",
+    "gui.project_babylon_materials.magical_infuser.fuel": "Fuel",
+    "gui.project_babylon_materials.magical_infuser.base": "Base",
+    "gui.project_babylon_materials.magical_infuser.catalyst": "Catalyst",
+    "gui.project_babylon_materials.magical_infuser.result": "Result",
+    "gui.project_babylon_materials.magical_infuser.preview": "Recipe result",
+    "gui.project_babylon_materials.magical_infuser.waiting_ingredients": "Add recipe ingredients",
+    "gui.project_babylon_materials.magical_infuser.progress": "Progress: %s%%",
+    "gui.project_babylon_materials.magical_infuser.fuel_operations": "Fuel charges: %s",
+    "gui.project_babylon_materials.magical_infuser.add_fuel": "Add magic dust",
     "creativetab.project_babylon_materials.materials_tab":  "Project Babylon Materials",
 
     "block.project_babylon_materials.dragonsteel_block":  "Dragonsteel Block",
@@ -74,7 +91,7 @@
     "item.project_babylon_materials.iron_smithhammer":  "Iron Smithhammer",
     "item.project_babylon_materials.netherite_smithhammer":  "Netherite Smithhammer",
 
-    "container.project_babylon_materials.magical_infuser":  "Magical Inf.",
+    "container.project_babylon_materials.magical_infuser":  "Magical Infuser",
 
     "attribute.name.project_babylon_materials.crit_chance":  "Critical Chance",
     "attribute.name.project_babylon_materials.crit_damage":  "Critical Damage",

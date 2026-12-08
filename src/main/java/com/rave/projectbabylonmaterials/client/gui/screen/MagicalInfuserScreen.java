@@ -9,7 +9,9 @@ import com.rave.projectbabylonmaterials.menu.MagicalInfuserMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.locale.Language;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -19,16 +21,13 @@ import java.util.List;
 import java.util.Map;
 
 public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuserMenu> {
-    private static final ResourceLocation GUI_TEXTURE = new ResourceLocation(ProjectBabylonMaterials.MODID, "textures/gui/container/magical_infuser.png");
-    private static final ResourceLocation DUST_SLOT_ICON = new ResourceLocation(ProjectBabylonMaterials.MODID, "textures/gui/container/slots/dust_slot_icon.png");
-    private static final ResourceLocation INGOT_SLOT_ICON = new ResourceLocation(ProjectBabylonMaterials.MODID, "textures/gui/container/slots/ingot_slot_icon.png");
-    private static final int FUEL_U = 176;
-    private static final int FUEL_V = 17;
-    private static final int FUEL_WIDTH = 6;
-    private static final int FUEL_HEIGHT = 25;
+    private static final ResourceLocation DUST_SLOT_ICON = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/slots/dust_slot_icon.png");
+    private static final ResourceLocation INGOT_SLOT_ICON = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/slots/ingot_slot_icon.png");
+    private static final int GOLD = 0xFFFFBD51;
+    private static final int FRAME = 0xFF464D55;
+    private static final int TEXT = 0xFFF0EAE0;
+    private static final int MUTED = 0xFFADB3BB;
     private static final int SLOT_ICON_SIZE = 16;
-    private static final int HELP_BUTTON_OFFSET_X = 6;
-    private static final int HELP_BUTTON_OFFSET_Y = 6;
     private static final Component ACCEPTS_LABEL = Component.translatable("tooltip.project_babylon_materials.container_help.accepts_label");
 
     private static final Map<Integer, ContainerSlotHelpEntry> HELP_ENTRIES = Map.of(
@@ -75,10 +74,26 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
     );
 
     private boolean helpModeEnabled;
+    private ItemStack previewResult = ItemStack.EMPTY;
 
     public MagicalInfuserScreen(MagicalInfuserMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.titleLabelY = 5;
+        imageWidth = 280;
+        imageHeight = 206;
+    }
+
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        if (minecraft != null && minecraft.level != null) {
+            previewResult = menu.getCurrentRecipe(minecraft.level).map(recipe -> recipe.getResult()).orElse(ItemStack.EMPTY);
+        }
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        graphics.drawString(font, title, 23, 8, GOLD, false);
+        graphics.drawString(font, playerInventoryTitle, 59, 113, GOLD, false);
     }
 
     @Override
@@ -87,29 +102,22 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
 
         int x = this.leftPos;
         int y = this.topPos;
-        guiGraphics.blit(GUI_TEXTURE, x, y, 0, 0, this.imageWidth, this.imageHeight);
+        panel(guiGraphics, x, y, imageWidth, imageHeight, 0xFF121416);
+        guiGraphics.fill(x + 7, y + 12, x + 19, y + 13, GOLD);
+        panel(guiGraphics, x + 7, y + 22, 266, 88, 0xFF191C20);
+        guiGraphics.fill(x + 137, y + 22, x + 138, y + 110, FRAME);
+        guiGraphics.fill(x + 15, y + 63, x + 130, y + 64, FRAME);
+        for (Slot slot : menu.slots) {
+            panel(guiGraphics, x + slot.x - 1, y + slot.y - 1, 18, 18, 0xFF101215);
+        }
         renderSlotPlaceholder(guiGraphics, 0, DUST_SLOT_ICON);
         renderSlotPlaceholder(guiGraphics, 1, INGOT_SLOT_ICON);
         renderSlotPlaceholder(guiGraphics, 2, DUST_SLOT_ICON);
-
-        int fuel = Math.min(20, this.menu.getFuelOperations());
-        if (fuel > 0) {
-            int fuelHeight = fuel * FUEL_HEIGHT / 20;
-            guiGraphics.blit(
-                    GUI_TEXTURE,
-                    x + 40,
-                    y + 13 + (FUEL_HEIGHT - fuelHeight),
-                    FUEL_U,
-                    FUEL_V + (FUEL_HEIGHT - fuelHeight),
-                    FUEL_WIDTH,
-                    fuelHeight
-            );
-        }
-
-        if (this.menu.hasProgress()) {
-            int progress = this.menu.getScaledProgress(24);
-            guiGraphics.blit(GUI_TEXTURE, x + 95, y + 34, 176, 0, progress + 1, 16);
-        }
+        caption(guiGraphics, 0, "fuel");
+        caption(guiGraphics, 1, "base");
+        caption(guiGraphics, 2, "catalyst");
+        caption(guiGraphics, 3, "result");
+        renderProcess(guiGraphics, mouseX, mouseY);
 
         ContainerHelpButtonRenderer.render(guiGraphics, getHelpButtonX(), getHelpButtonY(), helpModeEnabled,
                 ContainerHelpButtonRenderer.isHovered(mouseX, mouseY, getHelpButtonX(), getHelpButtonY()));
@@ -121,8 +129,72 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
         super.render(guiGraphics, mouseX, mouseY, partialTick);
 
         if (!renderHelpTooltip(guiGraphics, mouseX, mouseY)) {
+            if (!previewResult.isEmpty() && isHovering(144, 39, 16, 16, mouseX, mouseY)) {
+                guiGraphics.renderTooltip(font, previewResult, mouseX, mouseY);
+                return;
+            }
             this.renderTooltip(guiGraphics, mouseX, mouseY);
         }
+    }
+
+    private void renderProcess(GuiGraphics graphics, int mouseX, int mouseY) {
+        int x = leftPos + 144;
+        int y = topPos;
+        graphics.drawString(font, label("preview"), x, y + 27, GOLD, false);
+        int fuel = menu.getFuelOperations();
+        if (previewResult.isEmpty()) {
+            drawStatus(graphics, label("waiting_ingredients"), x, y + 43, MUTED);
+        } else {
+            panel(graphics, x - 1, y + 38, 18, 18, isHovering(144, 39, 16, 16, mouseX, mouseY) ? 0xFF252A30 : 0xFF191C20);
+            graphics.renderItem(previewResult, x, y + 39);
+            graphics.renderItemDecorations(font, previewResult, x, y + 39);
+            drawStatus(graphics, previewResult.getHoverName(), x + 21, y + 43, TEXT);
+        }
+        int progress = Mth.clamp(menu.getScaledProgress(100), 0, 100);
+        graphics.drawString(font, label("progress", progress), x, y + 61, TEXT, false);
+        panel(graphics, x, y + 73, 122, 7, 0xFF101215);
+        int filled = Mth.clamp(menu.getScaledProgress(120), 0, 120);
+        if (filled > 0) graphics.fill(x + 1, y + 74, x + 1 + filled, y + 79, GOLD);
+        var storedFuel = label("fuel_operations", fuel);
+        drawStatus(graphics, storedFuel, x, y + 90, MUTED);
+        if (!previewResult.isEmpty() && fuel <= 0 && !menu.getSlot(0).hasItem()) {
+            drawStatus(graphics, label("add_fuel"), x, y + 100, MUTED);
+        }
+    }
+
+    private void drawStatus(GuiGraphics graphics, Component text, int x, int y, int color) {
+        int width = leftPos + 266 - x;
+        int textWidth = font.width(text);
+        if (textWidth <= width) {
+            graphics.drawString(font, text, x, y, color, false);
+            return;
+        }
+        float scale = Math.max(0.75F, (float) width / textWidth);
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0);
+        graphics.pose().scale(scale, scale, 1);
+        var line = Language.getInstance().getVisualOrder(font.substrByWidth(text, (int) (width / scale)));
+        graphics.drawString(font, line, 0, 0, color, false);
+        graphics.pose().popPose();
+    }
+
+    private void caption(GuiGraphics graphics, int index, String key) {
+        Slot slot = menu.getSlot(index);
+        Component text = label(key);
+        graphics.pose().pushPose();
+        graphics.pose().translate(leftPos + slot.x + 8 - font.width(text) * 0.375F, topPos + slot.y + 19, 0);
+        graphics.pose().scale(0.75F, 0.75F, 1);
+        graphics.drawString(font, text, 0, 0, TEXT, false);
+        graphics.pose().popPose();
+    }
+
+    private static Component label(String key, Object... args) {
+        return Component.translatable("gui.project_babylon_materials.magical_infuser." + key, args);
+    }
+
+    private static void panel(GuiGraphics graphics, int x, int y, int width, int height, int color) {
+        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, color);
+        graphics.renderOutline(x, y, width, height, FRAME);
     }
 
     @Override
@@ -158,11 +230,11 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
     }
 
     private int getHelpButtonX() {
-        return this.leftPos + this.imageWidth + HELP_BUTTON_OFFSET_X;
+        return this.leftPos + this.imageWidth - 20;
     }
 
     private int getHelpButtonY() {
-        return this.topPos + HELP_BUTTON_OFFSET_Y;
+        return this.topPos + 5;
     }
 
     private void renderSlotPlaceholder(GuiGraphics guiGraphics, int slotIndex, ResourceLocation iconTexture) {

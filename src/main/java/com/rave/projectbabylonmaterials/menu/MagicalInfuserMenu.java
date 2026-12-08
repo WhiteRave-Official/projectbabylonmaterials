@@ -3,6 +3,8 @@ package com.rave.projectbabylonmaterials.menu;
 import com.rave.projectbabylonmaterials.block.entity.MagicalInfuserBlockEntity;
 import com.rave.projectbabylonmaterials.init.PBMMenus;
 import com.rave.projectbabylonmaterials.init.PBMItems;
+import com.rave.projectbabylonmaterials.init.PBMRecipes;
+import com.rave.projectbabylonmaterials.recipe.MagicalInfuserRecipe;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,6 +16,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+
+import java.util.Optional;
 
 public class MagicalInfuserMenu extends AbstractContainerMenu {
     private final Container container;
@@ -34,17 +38,17 @@ public class MagicalInfuserMenu extends AbstractContainerMenu {
 
         container.startOpen(playerInventory.player);
 
-        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_FUEL, 17, 18) {
+        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_FUEL, 19, 32) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(PBMItems.MAGIC_DUST.get());
             }
         });
 
-        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_TOP_INPUT, 68, 18));
-        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_BOTTOM_INPUT, 68, 55));
+        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_TOP_INPUT, 62, 32));
+        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_BOTTOM_INPUT, 105, 32));
 
-        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_OUTPUT, 125, 36) {
+        this.addSlot(new Slot(container, MagicalInfuserBlockEntity.SLOT_OUTPUT, 62, 68) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -68,6 +72,10 @@ public class MagicalInfuserMenu extends AbstractContainerMenu {
 
     public int getFuelOperations() {
         return this.data.get(0);
+    }
+
+    public Optional<MagicalInfuserRecipe> getCurrentRecipe(Level level) {
+        return level.getRecipeManager().getRecipeFor(PBMRecipes.MAGICAL_INFUSING_TYPE.get(), container, level);
     }
 
     public int getProgress() {
@@ -154,14 +162,14 @@ public class MagicalInfuserMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int row = 0; row < 3; ++row) {
             for (int column = 0; column < 9; ++column) {
-                this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 60 + column * 18, 124 + row * 18));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int column = 0; column < 9; ++column) {
-            this.addSlot(new Slot(playerInventory, column, 8 + column * 18, 142));
+            this.addSlot(new Slot(playerInventory, column, 60 + column * 18, 182));
         }
     }
 }

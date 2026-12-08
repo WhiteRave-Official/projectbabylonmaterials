@@ -1,4 +1,21 @@
 {
+    "block.project_babylon_materials.cobalt_furnace": "Кобальтовая печь",
+    "gui.project_babylon_materials.cobalt_furnace.fuel": "Топливо",
+    "block.project_babylon_materials.cobalt_block": "Кобальтовый блок",
+    "item.project_babylon_materials.cobalt_nugget": "Кобальтовый самородок",
+    "block.project_babylon_materials.cobalt_ore": "Кобальтовая руда",
+    "block.project_babylon_materials.deepslate_cobalt_ore": "Глубинная кобальтовая руда",
+    "item.project_babylon_materials.raw_cobalt_ore": "Рудный кобальт",
+    "item.project_babylon_materials.cobalt_ingot": "Кобальтовый слиток",
+    "gui.project_babylon_materials.magical_infuser.fuel": "Топливо",
+    "gui.project_babylon_materials.magical_infuser.base": "Основа",
+    "gui.project_babylon_materials.magical_infuser.catalyst": "Катализатор",
+    "gui.project_babylon_materials.magical_infuser.result": "Результат",
+    "gui.project_babylon_materials.magical_infuser.preview": "Результат рецепта",
+    "gui.project_babylon_materials.magical_infuser.waiting_ingredients": "Добавьте ингредиенты",
+    "gui.project_babylon_materials.magical_infuser.progress": "Прогресс: %s%%",
+    "gui.project_babylon_materials.magical_infuser.fuel_operations": "Заряды топлива: %s",
+    "gui.project_babylon_materials.magical_infuser.add_fuel": "Добавьте магическую пыль",
 
     "creativetab.project_babylon_materials.materials_tab": "Project Babylon: Материалы",
 
@@ -68,7 +85,7 @@
     "item.project_babylon_materials.iron_smithhammer": "Железный Кузнечный Молот",
     "item.project_babylon_materials.netherite_smithhammer": "Незеритовый Кузнечный Молот",
 
-    "container.project_babylon_materials.magical_infuser": "Магический Нап.",
+    "container.project_babylon_materials.magical_infuser": "Магический Наполнитель",
 
     "attribute.name.project_babylon_materials.crit_chance": "Шанс Крит. Удара",
     "attribute.name.project_babylon_materials.crit_damage": "Крит. Урон",

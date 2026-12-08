@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.recipe.CobaltSmeltingRecipe;
 import com.rave.projectbabylonmaterials.recipe.HammerPlatingRecipe;
 import com.rave.projectbabylonmaterials.recipe.MagicalInfuserRecipe;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +30,17 @@ public final class PBMRecipes {
                 @Override
                 public String toString() {
                     return ProjectBabylonMaterials.MODID + ":magical_infusing";
+                }
+            });
+
+    public static final RegistryObject<RecipeSerializer<CobaltSmeltingRecipe>> COBALT_SMELTING_SERIALIZER =
+            SERIALIZERS.register("cobalt_smelting", CobaltSmeltingRecipe.Serializer::new);
+
+    public static final RegistryObject<RecipeType<CobaltSmeltingRecipe>> COBALT_SMELTING_TYPE =
+            RECIPE_TYPES.register("cobalt_smelting", () -> new RecipeType<>() {
+                @Override
+                public String toString() {
+                    return ProjectBabylonMaterials.MODID + ":cobalt_smelting";
                 }
             });
 

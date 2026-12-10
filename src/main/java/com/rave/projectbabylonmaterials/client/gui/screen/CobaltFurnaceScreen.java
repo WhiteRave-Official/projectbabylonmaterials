@@ -1,15 +1,24 @@
 package com.rave.projectbabylonmaterials.client.gui.screen;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.menu.CobaltFurnaceMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class CobaltFurnaceScreen extends AbstractContainerScreen<CobaltFurnaceMenu> {
-    private static final int BACKGROUND = 0xFF131619;
-    private static final int PANEL = 0xFF191D22;
-    private static final int BORDER = 0xFF464D55;
+    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(
+            ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_ui.png");
+    private static final ResourceLocation FUEL_BAR = ResourceLocation.fromNamespaceAndPath(
+            ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_fuel_bar.png");
+    private static final ResourceLocation PROGRESS_BAR = ResourceLocation.fromNamespaceAndPath(
+            ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_progress_bar.png");
+    private static final int BAR_X = 53;
+    private static final int BAR_WIDTH = 107;
+    private static final int BAR_HEIGHT = 5;
     private static final int GOLD = 0xFFFFBC54;
     private static final int MUTED = 0xFFBAC0CA;
     private static final int COBALT = 0xFF659BD4;
@@ -22,38 +31,28 @@ public final class CobaltFurnaceScreen extends AbstractContainerScreen<CobaltFur
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        int x = leftPos;
-        int y = topPos;
-        graphics.fill(x, y, x + imageWidth, y + imageHeight, BACKGROUND);
-        graphics.renderOutline(x, y, imageWidth, imageHeight, BORDER);
-        graphics.fill(x + 10, y + 11, x + 19, y + 12, GOLD);
-        graphics.fill(x + 10, y + 22, x + 208, y + 109, PANEL);
-        graphics.renderOutline(x + 10, y + 22, 198, 87, BORDER);
-
-        for (var slot : menu.slots) {
-            graphics.fill(x + slot.x - 1, y + slot.y - 1, x + slot.x + 17, y + slot.y + 17, BACKGROUND);
-            graphics.renderOutline(x + slot.x - 1, y + slot.y - 1, 18, 18, BORDER);
-        }
+        RenderSystem.setShaderColor(1, 1, 1, 1);
+        graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight);
 
         for (int lane = 0; lane < 2; lane++) {
-            int row = y + 38 + lane * 27;
-            bar(graphics, x + 52, row, 109, menu.progressBar(lane, 107), COBALT);
-            graphics.drawString(font, ">", x + 163, row, COBALT, false);
+            int row = topPos + 39 + lane * 27;
+            int progress = menu.progressBar(lane, BAR_WIDTH);
+            if (progress > 0) {
+                graphics.blit(PROGRESS_BAR, leftPos + BAR_X, row, 0, 0, progress, BAR_HEIGHT, BAR_WIDTH, BAR_HEIGHT);
+            }
+            graphics.drawString(font, ">", leftPos + 165, row - 1, COBALT, false);
         }
-        bar(graphics, x + 52, y + 92, 109, menu.burnBar(107), GOLD);
-    }
-
-    private static void bar(GuiGraphics graphics, int x, int y, int width, int fill, int color) {
-        graphics.fill(x, y, x + width, y + 7, BACKGROUND);
-        graphics.renderOutline(x, y, width, 7, BORDER);
-        if (fill > 0) graphics.fill(x + 1, y + 1, x + 1 + fill, y + 6, color);
+        int fuel = menu.burnBar(BAR_WIDTH);
+        if (fuel > 0) {
+            graphics.blit(FUEL_BAR, leftPos + BAR_X, topPos + 93, 0, 0, fuel, BAR_HEIGHT, BAR_WIDTH, BAR_HEIGHT);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, 23, 8, GOLD, false);
         graphics.drawString(font, playerInventoryTitle, 28, 112, MUTED, false);
-        graphics.drawString(font, Component.translatable("gui.project_babylon_materials.cobalt_furnace.fuel"), 168, 92, MUTED, false);
+        graphics.drawString(font, Component.translatable("gui.project_babylon_materials.cobalt_furnace.fuel"), 165, 92, MUTED, false);
     }
 
     @Override

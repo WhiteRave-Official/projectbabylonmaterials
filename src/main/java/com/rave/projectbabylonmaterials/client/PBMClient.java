@@ -4,6 +4,8 @@ import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.client.gui.screen.CobaltFurnaceScreen;
 import com.rave.projectbabylonmaterials.client.gui.screen.MagicalInfuserScreen;
 import com.rave.projectbabylonmaterials.client.overlay.CombatStatsOverlay;
+import com.rave.projectbabylonmaterials.client.render.WorkshopModel;
+import com.rave.projectbabylonmaterials.init.PBMBlockEntities;
 import com.rave.projectbabylonmaterials.init.PBMMenus;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -11,10 +13,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+import software.bernie.geckolib.renderer.GeoBlockRenderer;
 
 @Mod.EventBusSubscriber(modid = ProjectBabylonMaterials.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class PBMClient {
@@ -36,6 +41,11 @@ public final class PBMClient {
     @SubscribeEvent
     public static void onRegisterGuiOverlays(RegisterGuiOverlaysEvent event) {
         event.registerAboveAll("combat_stats", CombatStatsOverlay.HUD);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(PBMBlockEntities.WORKSHOP.get(), context -> new GeoBlockRenderer<>(new WorkshopModel()));
     }
 
     private static void registerRangedDrawSpeedProperties() {

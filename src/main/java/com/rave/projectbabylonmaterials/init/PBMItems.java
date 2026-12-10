@@ -6,6 +6,9 @@ import com.rave.projectbabylonmaterials.item.smithhammer.DiamondSmithHammerItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.GoldenSmithHammerItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.IronSmithHammerItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.NetheriteSmithHammerItem;
+import com.rave.projectbabylonmaterials.item.custom.WorkshopBlockItem;
+import java.util.Arrays;
+import java.util.List;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -112,11 +115,32 @@ public final class PBMItems {
     public static final RegistryObject<Item> COBALT_FURNACE = ITEMS.register("cobalt_furnace",
             () -> new BlockItem(PBMBlocks.COBALT_FURNACE.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> CHAROVAR = ITEMS.register("charovar",
+            () -> new WorkshopBlockItem(PBMBlocks.CHAROVAR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> UPGRADED_CHAROVAR = ITEMS.register("upgraded_charovar",
+            () -> new WorkshopBlockItem(PBMBlocks.UPGRADED_CHAROVAR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> VALVE = ITEMS.register("valve",
+            () -> new WorkshopBlockItem(PBMBlocks.VALVE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> JAR = ITEMS.register("jar",
+            () -> new BlockItem(PBMBlocks.JAR.get(), new Item.Properties()));
+
+    public static final List<RegistryObject<Item>> BASIC_DECOCTIONS =
+            registerPotioneryItems("decoction", 1, 2, 3, 4, 5, 9, 15, 21, 22, 23);
+    public static final List<RegistryObject<Item>> ADVANCED_DECOCTIONS =
+            registerPotioneryItems("decoction", 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20);
+    public static final List<RegistryObject<Item>> ELIXIRS =
+            registerPotioneryItems("elixir", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
+
     private PBMItems() {
     }
 
     private static RegistryObject<Item> registerSimpleItem(String name) {
         return ITEMS.register(name, () -> new Item(new Item.Properties()));
+    }
+
+    private static List<RegistryObject<Item>> registerPotioneryItems(String type, int... variants) {
+        return Arrays.stream(variants).mapToObj(number -> registerSimpleItem(type + "_" + number)).toList();
     }
 
     public static void register(IEventBus eventBus) {

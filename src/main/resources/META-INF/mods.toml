@@ -33,6 +33,13 @@ ordering="NONE"
 side="BOTH"
 
 [[dependencies.project_babylon_materials]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.7.3,5)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.project_babylon_materials]]
 modId="photon"
 mandatory=true
 versionRange="[1.1.17,)"

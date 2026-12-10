@@ -174,8 +174,8 @@ public final class CobaltFurnaceBlockEntity extends BaseContainerBlockEntity imp
     }
 
     public static int cookingTicks(AbstractCookingRecipe recipe) {
-        int time = recipe.getCookingTime();
-        return Math.max(1, time / 2 + time % 2);
+        int speedTenths = recipe.getType() == RecipeType.SMELTING ? 26 : 13;
+        return (int) Math.max(1, (recipe.getCookingTime() * 10L + speedTenths - 1) / speedTenths);
     }
 
     private static final class CookingTypes {

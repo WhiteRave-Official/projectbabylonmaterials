@@ -73,6 +73,10 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.RUBY_BLOCK_ITEM.get());
                         output.accept(PBMItems.RUBY_ORE_ITEM.get());
                         output.accept(PBMItems.RUBY_DEEPSLATE_ORE_ITEM.get());
+                        output.accept(PBMItems.CHAROVAR.get());
+                        output.accept(PBMItems.UPGRADED_CHAROVAR.get());
+                        output.accept(PBMItems.VALVE.get());
+                        output.accept(PBMItems.JAR.get());
                         output.accept(PBMItems.COBALT_FURNACE.get());
                         output.accept(PBMItems.COBALT_BLOCK_ITEM.get());
                         output.accept(PBMItems.COBALT_ORE_ITEM.get());
@@ -80,6 +84,17 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.RAW_COBALT_ORE.get());
                         output.accept(PBMItems.COBALT_NUGGET.get());
                         output.accept(PBMItems.COBALT_INGOT.get());
+                    })
+                    .build());
+
+    public static final RegistryObject<CreativeModeTab> POTIONERY_TAB = CREATIVE_MODE_TABS.register("potionery_tab",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("creativetab.project_babylon_materials.potionery_tab"))
+                    .icon(() -> PBMItems.BASIC_DECOCTIONS.get(0).get().getDefaultInstance())
+                    .displayItems((parameters, output) -> {
+                        PBMItems.BASIC_DECOCTIONS.forEach(item -> output.accept(item.get()));
+                        PBMItems.ADVANCED_DECOCTIONS.forEach(item -> output.accept(item.get()));
+                        PBMItems.ELIXIRS.forEach(item -> output.accept(item.get()));
                     })
                     .build());
 

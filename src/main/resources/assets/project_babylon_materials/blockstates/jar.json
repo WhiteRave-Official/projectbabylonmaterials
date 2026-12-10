@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "facing=north,level=0": { "model": "project_babylon_materials:block/jar_empty" },
+    "facing=east,level=0": { "model": "project_babylon_materials:block/jar_empty", "y": 90 },
+    "facing=south,level=0": { "model": "project_babylon_materials:block/jar_empty", "y": 180 },
+    "facing=west,level=0": { "model": "project_babylon_materials:block/jar_empty", "y": 270 },
+    "facing=north,level=1": { "model": "project_babylon_materials:block/jar_almost_empty" },
+    "facing=east,level=1": { "model": "project_babylon_materials:block/jar_almost_empty", "y": 90 },
+    "facing=south,level=1": { "model": "project_babylon_materials:block/jar_almost_empty", "y": 180 },
+    "facing=west,level=1": { "model": "project_babylon_materials:block/jar_almost_empty", "y": 270 },
+    "facing=north,level=2": { "model": "project_babylon_materials:block/jar_half_full" },
+    "facing=east,level=2": { "model": "project_babylon_materials:block/jar_half_full", "y": 90 },
+    "facing=south,level=2": { "model": "project_babylon_materials:block/jar_half_full", "y": 180 },
+    "facing=west,level=2": { "model": "project_babylon_materials:block/jar_half_full", "y": 270 },
+    "facing=north,level=3": { "model": "project_babylon_materials:block/jar_almost_full" },
+    "facing=east,level=3": { "model": "project_babylon_materials:block/jar_almost_full", "y": 90 },
+    "facing=south,level=3": { "model": "project_babylon_materials:block/jar_almost_full", "y": 180 },
+    "facing=west,level=3": { "model": "project_babylon_materials:block/jar_almost_full", "y": 270 },
+    "facing=north,level=4": { "model": "project_babylon_materials:block/jar_full" },
+    "facing=east,level=4": { "model": "project_babylon_materials:block/jar_full", "y": 90 },
+    "facing=south,level=4": { "model": "project_babylon_materials:block/jar_full", "y": 180 },
+    "facing=west,level=4": { "model": "project_babylon_materials:block/jar_full", "y": 270 }
+  }
+}

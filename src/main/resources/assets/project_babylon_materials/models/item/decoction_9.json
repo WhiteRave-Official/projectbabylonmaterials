@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "project_babylon_materials:item/potionery/decoction9"
+  }
+}

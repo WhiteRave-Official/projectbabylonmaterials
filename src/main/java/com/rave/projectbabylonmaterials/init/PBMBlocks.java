@@ -2,7 +2,9 @@ package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.block.custom.CobaltFurnaceBlock;
+import com.rave.projectbabylonmaterials.block.custom.JarBlock;
 import com.rave.projectbabylonmaterials.block.custom.MagicalInfuserBlock;
+import com.rave.projectbabylonmaterials.block.custom.WorkshopBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -122,6 +124,22 @@ public final class PBMBlocks {
                     .lightLevel(state -> state.getValue(CobaltFurnaceBlock.LIT) ? 13 : 0)
                     .noOcclusion()
                     .requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> CHAROVAR = BLOCKS.register("charovar",
+            () -> new WorkshopBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(2.0F).sound(SoundType.METAL).noOcclusion()));
+
+    public static final RegistryObject<Block> UPGRADED_CHAROVAR = BLOCKS.register("upgraded_charovar",
+            () -> new WorkshopBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(2.0F).sound(SoundType.METAL).noOcclusion()));
+
+    public static final RegistryObject<Block> VALVE = BLOCKS.register("valve",
+            () -> new WorkshopBlock.Valve(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(1.0F).sound(SoundType.METAL).noOcclusion()));
+
+    public static final RegistryObject<Block> JAR = BLOCKS.register("jar",
+            () -> new JarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
+                    .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
 
     private PBMBlocks() {
     }

@@ -3,6 +3,7 @@ package com.rave.projectbabylonmaterials.init;
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.block.entity.CobaltFurnaceBlockEntity;
 import com.rave.projectbabylonmaterials.block.entity.MagicalInfuserBlockEntity;
+import com.rave.projectbabylonmaterials.block.entity.WorkshopBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -20,6 +21,10 @@ public final class PBMBlockEntities {
     public static final RegistryObject<BlockEntityType<CobaltFurnaceBlockEntity>> COBALT_FURNACE =
             BLOCK_ENTITY_TYPES.register("cobalt_furnace", () ->
                     BlockEntityType.Builder.of(CobaltFurnaceBlockEntity::new, PBMBlocks.COBALT_FURNACE.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<WorkshopBlockEntity>> WORKSHOP =
+            BLOCK_ENTITY_TYPES.register("workshop", () -> BlockEntityType.Builder.of(WorkshopBlockEntity::new,
+                    PBMBlocks.CHAROVAR.get(), PBMBlocks.UPGRADED_CHAROVAR.get(), PBMBlocks.VALVE.get()).build(null));
 
     private PBMBlockEntities() {
     }

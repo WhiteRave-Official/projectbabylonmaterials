@@ -42,7 +42,7 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
     private static final int DATA_MAX_PROGRESS = 2;
 
     private static final int DEFAULT_CRAFT_TIME = 200;
-    private static final int FUEL_OPERATIONS_PER_DUST = 20;
+    public static final int FUEL_OPERATIONS_PER_DUST = 20;
 
     private NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
     private int fuelOperations;

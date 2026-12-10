@@ -50,6 +50,7 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.MAGICAL_ICE_DEEPSLATE_ORE_ITEM.get());
                         output.accept(PBMItems.STEEL_BLOCK_ITEM.get());
                         output.accept(PBMItems.MAGICAL_INFUSER_BLOCK_ITEM.get());
+                        output.accept(PBMItems.ALCHEMY_MIXER.get());
                         output.accept(PBMItems.MAGICAL_ICE_SHARD.get());
                         output.accept(PBMItems.MAGIC_DUST.get());
                         output.accept(PBMItems.GEM_DUST.get());

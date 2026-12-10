@@ -6,6 +6,7 @@ import com.rave.projectbabylonmaterials.init.PBMItems;
 import com.rave.projectbabylonmaterials.init.PBMRecipes;
 import com.rave.projectbabylonmaterials.recipe.MagicalInfuserRecipe;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -68,6 +69,21 @@ public class MagicalInfuserMenu extends AbstractContainerMenu {
             return container;
         }
         throw new IllegalStateException("Menu provider is not a container");
+    }
+
+    public boolean isAlchemyMixer() {
+        return container instanceof MagicalInfuserBlockEntity infuser && infuser.isAlchemyMixer();
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == 1 && player instanceof ServerPlayer server
+                && container instanceof MagicalInfuserBlockEntity infuser
+                && getCarried().isEmpty() && isAlchemyMixer() && stillValid(player)) {
+            infuser.openMixing(server);
+            return true;
+        }
+        return false;
     }
 
     public int getFuelOperations() {

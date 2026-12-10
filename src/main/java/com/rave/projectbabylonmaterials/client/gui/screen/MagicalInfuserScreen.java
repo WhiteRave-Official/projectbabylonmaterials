@@ -91,6 +91,23 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
     }
 
     @Override
+    protected void init() {
+        super.init();
+        if (menu.isAlchemyMixer()) {
+            addRenderableWidget(new AlchemyMixerTabButton(leftPos, topPos, menu, false, true));
+            addRenderableWidget(new AlchemyMixerTabButton(leftPos, topPos, menu, true, false));
+        }
+    }
+
+    @Override
+    protected boolean hasClickedOutside(double mouseX, double mouseY, int left, int top, int button) {
+        if (menu.isAlchemyMixer() && mouseX >= left - 28 && mouseX < left && mouseY >= top + 16 && mouseY < top + 71) {
+            return false;
+        }
+        return super.hasClickedOutside(mouseX, mouseY, left, top, button);
+    }
+
+    @Override
     protected void containerTick() {
         super.containerTick();
         if (minecraft != null && minecraft.level != null) {

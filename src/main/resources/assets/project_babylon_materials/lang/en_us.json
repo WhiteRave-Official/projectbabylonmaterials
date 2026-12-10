@@ -1,4 +1,7 @@
 {
+    "block.project_babylon_materials.alchemy_mixer": "Alchemy Mixer",
+    "container.project_babylon_materials.alchemy_mixing": "Mixing",
+    "gui.project_babylon_materials.alchemy_mixer.infusing": "Infusing",
     "creativetab.project_babylon_materials.potionery_tab": "Potion Brewing",
     "item.project_babylon_materials.decoction_1": "Decoction 1",
     "item.project_babylon_materials.decoction_2": "Decoction 2",

@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.menu.AlchemyMixingMenu;
 import com.rave.projectbabylonmaterials.menu.CobaltFurnaceMenu;
 import com.rave.projectbabylonmaterials.menu.MagicalInfuserMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -19,6 +20,9 @@ public final class PBMMenus {
 
     public static final RegistryObject<MenuType<CobaltFurnaceMenu>> COBALT_FURNACE =
             MENUS.register("cobalt_furnace", () -> IForgeMenuType.create((id, inventory, buffer) -> new CobaltFurnaceMenu(id, inventory)));
+
+    public static final RegistryObject<MenuType<AlchemyMixingMenu>> ALCHEMY_MIXING =
+            MENUS.register("alchemy_mixing", () -> IForgeMenuType.create(AlchemyMixingMenu::new));
 
     private PBMMenus() {
     }

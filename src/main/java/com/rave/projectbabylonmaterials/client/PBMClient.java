@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.client;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.client.gui.screen.AlchemyMixingScreen;
 import com.rave.projectbabylonmaterials.client.gui.screen.CobaltFurnaceScreen;
 import com.rave.projectbabylonmaterials.client.gui.screen.MagicalInfuserScreen;
 import com.rave.projectbabylonmaterials.client.overlay.CombatStatsOverlay;
@@ -33,6 +34,7 @@ public final class PBMClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MenuScreens.register(PBMMenus.MAGICAL_INFUSER_MENU.get(), MagicalInfuserScreen::new);
+            MenuScreens.register(PBMMenus.ALCHEMY_MIXING.get(), AlchemyMixingScreen::new);
             MenuScreens.register(PBMMenus.COBALT_FURNACE.get(), CobaltFurnaceScreen::new);
             registerRangedDrawSpeedProperties();
         });

@@ -16,7 +16,7 @@ public final class PBMBlockEntities {
 
     public static final RegistryObject<BlockEntityType<MagicalInfuserBlockEntity>> MAGICAL_INFUSER_BLOCK_ENTITY =
             BLOCK_ENTITY_TYPES.register("magical_infuser", () ->
-                    BlockEntityType.Builder.of(MagicalInfuserBlockEntity::new, PBMBlocks.MAGICAL_INFUSER_BLOCK.get()).build(null));
+                    BlockEntityType.Builder.of(MagicalInfuserBlockEntity::new, PBMBlocks.MAGICAL_INFUSER_BLOCK.get(), PBMBlocks.ALCHEMY_MIXER.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<CobaltFurnaceBlockEntity>> COBALT_FURNACE =
             BLOCK_ENTITY_TYPES.register("cobalt_furnace", () ->

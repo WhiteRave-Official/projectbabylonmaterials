@@ -1,4 +1,7 @@
 {
+    "block.project_babylon_materials.alchemy_mixer": "Алхимический Смешиватель",
+    "container.project_babylon_materials.alchemy_mixing": "Смешивание",
+    "gui.project_babylon_materials.alchemy_mixer.infusing": "Наполнение",
     "creativetab.project_babylon_materials.potionery_tab": "Зельеварение",
     "item.project_babylon_materials.decoction_1": "Отвар 1",
     "item.project_babylon_materials.decoction_2": "Отвар 2",

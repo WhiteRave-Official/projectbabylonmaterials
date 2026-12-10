@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.block.custom.AlchemyMixerBlock;
 import com.rave.projectbabylonmaterials.block.custom.CobaltFurnaceBlock;
 import com.rave.projectbabylonmaterials.block.custom.JarBlock;
 import com.rave.projectbabylonmaterials.block.custom.MagicalInfuserBlock;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -140,6 +142,11 @@ public final class PBMBlocks {
     public static final RegistryObject<Block> JAR = BLOCKS.register("jar",
             () -> new JarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
                     .strength(0.3F).sound(SoundType.GLASS).noOcclusion()));
+
+    public static final RegistryObject<Block> ALCHEMY_MIXER = BLOCKS.register("alchemy_mixer",
+            () -> new AlchemyMixerBlock(BlockBehaviour.Properties.copy(MAGICAL_INFUSER_BLOCK.get())
+                    .pushReaction(PushReaction.BLOCK)
+                    .lightLevel(state -> state.getValue(MagicalInfuserBlock.LIT) ? 10 : 0)));
 
     private PBMBlocks() {
     }

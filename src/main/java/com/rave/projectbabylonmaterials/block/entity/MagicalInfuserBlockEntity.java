@@ -2,6 +2,11 @@ package com.rave.projectbabylonmaterials.block.entity;
 
 import com.rave.projectbabylonmaterials.block.custom.MagicalInfuserBlock;
 import com.rave.projectbabylonmaterials.init.PBMBlockEntities;
+import com.rave.projectbabylonmaterials.init.PBMBlocks;
+import com.rave.projectbabylonmaterials.menu.AlchemyMixingMenu;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraftforge.network.NetworkHooks;
 import com.rave.projectbabylonmaterials.init.PBMItems;
 import com.rave.projectbabylonmaterials.init.PBMRecipes;
 import com.rave.projectbabylonmaterials.menu.MagicalInfuserMenu;
@@ -185,6 +190,18 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
 
     public ContainerData getData() {
         return data;
+    }
+
+    public boolean isAlchemyMixer() {
+        return getBlockState().is(PBMBlocks.ALCHEMY_MIXER.get());
+    }
+
+    public void openMixing(ServerPlayer player) {
+        if (isAlchemyMixer() && stillValid(player)) {
+            NetworkHooks.openScreen(player, new SimpleMenuProvider(
+                    (id, inventory, ignored) -> new AlchemyMixingMenu(id, inventory, this),
+                    Component.translatable("container.project_babylon_materials.alchemy_mixing")), getBlockPos());
+        }
     }
 
     @Override

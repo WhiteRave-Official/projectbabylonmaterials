@@ -132,6 +132,9 @@ public final class PBMItems {
     public static final List<RegistryObject<Item>> ELIXIRS =
             registerPotioneryItems("elixir", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
 
+    public static final RegistryObject<Item> ALCHEMY_MIXER = ITEMS.register("alchemy_mixer",
+            () -> new BlockItem(PBMBlocks.ALCHEMY_MIXER.get(), new Item.Properties()));
+
     private PBMItems() {
     }
 

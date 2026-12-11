@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores",
+    "project_babylon_materials:cobalt_ore",
+    "project_babylon_materials:deepslate_cobalt_ore",
+    "project_babylon_materials:ruby_ore",
+    "project_babylon_materials:ruby_deepslate_ore",
+    "project_babylon_materials:magical_ice_deepslate_ore"
+  ]
+}

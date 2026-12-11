@@ -1,0 +1,33 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye",
+      "liquid_color": "#98575B"
+    },
+    {
+      "item": "minecraft:glow_ink_sac",
+      "liquid_color": "#72B9C1"
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "liquid_color": "#EDB35B"
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "liquid_color": "#EDB35B"
+    },
+    {
+      "item": "project_babylon_materials:rayleaf",
+      "liquid_color": "#779FA0"
+    },
+    {
+      "item": "project_babylon_materials:rayleaf",
+      "liquid_color": "#779FA0"
+    }
+  ],
+  "stirs": 4,
+  "result": {
+    "item": "project_babylon_materials:decoction_23"
+  }
+}

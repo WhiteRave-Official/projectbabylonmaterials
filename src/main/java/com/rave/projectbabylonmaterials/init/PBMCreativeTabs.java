@@ -91,11 +91,91 @@ public final class PBMCreativeTabs {
     public static final RegistryObject<CreativeModeTab> POTIONERY_TAB = CREATIVE_MODE_TABS.register("potionery_tab",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("creativetab.project_babylon_materials.potionery_tab"))
-                    .icon(() -> PBMItems.BASIC_DECOCTIONS.get(0).get().getDefaultInstance())
+                    .icon(() -> PBMItems.DECOCTION_1.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
-                        PBMItems.BASIC_DECOCTIONS.forEach(item -> output.accept(item.get()));
-                        PBMItems.ADVANCED_DECOCTIONS.forEach(item -> output.accept(item.get()));
-                        PBMItems.ELIXIRS.forEach(item -> output.accept(item.get()));
+                        output.accept(PBMItems.ALCHEMISTS_MONOCLE.get());
+                        output.accept(PBMItems.DECOCTION_1.get());
+                        output.accept(PBMItems.DECOCTION_2.get());
+                        output.accept(PBMItems.DECOCTION_3.get());
+                        output.accept(PBMItems.DECOCTION_4.get());
+                        output.accept(PBMItems.DECOCTION_5.get());
+                        output.accept(PBMItems.DECOCTION_9.get());
+                        output.accept(PBMItems.DECOCTION_15.get());
+                        output.accept(PBMItems.DECOCTION_21.get());
+                        output.accept(PBMItems.DECOCTION_22.get());
+                        output.accept(PBMItems.DECOCTION_23.get());
+
+                        output.accept(PBMItems.DECOCTION_6.get());
+                        output.accept(PBMItems.DECOCTION_7.get());
+                        output.accept(PBMItems.DECOCTION_8.get());
+                        output.accept(PBMItems.DECOCTION_10.get());
+                        output.accept(PBMItems.DECOCTION_11.get());
+                        output.accept(PBMItems.DECOCTION_12.get());
+                        output.accept(PBMItems.DECOCTION_13.get());
+                        output.accept(PBMItems.DECOCTION_14.get());
+                        output.accept(PBMItems.DECOCTION_16.get());
+                        output.accept(PBMItems.DECOCTION_17.get());
+                        output.accept(PBMItems.DECOCTION_18.get());
+                        output.accept(PBMItems.DECOCTION_19.get());
+                        output.accept(PBMItems.DECOCTION_20.get());
+
+                        output.accept(PBMItems.ELIXIR_1.get());
+                        output.accept(PBMItems.ELIXIR_2.get());
+                        output.accept(PBMItems.ELIXIR_3.get());
+                        output.accept(PBMItems.ELIXIR_4.get());
+                        output.accept(PBMItems.ELIXIR_5.get());
+                        output.accept(PBMItems.ELIXIR_6.get());
+                        output.accept(PBMItems.ELIXIR_7.get());
+                        output.accept(PBMItems.ELIXIR_8.get());
+                        output.accept(PBMItems.ELIXIR_9.get());
+                        output.accept(PBMItems.ELIXIR_10.get());
+                        output.accept(PBMItems.ELIXIR_11.get());
+                        output.accept(PBMItems.ELIXIR_12.get());
+                        output.accept(PBMItems.ELIXIR_13.get());
+                        output.accept(PBMItems.ELIXIR_14.get());
+                        output.accept(PBMItems.ELIXIR_15.get());
+                        output.accept(PBMItems.ELIXIR_16.get());
+                    })
+                    .build());
+
+    public static final RegistryObject<CreativeModeTab> FLOWERS_TAB = CREATIVE_MODE_TABS.register("flowers_tab",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("creativetab.project_babylon_materials.flowers_tab"))
+                    .icon(() -> PBMItems.CRIMSON_ORCHID.get().getDefaultInstance())
+                    .displayItems((parameters, output) -> {
+                        output.accept(PBMItems.CRIMSON_ORCHID.get());
+                        output.accept(PBMItems.COPPER_STARFLOWER.get());
+                        output.accept(PBMItems.DUSK_CORNFLOWER.get());
+                        output.accept(PBMItems.SUNBLOOM.get());
+                        output.accept(PBMItems.PINK_HEATHER.get());
+                        output.accept(PBMItems.CREAM_PRIMROSE.get());
+                        output.accept(PBMItems.FROSTBLOOM.get());
+                        output.accept(PBMItems.AZURE_PRIMROSE.get());
+                        output.accept(PBMItems.SCARLET_POPPY.get());
+                        output.accept(PBMItems.CORAL_ROSE.get());
+                        output.accept(PBMItems.SNOWBELL.get());
+                        output.accept(PBMItems.MOON_VIOLET.get());
+                        output.accept(PBMItems.AMBER_CHAMOMILE.get());
+                        output.accept(PBMItems.MINT_LAMIUM.get());
+                        output.accept(PBMItems.DAWN_LILYPAD.get());
+                        output.accept(PBMItems.AMETHYST_THISTLE.get());
+                        output.accept(PBMItems.FIRE_LILY.get());
+                    })
+                    .build());
+
+    public static final RegistryObject<CreativeModeTab> HERBS_TAB = CREATIVE_MODE_TABS.register("herbs_tab",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("creativetab.project_babylon_materials.herbs_tab"))
+                    .icon(() -> PBMItems.STAR_GRASS.get().getDefaultInstance())
+                    .displayItems((parameters, output) -> {
+                        output.accept(PBMItems.LEAF_01.get());
+                        output.accept(PBMItems.STAR_GRASS.get());
+                        output.accept(PBMItems.LEAF_03.get());
+                        output.accept(PBMItems.GOLDLEAF.get());
+                        output.accept(PBMItems.MEADOWCURL.get());
+                        output.accept(PBMItems.SICKLELEAF.get());
+                        output.accept(PBMItems.COMB_FERN.get());
+                        output.accept(PBMItems.RAYLEAF.get());
                     })
                     .build());
 

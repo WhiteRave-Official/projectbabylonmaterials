@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:rabbit_foot",
+      "liquid_color": "#BC8A51"
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "liquid_color": "#8FC66E"
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "liquid_color": "#8FC66E"
+    },
+    {
+      "item": "minecraft:sunflower",
+      "liquid_color": "#D6AE46"
+    },
+    {
+      "item": "project_babylon_materials:dawn_lilypad",
+      "liquid_color": "#D8757D"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_2"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:star_grass",
+      "liquid_color": "#8FBA76"
+    },
+    {
+      "item": "project_babylon_materials:frostbloom",
+      "liquid_color": "#A9CFE5"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5277CF"
+    },
+    {
+      "item": "project_babylon_materials:amethyst_thistle",
+      "liquid_color": "#AB57B7"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "liquid_color": "#9A72C0"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "liquid_color": "#E2B55D"
+    }
+  ],
+  "stirs": 4,
+  "result": {
+    "item": "project_babylon_materials:decoction_16"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder",
+      "liquid_color": "#DE9B42"
+    },
+    {
+      "item": "minecraft:beetroot",
+      "liquid_color": "#A64F58"
+    },
+    {
+      "item": "minecraft:beetroot",
+      "liquid_color": "#A64F58"
+    },
+    {
+      "item": "project_babylon_materials:scarlet_poppy",
+      "liquid_color": "#DE454B"
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "liquid_color": "#D5AC51"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_5"
+  }
+}

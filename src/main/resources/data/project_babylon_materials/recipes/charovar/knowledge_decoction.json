@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:moon_violet",
+      "liquid_color": "#8B74BA"
+    },
+    {
+      "item": "minecraft:sugar",
+      "liquid_color": "#E0DBCD"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "liquid_color": "#E1AC5C"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5274B7"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5274B7"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_17"
+  }
+}

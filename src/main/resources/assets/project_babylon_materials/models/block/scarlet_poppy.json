@@ -1,0 +1,139 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "project_babylon_materials:block/flowers/scarlet_poppy",
+		"1": "project_babylon_materials:block/flowers/scarlet_poppy1",
+		"particle": "project_babylon_materials:block/flowers/scarlet_poppy"
+	},
+	"elements": [
+		{
+			"name": "Stem and leaves A",
+			"from": [5, 0, 8],
+			"to": [11, 8.85, 8],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 8, 7, 16], "texture": "#0"},
+				"south": {"uv": [7, 8, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Stem and leaves B",
+			"from": [5, 0, 8],
+			"to": [11, 8.85, 8],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 8, 7, 16], "texture": "#0"},
+				"south": {"uv": [7, 8, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Crimson rear petal",
+			"from": [4.55, 8.7, 2.7],
+			"to": [11.45, 8.7, 8.12],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, 8.7, 8]},
+			"faces": {
+				"up": {"uv": [0, 0, 7, 7], "texture": "#0"},
+				"down": {"uv": [0, 0, 7, 7], "rotation": 180, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Coral front petal",
+			"from": [4.8, 8.65, 7.88],
+			"to": [11.2, 8.65, 13.3],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 8.65, 8]},
+			"faces": {
+				"up": {"uv": [0, 0, 7, 7], "rotation": 180, "texture": "#0"},
+				"down": {"uv": [0, 0, 7, 7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left petal",
+			"from": [2.5, 8.6, 4.7],
+			"to": [8.12, 8.6, 11.3],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 8.6, 8]},
+			"faces": {
+				"up": {"uv": [0, 0, 7, 7], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 0, 7, 7], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right petal",
+			"from": [7.88, 8.6, 4.7],
+			"to": [13.5, 8.6, 11.3],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [8, 8.6, 8]},
+			"faces": {
+				"up": {"uv": [0, 7, 7, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 7, 7, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Crimson rear petal",
+			"from": [4.55, 6.7, 2.7],
+			"to": [11.45, 6.7, 8.12],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, 6.7, 8]},
+			"faces": {
+				"up": {"uv": [0, 0, 7, 7], "texture": "#0"},
+				"down": {"uv": [0, 0, 7, 7], "rotation": 180, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right petal",
+			"from": [7.88, 6.6, 4.7],
+			"to": [13.5, 6.6, 11.3],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [8, 6.6, 8]},
+			"faces": {
+				"up": {"uv": [0, 7, 7, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 7, 7, 0], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Coral front petal",
+			"from": [4.8, 6.65, 7.88],
+			"to": [11.2, 6.65, 13.3],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 6.65, 8]},
+			"faces": {
+				"up": {"uv": [0, 0, 7, 7], "rotation": 180, "texture": "#0"},
+				"down": {"uv": [0, 0, 7, 7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left petal",
+			"from": [2.5, 6.6, 4.7],
+			"to": [8.12, 6.6, 11.3],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8, 6.6, 8]},
+			"faces": {
+				"up": {"uv": [0, 0, 7, 7], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [0, 0, 7, 7], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"from": [6.7, 9.3, 6.7],
+			"to": [9.5, 10.6, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.6, 10.2, 7]},
+			"faces": {
+				"north": {"uv": [3, 0, 6, 2], "texture": "#1"},
+				"east": {"uv": [3, 2, 6, 4], "texture": "#1"},
+				"south": {"uv": [3, 4, 6, 6], "texture": "#1"},
+				"west": {"uv": [0, 6, 3, 8], "texture": "#1"},
+				"up": {"uv": [3, 3, 0, 0], "texture": "#1"},
+				"down": {"uv": [3, 3, 0, 6], "texture": "#1"}
+			}
+		},
+		{
+			"from": [7.4, 10.5, 7.4],
+			"to": [8.8, 11.1, 8.9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.6, 11.5, 7]},
+			"faces": {
+				"north": {"uv": [4, 6, 5, 7], "texture": "#1"},
+				"east": {"uv": [6, 0, 8, 1], "texture": "#1"},
+				"south": {"uv": [6, 4, 7, 5], "texture": "#1"},
+				"west": {"uv": [6, 1, 8, 2], "texture": "#1"},
+				"up": {"uv": [7, 4, 6, 2], "texture": "#1"},
+				"down": {"uv": [4, 6, 3, 8], "texture": "#1"}
+			}
+		}
+	]
+}

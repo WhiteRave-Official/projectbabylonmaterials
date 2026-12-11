@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "minecraft:spider_eye",
+      "liquid_color": "#9D3A45"
+    },
+    {
+      "item": "minecraft:fermented_spider_eye",
+      "liquid_color": "#874650"
+    },
+    {
+      "item": "minecraft:poisonous_potato",
+      "liquid_color": "#879446"
+    },
+    {
+      "item": "minecraft:rotten_flesh",
+      "liquid_color": "#915C45"
+    },
+    {
+      "item": "minecraft:wither_rose",
+      "liquid_color": "#514454"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_20"
+  }
+}

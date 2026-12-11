@@ -1,0 +1,33 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:feather",
+      "liquid_color": "#D3D4CC"
+    },
+    {
+      "item": "minecraft:feather",
+      "liquid_color": "#D3D4CC"
+    },
+    {
+      "item": "minecraft:sugar",
+      "liquid_color": "#D5D5BC"
+    },
+    {
+      "item": "minecraft:sugar",
+      "liquid_color": "#D5D5BC"
+    },
+    {
+      "item": "project_babylon_materials:meadowcurl",
+      "liquid_color": "#7FA87A"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "liquid_color": "#C4A252"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_15"
+  }
+}

@@ -23,7 +23,7 @@ public final class PBMBlockEntities {
                     BlockEntityType.Builder.of(CobaltFurnaceBlockEntity::new, PBMBlocks.COBALT_FURNACE.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<WorkshopBlockEntity>> WORKSHOP =
-            BLOCK_ENTITY_TYPES.register("workshop", () -> BlockEntityType.Builder.of(WorkshopBlockEntity::new,
+            BLOCK_ENTITY_TYPES.register("workshop", () -> BlockEntityType.Builder.of(WorkshopBlockEntity::create,
                     PBMBlocks.CHAROVAR.get(), PBMBlocks.UPGRADED_CHAROVAR.get(), PBMBlocks.VALVE.get()).build(null));
 
     private PBMBlockEntities() {

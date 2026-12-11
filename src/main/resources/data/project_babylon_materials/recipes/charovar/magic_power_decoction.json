@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:frostbloom",
+      "liquid_color": "#9AC8E8"
+    },
+    {
+      "item": "project_babylon_materials:snowbell",
+      "liquid_color": "#D0DFF0"
+    },
+    {
+      "item": "project_babylon_materials:azure_primrose",
+      "liquid_color": "#689BC4"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "liquid_color": "#8873C5"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5571C5"
+    }
+  ],
+  "stirs": 4,
+  "result": {
+    "item": "project_babylon_materials:decoction_19"
+  }
+}

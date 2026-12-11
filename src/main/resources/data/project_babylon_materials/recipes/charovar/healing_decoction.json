@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:amber_chamomile",
+      "liquid_color": "#D08046"
+    },
+    {
+      "item": "project_babylon_materials:amber_chamomile",
+      "liquid_color": "#D08046"
+    },
+    {
+      "item": "minecraft:dandelion",
+      "liquid_color": "#E8CB54"
+    },
+    {
+      "item": "minecraft:dandelion",
+      "liquid_color": "#E8CB54"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice",
+      "liquid_color": "#D97056"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_1"
+  }
+}

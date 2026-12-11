@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:fire_lily",
+      "liquid_color": "#E47532"
+    },
+    {
+      "item": "project_babylon_materials:sunbloom",
+      "liquid_color": "#EDAB37"
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "liquid_color": "#E68D39"
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "liquid_color": "#E9A64E"
+    },
+    {
+      "item": "minecraft:nether_wart",
+      "liquid_color": "#AA332D"
+    }
+  ],
+  "stirs": 4,
+  "result": {
+    "item": "project_babylon_materials:decoction_10"
+  }
+}

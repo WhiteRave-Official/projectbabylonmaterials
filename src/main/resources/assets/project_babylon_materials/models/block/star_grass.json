@@ -1,0 +1,52 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "project_babylon_materials:block/star_grass",
+		"particle": "project_babylon_materials:block/star_grass"
+	},
+	"elements": [
+		{
+			"name": "Low star sprig B",
+			"from": [-1.55416, 0, 7.17],
+			"to": [15.95196, 16.22234, 7.17],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.1989, 0, 7.17]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"south": {"uv": [16, 0, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Low star sprig B",
+			"from": [0.04804, 0, 7.17],
+			"to": [17.55416, 16.22234, 7.17],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8.8011, 0, 7.17]},
+			"faces": {
+				"north": {"uv": [16, 0, 0, 16], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Low star sprig B",
+			"from": [0.04804, 0, 8.83],
+			"to": [17.55416, 16.22234, 8.83],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8.8011, 0, 8.83]},
+			"faces": {
+				"north": {"uv": [16, 0, 0, 16], "texture": "#0"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Low star sprig B",
+			"from": [-1.55416, 0, 8.83],
+			"to": [15.95196, 16.22234, 8.83],
+			"rotation": {"angle": 45, "axis": "y", "origin": [7.1989, 0, 8.83]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"south": {"uv": [16, 0, 0, 16], "texture": "#0"}
+			}
+		}
+	]
+}

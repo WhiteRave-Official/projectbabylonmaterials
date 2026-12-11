@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:sickleleaf",
+      "liquid_color": "#729753"
+    },
+    {
+      "item": "project_babylon_materials:meadowcurl",
+      "liquid_color": "#88A064"
+    },
+    {
+      "item": "minecraft:redstone",
+      "liquid_color": "#B14342"
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "liquid_color": "#D5A445"
+    },
+    {
+      "item": "minecraft:sugar",
+      "liquid_color": "#D3D7C6"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_18"
+  }
+}

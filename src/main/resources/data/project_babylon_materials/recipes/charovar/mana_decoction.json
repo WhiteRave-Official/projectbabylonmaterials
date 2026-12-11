@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5277CF"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5277CF"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "liquid_color": "#8D70D7"
+    },
+    {
+      "item": "project_babylon_materials:mint_lamium",
+      "liquid_color": "#8DC6A2"
+    },
+    {
+      "item": "project_babylon_materials:frostbloom",
+      "liquid_color": "#A7D6E6"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_3"
+  }
+}

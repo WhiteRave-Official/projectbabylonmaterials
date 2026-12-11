@@ -2,13 +2,22 @@ package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.block.custom.AlchemyMixerBlock;
+import com.rave.projectbabylonmaterials.block.custom.CharovarBlock;
 import com.rave.projectbabylonmaterials.block.custom.CobaltFurnaceBlock;
 import com.rave.projectbabylonmaterials.block.custom.JarBlock;
 import com.rave.projectbabylonmaterials.block.custom.MagicalInfuserBlock;
 import com.rave.projectbabylonmaterials.block.custom.WorkshopBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.WaterlilyBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -128,12 +137,12 @@ public final class PBMBlocks {
                     .requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Block> CHAROVAR = BLOCKS.register("charovar",
-            () -> new WorkshopBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-                    .strength(2.0F).sound(SoundType.METAL).noOcclusion()));
+            () -> new CharovarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(2.0F).sound(SoundType.METAL).noOcclusion(), 5));
 
     public static final RegistryObject<Block> UPGRADED_CHAROVAR = BLOCKS.register("upgraded_charovar",
-            () -> new WorkshopBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-                    .strength(2.0F).sound(SoundType.METAL).noOcclusion()));
+            () -> new CharovarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(2.0F).sound(SoundType.METAL).noOcclusion(), 8));
 
     public static final RegistryObject<Block> VALVE = BLOCKS.register("valve",
             () -> new WorkshopBlock.Valve(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
@@ -147,6 +156,44 @@ public final class PBMBlocks {
             () -> new AlchemyMixerBlock(BlockBehaviour.Properties.copy(MAGICAL_INFUSER_BLOCK.get())
                     .pushReaction(PushReaction.BLOCK)
                     .lightLevel(state -> state.getValue(MagicalInfuserBlock.LIT) ? 10 : 0)));
+
+    public static final RegistryObject<Block> CRIMSON_ORCHID = registerFlower("crimson_orchid");
+    public static final RegistryObject<Block> COPPER_STARFLOWER = registerFlower("copper_starflower");
+    public static final RegistryObject<Block> SUNBLOOM = registerFlower("sunbloom");
+    public static final RegistryObject<Block> AZURE_PRIMROSE = registerFlower("azure_primrose");
+    public static final RegistryObject<Block> CORAL_ROSE = registerFlower("coral_rose");
+    public static final RegistryObject<Block> SNOWBELL = registerFlower("snowbell");
+    public static final RegistryObject<Block> AMBER_CHAMOMILE = registerFlower("amber_chamomile");
+    public static final RegistryObject<Block> MINT_LAMIUM = registerFlower("mint_lamium");
+    public static final RegistryObject<Block> DAWN_LILYPAD = BLOCKS.register("dawn_lilypad",
+            () -> new WaterlilyBlock(BlockBehaviour.Properties.copy(Blocks.LILY_PAD)));
+    public static final RegistryObject<Block> AMETHYST_THISTLE = registerFlower("amethyst_thistle");
+    public static final RegistryObject<Block> FROSTBLOOM = registerFlower("frostbloom");
+    public static final RegistryObject<Block> FIRE_LILY = registerFlower("fire_lily");
+    public static final RegistryObject<Block> CREAM_PRIMROSE = registerFlower("cream_primrose");
+    public static final RegistryObject<Block> MOON_VIOLET = registerFlower("moon_violet");
+    public static final RegistryObject<Block> DUSK_CORNFLOWER = registerFlower("dusk_cornflower");
+    public static final RegistryObject<Block> SCARLET_POPPY = registerFlower("scarlet_poppy");
+
+    public static final RegistryObject<Block> STAR_GRASS = registerFlower("star_grass");
+    public static final RegistryObject<Block> GOLDLEAF = registerFlower("goldleaf");
+
+    public static final RegistryObject<Block> MEADOWCURL = registerFlower("meadowcurl");
+    public static final RegistryObject<Block> SICKLELEAF = registerFlower("sickleleaf");
+    public static final RegistryObject<Block> COMB_FERN = registerFlower("comb_fern");
+    public static final RegistryObject<Block> RAYLEAF = registerFlower("rayleaf");
+
+    private static RegistryObject<Block> registerFlower(String id) {
+        return BLOCKS.register(id, () -> new BushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+                .noCollission().instabreak().sound(SoundType.GRASS).noOcclusion()) {
+            private static final VoxelShape OUTLINE = box(3, 0, 3, 13, 14, 13);
+
+            @Override
+            public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+                return OUTLINE;
+            }
+        });
+    }
 
     private PBMBlocks() {
     }

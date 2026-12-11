@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:rayleaf",
+      "liquid_color": "#779FA0"
+    },
+    {
+      "item": "project_babylon_materials:copper_starflower",
+      "liquid_color": "#CE772E"
+    },
+    {
+      "item": "minecraft:glow_lichen",
+      "liquid_color": "#93B29A"
+    },
+    {
+      "item": "minecraft:raw_copper",
+      "liquid_color": "#B88D6A"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "liquid_color": "#A377BF"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_14"
+  }
+}

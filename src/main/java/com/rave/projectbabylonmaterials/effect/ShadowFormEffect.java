@@ -32,7 +32,8 @@ public class ShadowFormEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        if (entity.level().isClientSide()) {
+        if (entity.level().isClientSide() || (this == PBMEffects.DECOCTION_INVISIBILITY.get()
+                && entity.hasEffect(PBMEffects.SHADOW_FORM.get()))) {
             return;
         }
 
@@ -69,7 +70,7 @@ public class ShadowFormEffect extends MobEffect {
 
     @SubscribeEvent
     public static void onEffectAdded(MobEffectEvent.Added event) {
-        if (event.getEffectInstance().getEffect() != PBMEffects.SHADOW_FORM.get() || event.getEntity().level().isClientSide()) {
+        if (!(event.getEffectInstance().getEffect() instanceof ShadowFormEffect) || event.getEntity().level().isClientSide()) {
             return;
         }
 
@@ -78,11 +79,15 @@ public class ShadowFormEffect extends MobEffect {
 
     @SubscribeEvent
     public static void onEffectRemoved(MobEffectEvent.Remove event) {
-        if (event.getEffect() != PBMEffects.SHADOW_FORM.get() || event.getEntity().level().isClientSide()) {
+        if (!(event.getEffect() instanceof ShadowFormEffect) || event.getEntity().level().isClientSide()) {
             return;
         }
 
-        clearShadowFormState(event.getEntity());
+        MobEffect alternate = event.getEffect() == PBMEffects.SHADOW_FORM.get()
+                ? PBMEffects.DECOCTION_INVISIBILITY.get() : PBMEffects.SHADOW_FORM.get();
+        if (!event.getEntity().hasEffect(alternate)) {
+            clearShadowFormState(event.getEntity());
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -92,11 +97,11 @@ public class ShadowFormEffect extends MobEffect {
         }
 
         LivingEntity target = event.getEntity();
-        if (target.hasEffect(PBMEffects.SHADOW_FORM.get())) {
+        if (hasShadowForm(target)) {
             breakConcealment(target);
         }
 
-        if (event.getSource().getEntity() instanceof LivingEntity attacker && attacker.hasEffect(PBMEffects.SHADOW_FORM.get())) {
+        if (event.getSource().getEntity() instanceof LivingEntity attacker && hasShadowForm(attacker)) {
             breakConcealment(attacker);
         }
     }
@@ -108,9 +113,13 @@ public class ShadowFormEffect extends MobEffect {
             return;
         }
 
-        if (!entity.hasEffect(PBMEffects.SHADOW_FORM.get()) && hasShadowFormState(entity)) {
+        if (!hasShadowForm(entity) && hasShadowFormState(entity)) {
             clearShadowFormState(entity);
         }
+    }
+
+    private static boolean hasShadowForm(LivingEntity entity) {
+        return entity.hasEffect(PBMEffects.SHADOW_FORM.get()) || entity.hasEffect(PBMEffects.DECOCTION_INVISIBILITY.get());
     }
 
     public static boolean isConcealed(LivingEntity entity) {
@@ -118,7 +127,7 @@ public class ShadowFormEffect extends MobEffect {
     }
 
     private static void breakConcealment(LivingEntity entity) {
-        if (entity.level().isClientSide() || !entity.hasEffect(PBMEffects.SHADOW_FORM.get())) {
+        if (entity.level().isClientSide() || !hasShadowForm(entity)) {
             return;
         }
 

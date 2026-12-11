@@ -1,0 +1,33 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:obsidian",
+      "liquid_color": "#5B587D"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "liquid_color": "#9A9B96"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "liquid_color": "#9A9B96"
+    },
+    {
+      "item": "minecraft:kelp",
+      "liquid_color": "#5C934F"
+    },
+    {
+      "item": "project_babylon_materials:comb_fern",
+      "liquid_color": "#7A9639"
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "liquid_color": "#71BAAA"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_21"
+  }
+}

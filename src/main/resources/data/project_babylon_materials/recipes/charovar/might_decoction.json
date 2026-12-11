@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder",
+      "liquid_color": "#DE9B42"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "liquid_color": "#9A9B96"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "liquid_color": "#9A9B96"
+    },
+    {
+      "item": "project_babylon_materials:goldleaf",
+      "liquid_color": "#CAAE55"
+    },
+    {
+      "item": "minecraft:redstone",
+      "liquid_color": "#B9483D"
+    }
+  ],
+  "stirs": 4,
+  "result": {
+    "item": "project_babylon_materials:decoction_9"
+  }
+}

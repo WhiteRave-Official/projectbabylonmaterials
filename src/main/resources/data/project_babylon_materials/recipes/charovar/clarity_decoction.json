@@ -1,0 +1,33 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:lapis_lazuli",
+      "liquid_color": "#5574C4"
+    },
+    {
+      "item": "project_babylon_materials:cream_primrose",
+      "liquid_color": "#F1DFC5"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "liquid_color": "#AD86DA"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "liquid_color": "#DEBA62"
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "liquid_color": "#DFAC50"
+    },
+    {
+      "item": "project_babylon_materials:moon_violet",
+      "liquid_color": "#887BC6"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_22"
+  }
+}

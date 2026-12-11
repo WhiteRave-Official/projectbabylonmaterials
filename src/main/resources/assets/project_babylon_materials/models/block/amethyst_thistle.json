@@ -1,0 +1,106 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "project_babylon_materials:block/flowers/amethyst_thistle",
+		"particle": "project_babylon_materials:block/flowers/amethyst_thistle"
+	},
+	"elements": [
+		{
+			"name": "Crossed stem A",
+			"from": [4.7, 0, 8.5],
+			"to": [10.7, 10.25, 8.5],
+			"rotation": {"angle": 45, "axis": "y", "origin": [7.7, 0, 8.5]},
+			"faces": {
+				"north": {"uv": [0, 7, 6, 16], "texture": "#0"},
+				"south": {"uv": [6, 7, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Crossed stem B",
+			"from": [4.7, 0, 7.5],
+			"to": [10.7, 10.25, 7.5],
+			"rotation": {"angle": -45, "axis": "y", "origin": [7.7, 0, 7.5]},
+			"faces": {
+				"north": {"uv": [0, 7, 6, 16], "texture": "#0"},
+				"south": {"uv": [6, 7, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "West prickly leaf",
+			"from": [0.88, 0.145, 8.2],
+			"to": [9, 7.105, 8.2],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [9, 3.625, 8.2]},
+			"faces": {
+				"north": {"uv": [9, 8, 15, 14], "rotation": 90, "texture": "#0"},
+				"south": {"uv": [9, 8, 15, 14], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "West prickly leaf",
+			"from": [7, 0.145, 8],
+			"to": [15.12, 7.105, 8],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [7, 3.625, 8]},
+			"faces": {
+				"north": {"uv": [9, 14, 15, 8], "rotation": 90, "texture": "#0"},
+				"south": {"uv": [9, 14, 15, 8], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "West prickly leaf",
+			"from": [8, 0.145, 7],
+			"to": [8, 7.105, 15.12],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 3.625, 7]},
+			"faces": {
+				"east": {"uv": [9, 14, 15, 8], "rotation": 90, "texture": "#0"},
+				"west": {"uv": [9, 14, 15, 8], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "West prickly leaf",
+			"from": [8.2, 0.145, 0.88],
+			"to": [8.2, 7.105, 9],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [8.2, 3.625, 9]},
+			"faces": {
+				"east": {"uv": [9, 8, 15, 14], "rotation": 90, "texture": "#0"},
+				"west": {"uv": [9, 8, 15, 14], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Thistle head A",
+			"from": [3.572, 10.368, 8],
+			"to": [12.428, 16.632, 8],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 10.8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 9, 7], "texture": "#0"},
+				"south": {"uv": [9, 0, 0, 7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Thistle head B",
+			"from": [3.572, 10.368, 8],
+			"to": [12.428, 16.632, 8],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 10.8, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 9, 7], "texture": "#0"},
+				"south": {"uv": [9, 0, 0, 7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Small green flower base",
+			"from": [6.6, 9.3, 6.6],
+			"to": [9.4, 10.7, 9.4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.6, 9.3, 6.6]},
+			"faces": {
+				"north": {"uv": [10, 4, 13, 6], "texture": "#0"},
+				"east": {"uv": [10, 4, 13, 6], "texture": "#0"},
+				"south": {"uv": [10, 4, 13, 6], "texture": "#0"},
+				"west": {"uv": [10, 4, 13, 6], "texture": "#0"},
+				"up": {"uv": [10, 0, 13, 3], "texture": "#0"},
+				"down": {"uv": [13, 0, 16, 3], "texture": "#0"}
+			}
+		}
+	]
+}

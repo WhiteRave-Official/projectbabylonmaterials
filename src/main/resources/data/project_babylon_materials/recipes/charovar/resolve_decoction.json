@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:goldleaf",
+      "liquid_color": "#C4AF63"
+    },
+    {
+      "item": "project_babylon_materials:goldleaf",
+      "liquid_color": "#C4AF63"
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "liquid_color": "#ABB1B6"
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "liquid_color": "#81BC65"
+    },
+    {
+      "item": "minecraft:prismarine_shard",
+      "liquid_color": "#62A994"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_7"
+  }
+}

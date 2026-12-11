@@ -2,20 +2,30 @@ package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.item.BowlAndMortarItem;
+import com.rave.projectbabylonmaterials.item.custom.AlchemistsMonocleItem;
+import com.rave.projectbabylonmaterials.item.custom.DecoctionItem;
+import com.rave.projectbabylonmaterials.item.custom.HealingDecoctionItem;
+import com.rave.projectbabylonmaterials.item.custom.ManaDecoctionItem;
+import com.rave.projectbabylonmaterials.item.custom.MixedDecoctionItem;
+import com.rave.projectbabylonmaterials.item.custom.PoisonDecoctionItem;
+import com.rave.projectbabylonmaterials.item.custom.WorkshopBlockItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.DiamondSmithHammerItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.GoldenSmithHammerItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.IronSmithHammerItem;
 import com.rave.projectbabylonmaterials.item.smithhammer.NetheriteSmithHammerItem;
-import com.rave.projectbabylonmaterials.item.custom.WorkshopBlockItem;
-import java.util.Arrays;
-import java.util.List;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import net.minecraftforge.registries.RegistryObject;
 
+@Mod.EventBusSubscriber(modid = ProjectBabylonMaterials.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PBMItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, ProjectBabylonMaterials.MODID);
@@ -23,28 +33,33 @@ public final class PBMItems {
     public static final RegistryObject<Item> DRAGONSTEEL_INGOT = registerSimpleItem("dragonsteel_ingot");
     public static final RegistryObject<Item> DRAGONSTEEL_PLATE = registerSimpleItem("dragonsteel_plate");
     public static final RegistryObject<Item> DRAGONSTEEL_NUGGET = registerSimpleItem("dragonsteel_nugget");
+
     public static final RegistryObject<Item> ETHEREAL_INGOT = registerSimpleItem("ethereal_ingot");
     public static final RegistryObject<Item> ETHEREAL_PLATE = registerSimpleItem("ethereal_plate");
     public static final RegistryObject<Item> ETHEREAL_NUGGET = registerSimpleItem("ethereal_nugget");
+
     public static final RegistryObject<Item> EVERFROST_INGOT = registerSimpleItem("everfrost_ingot");
     public static final RegistryObject<Item> EVERFROST_PLATE = registerSimpleItem("everfrost_plate");
     public static final RegistryObject<Item> EVERFROST_NUGGET = registerSimpleItem("everfrost_nugget");
+
     public static final RegistryObject<Item> INFUSED_GOLDEN_INGOT = registerSimpleItem("infused_golden_ingot");
     public static final RegistryObject<Item> INFUSED_GOLDEN_PLATE = registerSimpleItem("infused_golden_plate");
     public static final RegistryObject<Item> INFUSED_GOLDEN_NUGGET = registerSimpleItem("infused_golden_nugget");
+
     public static final RegistryObject<Item> DIAMOND_INGOT = registerSimpleItem("diamond_ingot");
     public static final RegistryObject<Item> DIAMOND_PLATE = registerSimpleItem("diamond_plate");
     public static final RegistryObject<Item> DIAMOND_INGOT_NUGGET = registerSimpleItem("diamond_ingot_nugget");
+
     public static final RegistryObject<Item> STEEL_INGOT = registerSimpleItem("steel_ingot");
     public static final RegistryObject<Item> STEEL_PLATE = registerSimpleItem("steel_plate");
     public static final RegistryObject<Item> STEEL_NUGGET = registerSimpleItem("steel_nugget");
+
     public static final RegistryObject<Item> IRON_PLATE = registerSimpleItem("iron_plate");
     public static final RegistryObject<Item> NETHERITE_PLATE = registerSimpleItem("netherite_plate");
     public static final RegistryObject<Item> NETHERITE_NUGGET = registerSimpleItem("netherite_nugget");
 
     public static final RegistryObject<Item> RAW_COBALT_ORE = registerSimpleItem("raw_cobalt_ore");
     public static final RegistryObject<Item> COBALT_INGOT = registerSimpleItem("cobalt_ingot");
-
     public static final RegistryObject<Item> COBALT_NUGGET = registerSimpleItem("cobalt_nugget");
 
     public static final RegistryObject<Item> CLOTH = registerSimpleItem("cloth");
@@ -55,14 +70,6 @@ public final class PBMItems {
     public static final RegistryObject<Item> ETHEREAL_CLOTH = registerSimpleItem("ethereal_cloth");
     public static final RegistryObject<Item> DRAGONSTEEL_CLOTH = registerSimpleItem("dragonsteel_cloth");
 
-    public static final RegistryObject<Item> DESTRUCTION_DESTINY_STONE = registerSimpleItem("destruction_destiny_stone");
-    public static final RegistryObject<Item> DESTRUCTION_DESTINY_SHARD = registerSimpleItem("destruction_destiny_shard");
-    public static final RegistryObject<Item> SPEED_DESTINY_STONE = registerSimpleItem("speed_destiny_stone");
-    public static final RegistryObject<Item> SPEED_DESTINY_SHARD = registerSimpleItem("speed_destiny_shard");
-    public static final RegistryObject<Item> IDENTITY_DESTINY_STONE = registerSimpleItem("identity_destiny_stone");
-    public static final RegistryObject<Item> IDENTITY_DESTINY_SHARD = registerSimpleItem("identity_destiny_shard");
-    public static final RegistryObject<Item> GUARD_DESTINY_STONE = registerSimpleItem("guard_destiny_stone");
-    public static final RegistryObject<Item> GUARD_DESTINY_SHARD = registerSimpleItem("guard_destiny_shard");
     public static final RegistryObject<Item> MAGICAL_ICE_SHARD = registerSimpleItem("magical_ice_shard");
     public static final RegistryObject<Item> MAGIC_DUST = registerSimpleItem("magic_dust");
     public static final RegistryObject<Item> GEM_DUST = registerSimpleItem("gem_dust");
@@ -83,37 +90,23 @@ public final class PBMItems {
     public static final RegistryObject<Item> IRON_SMITHHAMMER = ITEMS.register("iron_smithhammer", IronSmithHammerItem::new);
     public static final RegistryObject<Item> NETHERITE_SMITHHAMMER = ITEMS.register("netherite_smithhammer", NetheriteSmithHammerItem::new);
 
-    public static final RegistryObject<Item> DRAGONSTEEL_BLOCK_ITEM = ITEMS.register("dragonsteel_block",
-            () -> new BlockItem(PBMBlocks.DRAGONSTEEL_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> ETHEREAL_BLOCK_ITEM = ITEMS.register("ethereal_block",
-            () -> new BlockItem(PBMBlocks.ETHEREAL_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> EVERFROST_BLOCK_ITEM = ITEMS.register("everfrost_block",
-            () -> new BlockItem(PBMBlocks.EVERFROST_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> MAGICAL_ICE_DEEPSLATE_ORE_ITEM = ITEMS.register("magical_ice_deepslate_ore",
-            () -> new BlockItem(PBMBlocks.MAGICAL_ICE_DEEPSLATE_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> DIAMOND_INGOT_BLOCK_ITEM = ITEMS.register("diamond_ingot_block",
-            () -> new BlockItem(PBMBlocks.DIAMOND_INGOT_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> STEEL_BLOCK_ITEM = ITEMS.register("steel_block",
-            () -> new BlockItem(PBMBlocks.STEEL_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> INFUSED_GOLD_BLOCK_ITEM = ITEMS.register("infused_gold_block",
-            () -> new BlockItem(PBMBlocks.INFUSED_GOLD_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> RUBY_BLOCK_ITEM = ITEMS.register("ruby_block",
-            () -> new BlockItem(PBMBlocks.RUBY_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> RUBY_ORE_ITEM = ITEMS.register("ruby_ore",
-            () -> new BlockItem(PBMBlocks.RUBY_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> RUBY_DEEPSLATE_ORE_ITEM = ITEMS.register("ruby_deepslate_ore",
-            () -> new BlockItem(PBMBlocks.RUBY_DEEPSLATE_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> COBALT_BLOCK_ITEM = ITEMS.register("cobalt_block",
-            () -> new BlockItem(PBMBlocks.COBALT_BLOCK.get(), new Item.Properties()));
-    public static final RegistryObject<Item> COBALT_ORE_ITEM = ITEMS.register("cobalt_ore",
-            () -> new BlockItem(PBMBlocks.COBALT_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> DEEPSLATE_COBALT_ORE_ITEM = ITEMS.register("deepslate_cobalt_ore",
-            () -> new BlockItem(PBMBlocks.DEEPSLATE_COBALT_ORE.get(), new Item.Properties()));
-    public static final RegistryObject<Item> MAGICAL_INFUSER_BLOCK_ITEM = ITEMS.register("magical_infuser_block",
-            () -> new BlockItem(PBMBlocks.MAGICAL_INFUSER_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DRAGONSTEEL_BLOCK_ITEM = registerBlockItem("dragonsteel_block", PBMBlocks.DRAGONSTEEL_BLOCK);
+    public static final RegistryObject<Item> ETHEREAL_BLOCK_ITEM = registerBlockItem("ethereal_block", PBMBlocks.ETHEREAL_BLOCK);
+    public static final RegistryObject<Item> EVERFROST_BLOCK_ITEM = registerBlockItem("everfrost_block", PBMBlocks.EVERFROST_BLOCK);
+    public static final RegistryObject<Item> MAGICAL_ICE_DEEPSLATE_ORE_ITEM = registerBlockItem("magical_ice_deepslate_ore", PBMBlocks.MAGICAL_ICE_DEEPSLATE_ORE);
+    public static final RegistryObject<Item> DIAMOND_INGOT_BLOCK_ITEM = registerBlockItem("diamond_ingot_block", PBMBlocks.DIAMOND_INGOT_BLOCK);
+    public static final RegistryObject<Item> STEEL_BLOCK_ITEM = registerBlockItem("steel_block", PBMBlocks.STEEL_BLOCK);
+    public static final RegistryObject<Item> INFUSED_GOLD_BLOCK_ITEM = registerBlockItem("infused_gold_block", PBMBlocks.INFUSED_GOLD_BLOCK);
+    public static final RegistryObject<Item> RUBY_BLOCK_ITEM = registerBlockItem("ruby_block", PBMBlocks.RUBY_BLOCK);
+    public static final RegistryObject<Item> RUBY_ORE_ITEM = registerBlockItem("ruby_ore", PBMBlocks.RUBY_ORE);
+    public static final RegistryObject<Item> RUBY_DEEPSLATE_ORE_ITEM = registerBlockItem("ruby_deepslate_ore", PBMBlocks.RUBY_DEEPSLATE_ORE);
+    public static final RegistryObject<Item> COBALT_BLOCK_ITEM = registerBlockItem("cobalt_block", PBMBlocks.COBALT_BLOCK);
+    public static final RegistryObject<Item> COBALT_ORE_ITEM = registerBlockItem("cobalt_ore", PBMBlocks.COBALT_ORE);
+    public static final RegistryObject<Item> DEEPSLATE_COBALT_ORE_ITEM = registerBlockItem("deepslate_cobalt_ore", PBMBlocks.DEEPSLATE_COBALT_ORE);
 
-    public static final RegistryObject<Item> COBALT_FURNACE = ITEMS.register("cobalt_furnace",
-            () -> new BlockItem(PBMBlocks.COBALT_FURNACE.get(), new Item.Properties()));
+    public static final RegistryObject<Item> MAGICAL_INFUSER_BLOCK_ITEM = registerBlockItem("magical_infuser_block", PBMBlocks.MAGICAL_INFUSER_BLOCK);
+
+    public static final RegistryObject<Item> COBALT_FURNACE = registerBlockItem("cobalt_furnace", PBMBlocks.COBALT_FURNACE);
 
     public static final RegistryObject<Item> CHAROVAR = ITEMS.register("charovar",
             () -> new WorkshopBlockItem(PBMBlocks.CHAROVAR.get(), new Item.Properties()));
@@ -122,18 +115,102 @@ public final class PBMItems {
     public static final RegistryObject<Item> VALVE = ITEMS.register("valve",
             () -> new WorkshopBlockItem(PBMBlocks.VALVE.get(), new Item.Properties()));
 
-    public static final RegistryObject<Item> JAR = ITEMS.register("jar",
-            () -> new BlockItem(PBMBlocks.JAR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> JAR = registerBlockItem("jar", PBMBlocks.JAR);
 
-    public static final List<RegistryObject<Item>> BASIC_DECOCTIONS =
-            registerPotioneryItems("decoction", 1, 2, 3, 4, 5, 9, 15, 21, 22, 23);
-    public static final List<RegistryObject<Item>> ADVANCED_DECOCTIONS =
-            registerPotioneryItems("decoction", 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20);
-    public static final List<RegistryObject<Item>> ELIXIRS =
-            registerPotioneryItems("elixir", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
+    public static final RegistryObject<Item> DECOCTION_1 = ITEMS.register("decoction_1", HealingDecoctionItem::new);
+    public static final RegistryObject<Item> DECOCTION_2 = ITEMS.register("decoction_2",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_BOUNCE, 240));
+    public static final RegistryObject<Item> DECOCTION_3 = ITEMS.register("decoction_3",
+            ManaDecoctionItem::new);
+    public static final RegistryObject<Item> DECOCTION_4 = ITEMS.register("decoction_4",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_PERSISTENCE, 240));
+    public static final RegistryObject<Item> DECOCTION_5 = ITEMS.register("decoction_5",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_STRENGTH, 240));
+    public static final RegistryObject<Item> DECOCTION_9 = ITEMS.register("decoction_9",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_MIGHT, 240));
+    public static final RegistryObject<Item> DECOCTION_15 = ITEMS.register("decoction_15",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_AGILITY, 240));
+    public static final RegistryObject<Item> DECOCTION_21 = ITEMS.register("decoction_21",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_PROTECTION, 360));
+    public static final RegistryObject<Item> DECOCTION_22 = ITEMS.register("decoction_22",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_CLARITY, 480));
+    public static final RegistryObject<Item> DECOCTION_23 = ITEMS.register("decoction_23",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_INTUITION, 600, DecoctionItem.Dilution.DURATION));
 
-    public static final RegistryObject<Item> ALCHEMY_MIXER = ITEMS.register("alchemy_mixer",
-            () -> new BlockItem(PBMBlocks.ALCHEMY_MIXER.get(), new Item.Properties()));
+    public static final RegistryObject<Item> DECOCTION_6 = ITEMS.register("decoction_6",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_ENDURANCE, 240));
+    public static final RegistryObject<Item> DECOCTION_7 = ITEMS.register("decoction_7",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_RESOLVE, 240));
+    public static final RegistryObject<Item> DECOCTION_8 = ITEMS.register("decoction_8",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_CRUELTY, 240));
+    public static final RegistryObject<Item> DECOCTION_10 = ITEMS.register("decoction_10",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_FIRE_HEART, 240, DecoctionItem.Dilution.BOTH));
+    public static final RegistryObject<Item> DECOCTION_11 = ITEMS.register("decoction_11",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_RAGE, 240, DecoctionItem.Dilution.BOTH));
+    public static final RegistryObject<Item> DECOCTION_12 = ITEMS.register("decoction_12",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_INVISIBILITY, 240, DecoctionItem.Dilution.DURATION));
+    public static final RegistryObject<Item> DECOCTION_13 = ITEMS.register("decoction_13",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_VITALITY, 240));
+    public static final RegistryObject<Item> DECOCTION_14 = ITEMS.register("decoction_14",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_MINER, 240, DecoctionItem.Dilution.DURATION));
+    public static final RegistryObject<Item> DECOCTION_16 = ITEMS.register("decoction_16",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_SORCERY, 240));
+    public static final RegistryObject<Item> DECOCTION_17 = ITEMS.register("decoction_17",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_KNOWLEDGE, 240));
+    public static final RegistryObject<Item> DECOCTION_18 = ITEMS.register("decoction_18",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_BATTLE_RHYTHM, 240));
+    public static final RegistryObject<Item> DECOCTION_19 = ITEMS.register("decoction_19",
+            () -> new DecoctionItem(PBMEffects.DECOCTION_MAGIC_POWER, 240));
+    public static final RegistryObject<Item> DECOCTION_20 = ITEMS.register("decoction_20", PoisonDecoctionItem::new);
+    public static final RegistryObject<Item> MIXED_DECOCTION = ITEMS.register("mixed_decoction", MixedDecoctionItem::new);
+
+    public static final RegistryObject<Item> ELIXIR_1 = registerSimpleItem("elixir_1");
+    public static final RegistryObject<Item> ELIXIR_2 = registerSimpleItem("elixir_2");
+    public static final RegistryObject<Item> ELIXIR_3 = registerSimpleItem("elixir_3");
+    public static final RegistryObject<Item> ELIXIR_4 = registerSimpleItem("elixir_4");
+    public static final RegistryObject<Item> ELIXIR_5 = registerSimpleItem("elixir_5");
+    public static final RegistryObject<Item> ELIXIR_6 = registerSimpleItem("elixir_6");
+    public static final RegistryObject<Item> ELIXIR_7 = registerSimpleItem("elixir_7");
+    public static final RegistryObject<Item> ELIXIR_8 = registerSimpleItem("elixir_8");
+    public static final RegistryObject<Item> ELIXIR_9 = registerSimpleItem("elixir_9");
+    public static final RegistryObject<Item> ELIXIR_10 = registerSimpleItem("elixir_10");
+    public static final RegistryObject<Item> ELIXIR_11 = registerSimpleItem("elixir_11");
+    public static final RegistryObject<Item> ELIXIR_12 = registerSimpleItem("elixir_12");
+    public static final RegistryObject<Item> ELIXIR_13 = registerSimpleItem("elixir_13");
+    public static final RegistryObject<Item> ELIXIR_14 = registerSimpleItem("elixir_14");
+    public static final RegistryObject<Item> ELIXIR_15 = registerSimpleItem("elixir_15");
+    public static final RegistryObject<Item> ELIXIR_16 = registerSimpleItem("elixir_16");
+
+    public static final RegistryObject<Item> ALCHEMY_MIXER = registerBlockItem("alchemy_mixer", PBMBlocks.ALCHEMY_MIXER);
+    public static final RegistryObject<Item> ALCHEMISTS_MONOCLE = ITEMS.register("alchemists_monocle", AlchemistsMonocleItem::create);
+
+    public static final RegistryObject<Item> CRIMSON_ORCHID = registerBlockItem("crimson_orchid", PBMBlocks.CRIMSON_ORCHID);
+    public static final RegistryObject<Item> COPPER_STARFLOWER = registerBlockItem("copper_starflower", PBMBlocks.COPPER_STARFLOWER);
+    public static final RegistryObject<Item> DUSK_CORNFLOWER = registerBlockItem("dusk_cornflower", PBMBlocks.DUSK_CORNFLOWER);
+    public static final RegistryObject<Item> SUNBLOOM = registerBlockItem("sunbloom", PBMBlocks.SUNBLOOM);
+    public static final RegistryObject<Item> PINK_HEATHER = registerSimpleItem("pink_heather");
+    public static final RegistryObject<Item> CREAM_PRIMROSE = registerBlockItem("cream_primrose", PBMBlocks.CREAM_PRIMROSE);
+    public static final RegistryObject<Item> FROSTBLOOM = registerBlockItem("frostbloom", PBMBlocks.FROSTBLOOM);
+    public static final RegistryObject<Item> AZURE_PRIMROSE = registerBlockItem("azure_primrose", PBMBlocks.AZURE_PRIMROSE);
+    public static final RegistryObject<Item> SCARLET_POPPY = registerBlockItem("scarlet_poppy", PBMBlocks.SCARLET_POPPY);
+    public static final RegistryObject<Item> CORAL_ROSE = registerBlockItem("coral_rose", PBMBlocks.CORAL_ROSE);
+    public static final RegistryObject<Item> SNOWBELL = registerBlockItem("snowbell", PBMBlocks.SNOWBELL);
+    public static final RegistryObject<Item> MOON_VIOLET = registerBlockItem("moon_violet", PBMBlocks.MOON_VIOLET);
+    public static final RegistryObject<Item> AMBER_CHAMOMILE = registerBlockItem("amber_chamomile", PBMBlocks.AMBER_CHAMOMILE);
+    public static final RegistryObject<Item> MINT_LAMIUM = registerBlockItem("mint_lamium", PBMBlocks.MINT_LAMIUM);
+    public static final RegistryObject<Item> DAWN_LILYPAD = ITEMS.register("dawn_lilypad",
+            () -> new PlaceOnWaterBlockItem(PBMBlocks.DAWN_LILYPAD.get(), new Item.Properties()));
+    public static final RegistryObject<Item> AMETHYST_THISTLE = registerBlockItem("amethyst_thistle", PBMBlocks.AMETHYST_THISTLE);
+    public static final RegistryObject<Item> FIRE_LILY = registerBlockItem("fire_lily", PBMBlocks.FIRE_LILY);
+
+    public static final RegistryObject<Item> LEAF_01 = registerSimpleItem("leaf_01");
+    public static final RegistryObject<Item> STAR_GRASS = registerBlockItem("star_grass", PBMBlocks.STAR_GRASS);
+    public static final RegistryObject<Item> LEAF_03 = registerSimpleItem("leaf_03");
+    public static final RegistryObject<Item> MEADOWCURL = registerBlockItem("meadowcurl", PBMBlocks.MEADOWCURL);
+    public static final RegistryObject<Item> GOLDLEAF = registerBlockItem("goldleaf", PBMBlocks.GOLDLEAF);
+    public static final RegistryObject<Item> SICKLELEAF = registerBlockItem("sickleleaf", PBMBlocks.SICKLELEAF);
+    public static final RegistryObject<Item> COMB_FERN = registerBlockItem("comb_fern", PBMBlocks.COMB_FERN);
+    public static final RegistryObject<Item> RAYLEAF = registerBlockItem("rayleaf", PBMBlocks.RAYLEAF);
 
     private PBMItems() {
     }
@@ -142,8 +219,20 @@ public final class PBMItems {
         return ITEMS.register(name, () -> new Item(new Item.Properties()));
     }
 
-    private static List<RegistryObject<Item>> registerPotioneryItems(String type, int... variants) {
-        return Arrays.stream(variants).mapToObj(number -> registerSimpleItem(type + "_" + number)).toList();
+    private static RegistryObject<Item> registerBlockItem(String id, RegistryObject<Block> block) {
+        return ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
+    }
+
+    @SubscribeEvent
+    public static void remapHerbItems(MissingMappingsEvent event) {
+        for (MissingMappingsEvent.Mapping<Item> mapping : event.getMappings(ForgeRegistries.Keys.ITEMS, ProjectBabylonMaterials.MODID)) {
+            switch (mapping.getKey().getPath()) {
+                case "leaf_04" -> mapping.remap(MEADOWCURL.get());
+                case "leaf_06" -> mapping.remap(SICKLELEAF.get());
+                case "leaf_07" -> mapping.remap(COMB_FERN.get());
+                case "leaf_08" -> mapping.remap(RAYLEAF.get());
+            }
+        }
     }
 
     public static void register(IEventBus eventBus) {

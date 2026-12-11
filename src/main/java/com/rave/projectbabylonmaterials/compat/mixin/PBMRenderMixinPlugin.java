@@ -19,6 +19,11 @@ public final class PBMRenderMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         var mods = FMLLoader.getLoadingModList();
+        if (mods != null && mods.getModFileById("project_babylon_rpg") != null
+                && (mixinClassName.equals("com.rave.projectbabylonmaterials.mixin.IssDecoctionManaRequirementMixin")
+                || mixinClassName.equals("com.rave.projectbabylonmaterials.mixin.IssDecoctionContinuousManaMixin"))) {
+            return false;
+        }
         String requiredMod = switch (mixinClassName) {
             case "com.rave.projectbabylonmaterials.mixin.IronsHttpProfileMixin" -> "irons_lib";
             case "com.rave.projectbabylonmaterials.fixes.mixin.ironslib.PatreonRequestsMixin" -> "irons_lib";

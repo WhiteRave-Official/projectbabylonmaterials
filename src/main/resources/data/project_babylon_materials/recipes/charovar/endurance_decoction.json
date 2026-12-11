@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:meadowcurl",
+      "liquid_color": "#85A967"
+    },
+    {
+      "item": "project_babylon_materials:meadowcurl",
+      "liquid_color": "#85A967"
+    },
+    {
+      "item": "project_babylon_materials:sickleleaf",
+      "liquid_color": "#648D55"
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "liquid_color": "#DBB35C"
+    },
+    {
+      "item": "minecraft:honeycomb",
+      "liquid_color": "#DDA352"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_6"
+  }
+}

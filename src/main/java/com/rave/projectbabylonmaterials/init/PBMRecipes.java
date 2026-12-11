@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.recipe.CharovarRecipe;
 import com.rave.projectbabylonmaterials.recipe.CobaltSmeltingRecipe;
 import com.rave.projectbabylonmaterials.recipe.HammerPlatingRecipe;
 import com.rave.projectbabylonmaterials.recipe.MagicalInfuserRecipe;
@@ -41,6 +42,17 @@ public final class PBMRecipes {
                 @Override
                 public String toString() {
                     return ProjectBabylonMaterials.MODID + ":cobalt_smelting";
+                }
+            });
+
+    public static final RegistryObject<RecipeSerializer<CharovarRecipe>> CHAROVAR_SERIALIZER =
+            SERIALIZERS.register("charovar", CharovarRecipe.Serializer::new);
+
+    public static final RegistryObject<RecipeType<CharovarRecipe>> CHAROVAR_TYPE =
+            RECIPE_TYPES.register("charovar", () -> new RecipeType<>() {
+                @Override
+                public String toString() {
+                    return ProjectBabylonMaterials.MODID + ":charovar";
                 }
             });
 

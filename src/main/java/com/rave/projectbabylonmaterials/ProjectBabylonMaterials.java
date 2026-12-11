@@ -1,6 +1,8 @@
 package com.rave.projectbabylonmaterials;
 
 import com.mojang.logging.LogUtils;
+import com.rave.projectbabylonmaterials.compat.DecoctionEpicFightEvents;
+import com.rave.projectbabylonmaterials.compat.DecoctionSpellEvents;
 import com.rave.projectbabylonmaterials.config.PBMClientConfig;
 import com.rave.projectbabylonmaterials.config.PBMServerConfig;
 import com.rave.projectbabylonmaterials.fixes.PBMFixesConfig;
@@ -59,6 +61,10 @@ public class ProjectBabylonMaterials {
         forgeBus.register(LivingEntityHealthHandler.class);
         forgeBus.register(PlayerHealthHandler.class);
         forgeBus.register(VanillaEnchantmentRebalanceHandler.class);
-        if (ModList.get().isLoaded("irons_spellbooks")) forgeBus.register(IssSpellBalanceEvents.class);
+        if (ModList.get().isLoaded("irons_spellbooks")) {
+            forgeBus.register(IssSpellBalanceEvents.class);
+            forgeBus.register(DecoctionSpellEvents.class);
+        }
+        if (ModList.get().isLoaded("epicfight")) forgeBus.register(DecoctionEpicFightEvents.class);
     }
 }

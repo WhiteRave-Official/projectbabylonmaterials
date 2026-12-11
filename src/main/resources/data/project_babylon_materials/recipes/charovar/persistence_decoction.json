@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar",
+      "liquid_color": "#D3D7C6"
+    },
+    {
+      "item": "minecraft:sugar",
+      "liquid_color": "#D3D7C6"
+    },
+    {
+      "item": "minecraft:wheat",
+      "liquid_color": "#A8B359"
+    },
+    {
+      "item": "project_babylon_materials:pink_heather",
+      "liquid_color": "#DF6D81"
+    },
+    {
+      "item": "project_babylon_materials:sickleleaf",
+      "liquid_color": "#688F51"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_4"
+  }
+}

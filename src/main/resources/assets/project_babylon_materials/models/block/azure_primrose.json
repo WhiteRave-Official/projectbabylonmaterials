@@ -1,0 +1,146 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "project_babylon_materials:block/flowers/azure_primrose",
+		"particle": "project_babylon_materials:block/flowers/azure_primrose"
+	},
+	"elements": [
+		{
+			"name": "Narrow stem A",
+			"from": [5.5, 0, 8],
+			"to": [10.5, 8.85, 8],
+			"rotation": {"angle": 45, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 8, 6, 16], "texture": "#0"},
+				"south": {"uv": [6, 8, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Narrow stem B",
+			"from": [5.5, 0, 8],
+			"to": [10.5, 8.85, 8],
+			"rotation": {"angle": -45, "axis": "y", "origin": [8, 0, 8]},
+			"faces": {
+				"north": {"uv": [0, 8, 6, 16], "texture": "#0"},
+				"south": {"uv": [6, 8, 0, 16], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Lower broad petal",
+			"from": [5.3, 8.8, 7.85],
+			"to": [11.3, 8.8, 13.7],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 8.8, 8]},
+			"faces": {
+				"up": {"uv": [6, 0, 12, 6], "rotation": 180, "texture": "#0"},
+				"down": {"uv": [6, 0, 12, 6], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Lower broad petal",
+			"from": [5.3, 8.8, 2.3],
+			"to": [11.3, 8.8, 8.15],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [8, 8.8, 8]},
+			"faces": {
+				"up": {"uv": [6, 6, 12, 0], "rotation": 180, "texture": "#0"},
+				"down": {"uv": [6, 6, 12, 0], "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right petal",
+			"from": [8.95, 8.6, 5.45],
+			"to": [14.3, 8.6, 10.6],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [9, 8.6, 7.8]},
+			"faces": {
+				"up": {"uv": [0, 6, 6, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [13, 8, 16, 6], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right petal",
+			"from": [8.95, 8.6, 5.45],
+			"to": [14.3, 8.6, 10.6],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [9, 8.6, 7.8]},
+			"faces": {
+				"up": {"uv": [16, 8, 13, 6], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [6, 6, 0, 0], "rotation": 270, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left petal",
+			"from": [2.5, 8.6, 5.45],
+			"to": [7.85, 8.6, 10.6],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [7.8, 8.6, 7.8]},
+			"faces": {
+				"up": {"uv": [0, 0, 6, 6], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [13, 6, 16, 8], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left petal",
+			"from": [2.5, 8.6, 5.45],
+			"to": [7.85, 8.6, 10.6],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [7.8, 8.6, 7.8]},
+			"faces": {
+				"up": {"uv": [16, 6, 13, 8], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [6, 0, 0, 6], "rotation": 270, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left petal",
+			"from": [2.5, 9, 5.45],
+			"to": [7.85, 9, 10.6],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [7.8, 9, 7.8]},
+			"faces": {
+				"up": {"uv": [0, 0, 6, 6], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [13, 6, 16, 8], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Left petal",
+			"from": [2.5, 9, 5.45],
+			"to": [7.85, 9, 10.6],
+			"rotation": {"angle": 22.5, "axis": "z", "origin": [7.8, 9, 7.8]},
+			"faces": {
+				"up": {"uv": [16, 6, 13, 8], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [6, 0, 0, 6], "rotation": 270, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right petal",
+			"from": [8.15, 9, 5.45],
+			"to": [13.5, 9, 10.6],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.2, 9, 7.8]},
+			"faces": {
+				"up": {"uv": [0, 6, 6, 0], "rotation": 270, "texture": "#0"},
+				"down": {"uv": [13, 8, 16, 6], "rotation": 90, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Right petal",
+			"from": [8.15, 9, 5.45],
+			"to": [13.5, 9, 10.6],
+			"rotation": {"angle": -22.5, "axis": "z", "origin": [8.2, 9, 7.8]},
+			"faces": {
+				"up": {"uv": [16, 8, 13, 6], "rotation": 90, "texture": "#0"},
+				"down": {"uv": [6, 6, 0, 0], "rotation": 270, "texture": "#0"}
+			}
+		},
+		{
+			"name": "Pale flower center",
+			"from": [7.2, 8.58, 6.9],
+			"to": [9.4, 9.37, 9.1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.3, 8.58, 8]},
+			"faces": {
+				"north": {"uv": [9, 12, 11, 14], "texture": "#0"},
+				"east": {"uv": [7, 10, 9, 12], "texture": "#0"},
+				"south": {"uv": [13, 12, 15, 14], "texture": "#0"},
+				"west": {"uv": [7, 12, 9, 14], "texture": "#0"},
+				"up": {"uv": [9, 8, 11, 10], "texture": "#0"},
+				"down": {"uv": [13, 8, 15, 10], "texture": "#0"}
+			}
+		}
+	]
+}

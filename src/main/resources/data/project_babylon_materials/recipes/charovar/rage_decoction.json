@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:scarlet_poppy",
+      "liquid_color": "#CC4252"
+    },
+    {
+      "item": "project_babylon_materials:goldleaf",
+      "liquid_color": "#C2A956"
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "liquid_color": "#DE963D"
+    },
+    {
+      "item": "minecraft:redstone",
+      "liquid_color": "#AE3031"
+    },
+    {
+      "item": "minecraft:redstone",
+      "liquid_color": "#AE3031"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_11"
+  }
+}

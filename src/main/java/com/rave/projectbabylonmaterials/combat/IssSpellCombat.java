@@ -1,5 +1,6 @@
 package com.rave.projectbabylonmaterials.combat;
 
+import com.rave.projectbabylonmaterials.compat.DecoctionSpellEvents;
 import io.redspace.ironsspellbooks.api.config.SpellConfigManager;
 import io.redspace.ironsspellbooks.api.config.SpellConfigParameter;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
@@ -68,6 +69,7 @@ public final class IssSpellCombat {
     }
 
     public static void inheritSnapshot(Entity parent, Entity child) {
+        DecoctionSpellEvents.inheritCast(parent, child);
         if (parent.getPersistentData().contains(SNAPSHOT_KEY))
             child.getPersistentData().put(SNAPSHOT_KEY, parent.getPersistentData().getCompound(SNAPSHOT_KEY).copy());
     }

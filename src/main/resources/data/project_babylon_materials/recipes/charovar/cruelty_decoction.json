@@ -1,0 +1,30 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "upgraded_only": true,
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:scarlet_poppy",
+      "liquid_color": "#D44453"
+    },
+    {
+      "item": "project_babylon_materials:crimson_orchid",
+      "liquid_color": "#BB2948"
+    },
+    {
+      "item": "minecraft:beetroot",
+      "liquid_color": "#973A55"
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "liquid_color": "#DE9B42"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "liquid_color": "#AE71CF"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_8"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "minecraft:stripped_bamboo_block"
+  },
+  "input_count": 1,
+  "dust_cost": 1,
+  "charge_cost": 2,
+  "result": {
+    "item": "minecraft:bamboo_block"
+  }
+}

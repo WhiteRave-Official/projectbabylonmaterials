@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "tag": "project_babylon_materials:alchemy_book_plants"
+    }
+  ],
+  "result": {
+    "item": "project_babylon_materials:alchemy_book"
+  }
+}

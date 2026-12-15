@@ -11,22 +11,27 @@ import net.minecraft.world.entity.player.Inventory;
 
 public final class CobaltFurnaceScreen extends AbstractContainerScreen<CobaltFurnaceMenu> {
     private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(
-            ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_ui.png");
+            ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_hud.png");
     private static final ResourceLocation FUEL_BAR = ResourceLocation.fromNamespaceAndPath(
             ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_fuel_bar.png");
     private static final ResourceLocation PROGRESS_BAR = ResourceLocation.fromNamespaceAndPath(
             ProjectBabylonMaterials.MODID, "textures/gui/container/cobalt_furnace_progress_bar.png");
-    private static final int BAR_X = 53;
-    private static final int BAR_WIDTH = 107;
-    private static final int BAR_HEIGHT = 5;
+    public static final int PROGRESS_X = 57;
+    public static final int PROGRESS_Y = 48;
+    public static final int PROGRESS_WIDTH = 9;
+    public static final int PROGRESS_HEIGHT = 8;
+    public static final int LANE_SPACING = 73;
+    private static final int LEFT_FUEL_X = 57;
+    private static final int RIGHT_FUEL_X = 113;
+    private static final int FUEL_Y = 92;
+    private static final int FUEL_WIDTH = 26;
+    private static final int FUEL_HEIGHT = 3;
     private static final int GOLD = 0xFFFFBC54;
-    private static final int MUTED = 0xFFBAC0CA;
-    private static final int COBALT = 0xFF659BD4;
 
     public CobaltFurnaceScreen(CobaltFurnaceMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 218;
-        imageHeight = 207;
+        imageWidth = 196;
+        imageHeight = 192;
     }
 
     @Override
@@ -35,24 +40,26 @@ public final class CobaltFurnaceScreen extends AbstractContainerScreen<CobaltFur
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight);
 
         for (int lane = 0; lane < 2; lane++) {
-            int row = topPos + 39 + lane * 27;
-            int progress = menu.progressBar(lane, BAR_WIDTH);
+            int x = leftPos + PROGRESS_X + lane * LANE_SPACING;
+            int progress = menu.progressBar(lane, PROGRESS_HEIGHT);
             if (progress > 0) {
-                graphics.blit(PROGRESS_BAR, leftPos + BAR_X, row, 0, 0, progress, BAR_HEIGHT, BAR_WIDTH, BAR_HEIGHT);
+                graphics.blit(PROGRESS_BAR, x, topPos + PROGRESS_Y, 0, 0,
+                        PROGRESS_WIDTH, progress, PROGRESS_WIDTH, PROGRESS_HEIGHT);
             }
-            graphics.drawString(font, ">", leftPos + 165, row - 1, COBALT, false);
         }
-        int fuel = menu.burnBar(BAR_WIDTH);
+        int fuel = menu.burnBar(FUEL_WIDTH);
         if (fuel > 0) {
-            graphics.blit(FUEL_BAR, leftPos + BAR_X, topPos + 93, 0, 0, fuel, BAR_HEIGHT, BAR_WIDTH, BAR_HEIGHT);
+            int offset = FUEL_WIDTH - fuel;
+            graphics.blit(FUEL_BAR, leftPos + LEFT_FUEL_X + offset, topPos + FUEL_Y, offset, 0,
+                    fuel, FUEL_HEIGHT, FUEL_WIDTH, FUEL_HEIGHT);
+            graphics.blit(FUEL_BAR, leftPos + RIGHT_FUEL_X, topPos + FUEL_Y, 0, 0,
+                    fuel, FUEL_HEIGHT, FUEL_WIDTH, FUEL_HEIGHT);
         }
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 23, 8, GOLD, false);
-        graphics.drawString(font, playerInventoryTitle, 28, 112, MUTED, false);
-        graphics.drawString(font, Component.translatable("gui.project_babylon_materials.cobalt_furnace.fuel"), 165, 92, MUTED, false);
+        graphics.drawString(font, title, (imageWidth - font.width(title)) / 2, 13, GOLD, false);
     }
 
     @Override

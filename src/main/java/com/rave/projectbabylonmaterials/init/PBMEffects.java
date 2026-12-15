@@ -130,6 +130,57 @@ public final class PBMEffects {
             () -> new DecoctionEffect(0x675DC2)
                     .optionalMultiplier("irons_spellbooks:max_mana", "magic_power_capacity", 0.25D));
 
+    public static final RegistryObject<MobEffect> DECOCTION_LIGHT = EFFECTS.register("decoction_light",
+            () -> new DecoctionEffect(0xF5CF62));
+    public static final RegistryObject<MobEffect> DECOCTION_BLOOM = EFFECTS.register("decoction_bloom",
+            () -> new DecoctionEffect(0x81C96C));
+    public static final RegistryObject<MobEffect> DECOCTION_DIGGER = EFFECTS.register("decoction_digger",
+            () -> new DecoctionEffect(0xB8895A));
+
+    public static final RegistryObject<MobEffect> ELIXIR_FATE = EFFECTS.register("elixir_fate",
+            () -> new DecoctionEffect(0xE2B857));
+    public static final RegistryObject<MobEffect> ELIXIR_SHADOWS = EFFECTS.register("elixir_shadows",
+            () -> new DecoctionEffect(0x725FB2));
+    public static final RegistryObject<MobEffect> ELIXIR_NORTH = EFFECTS.register("elixir_north",
+            () -> new DecoctionEffect(0x8FCDEC));
+    public static final RegistryObject<MobEffect> ELIXIR_UNSTOPPABLE = EFFECTS.register("elixir_unstoppable",
+            () -> new DecoctionEffect(0xCE934D));
+    public static final RegistryObject<MobEffect> ELIXIR_IMMUNITY = EFFECTS.register("elixir_immunity",
+            () -> new DecoctionEffect(0x6CB779));
+    public static final RegistryObject<MobEffect> ELIXIR_PHOENIX = EFFECTS.register("elixir_phoenix",
+            () -> new DecoctionEffect(0xF08539));
+    public static final RegistryObject<MobEffect> ELIXIR_BLOOD = EFFECTS.register("elixir_blood",
+            () -> new DecoctionEffect(0xB42F54)
+                    .optionalMultiplier("irons_spellbooks:blood_spell_power", "elixir_blood_power", 0.15D)
+                    .modifier(PBAttributes.LIFESTEAL.get(), "elixir_blood_lifesteal", 0.08D, AttributeModifier.Operation.ADDITION));
+    public static final RegistryObject<MobEffect> ELIXIR_PURIFICATION = EFFECTS.register("elixir_purification",
+            () -> new DecoctionEffect(0xB6DAC1));
+    public static final RegistryObject<MobEffect> ELIXIR_SANCTITY = EFFECTS.register("elixir_sanctity",
+            () -> new DecoctionEffect(0xEED17E));
+    public static final RegistryObject<MobEffect> ELIXIR_UNITY = EFFECTS.register("elixir_unity",
+            () -> new DecoctionEffect(0xC692E5));
+    public static final RegistryObject<MobEffect> ELIXIR_BLACK_SEA = EFFECTS.register("elixir_black_sea",
+            () -> new DecoctionEffect(0x436BA8));
+    public static final RegistryObject<MobEffect> ELIXIR_GRAVITY = EFFECTS.register("elixir_gravity",
+            () -> new DecoctionEffect(0x8877AB));
+    public static final RegistryObject<MobEffect> ELIXIR_TITAN = EFFECTS.register("elixir_titan",
+            () -> new DecoctionEffect(0x6E8292));
+
+    public static final RegistryObject<MobEffect> CONCENTRATE_CORROSION = EFFECTS.register("concentrate_corrosion",
+            () -> new com.rave.projectbabylonmaterials.effect.ConcentrateDebuff(0x9BAB43)
+                    .addAttributeModifier(Attributes.ARMOR, "c8805024-adc2-42fa-8a35-23d598a78c74", -0.05D,
+                            AttributeModifier.Operation.MULTIPLY_TOTAL));
+    public static final RegistryObject<MobEffect> CONCENTRATE_ACID_SPLASH = EFFECTS.register("concentrate_acid_splash",
+            () -> new com.rave.projectbabylonmaterials.effect.ConcentrateDebuff(0xC5D744)
+                    .addAttributeModifier(Attributes.ARMOR, "a3687ac6-5f13-4694-9ec0-0ca5334b4ece", -0.20D,
+                            AttributeModifier.Operation.MULTIPLY_TOTAL)
+                    .addAttributeModifier(Attributes.ARMOR_TOUGHNESS, "901bae06-c4cb-4ea6-9be0-398292882899", -0.20D,
+                            AttributeModifier.Operation.MULTIPLY_TOTAL));
+    public static final RegistryObject<MobEffect> CONCENTRATE_DEEP_WOUNDS = EFFECTS.register("concentrate_deep_wounds",
+            () -> new com.rave.projectbabylonmaterials.effect.ConcentrateDebuff(0xB34C69)
+                    .addAttributeModifier(PBAttributes.HEALING_STRENGTH.get(), "24480e56-258b-4664-8e78-a79312da1c42", -0.25D,
+                            AttributeModifier.Operation.MULTIPLY_TOTAL));
+
     private PBMEffects() {
     }
 

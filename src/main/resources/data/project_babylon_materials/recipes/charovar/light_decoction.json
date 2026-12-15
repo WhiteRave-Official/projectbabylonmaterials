@@ -1,0 +1,29 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:sunbloom",
+      "liquid_color": "#F3C75B"
+    },
+    {
+      "item": "project_babylon_materials:sunbloom",
+      "liquid_color": "#F3C75B"
+    },
+    {
+      "item": "project_babylon_materials:rayleaf",
+      "liquid_color": "#AFD562"
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "liquid_color": "#F69D3C"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "liquid_color": "#E8C06F"
+    }
+  ],
+  "stirs": 2,
+  "result": {
+    "item": "project_babylon_materials:decoction_24"
+  }
+}

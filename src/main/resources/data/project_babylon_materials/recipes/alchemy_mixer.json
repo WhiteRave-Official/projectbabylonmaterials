@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "TIM",
+    "PLP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "project_babylon_materials:cobalt_ingot"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "I": {
+      "item": "project_babylon_materials:magical_infuser_block"
+    },
+    "M": {
+      "item": "project_babylon_materials:steel_ingot"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "L": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "item": "project_babylon_materials:alchemy_mixer"
+  }
+}

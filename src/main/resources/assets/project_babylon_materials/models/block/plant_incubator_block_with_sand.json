@@ -1,0 +1,7 @@
+{
+  "parent": "project_babylon_materials:block/plant_incubator_block_with_dirt",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "11": "project_babylon_materials:block/plant_incubator_sand"
+  }
+}

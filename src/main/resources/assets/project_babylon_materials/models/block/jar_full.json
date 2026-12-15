@@ -1,6 +1,7 @@
 {
 	"format_version": "1.9.0",
 	"credit": "Made with Blockbench",
+	"parent": "project_babylon_materials:item/jar_display",
 	"render_type": "minecraft:translucent",
 	"textures": {
 		"0": "project_babylon_materials:block/jar1",
@@ -92,12 +93,12 @@
 			"to": [9.5, 5.5, 9.5],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, 1, 7]},
 			"faces": {
-				"north": {"uv": [3, 0, 6, 2], "texture": "#1"},
-				"east": {"uv": [3, 2, 6, 4], "texture": "#1"},
-				"south": {"uv": [3, 4, 6, 6], "texture": "#1"},
-				"west": {"uv": [0, 6, 3, 8], "texture": "#1"},
-				"up": {"uv": [3, 3, 0, 0], "texture": "#1"},
-				"down": {"uv": [3, 3, 0, 6], "texture": "#1"}
+				"north": {"uv": [3, 0, 6, 2], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [3, 2, 6, 4], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [3, 4, 6, 6], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 6, 3, 8], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [3, 3, 0, 0], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [3, 3, 0, 6], "texture": "#1", "tintindex": 0}
 			}
 		}
 	],

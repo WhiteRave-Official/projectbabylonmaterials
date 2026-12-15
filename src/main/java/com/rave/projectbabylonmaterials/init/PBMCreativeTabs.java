@@ -51,6 +51,8 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.STEEL_BLOCK_ITEM.get());
                         output.accept(PBMItems.MAGICAL_INFUSER_BLOCK_ITEM.get());
                         output.accept(PBMItems.ALCHEMY_MIXER.get());
+                        output.accept(PBMItems.PLANT_INCUBATOR.get());
+                        output.accept(PBMItems.UPGRADED_PLANT_INCUBATOR.get());
                         output.accept(PBMItems.MAGICAL_ICE_SHARD.get());
                         output.accept(PBMItems.MAGIC_DUST.get());
                         output.accept(PBMItems.GEM_DUST.get());
@@ -94,6 +96,9 @@ public final class PBMCreativeTabs {
                     .icon(() -> PBMItems.DECOCTION_1.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(PBMItems.ALCHEMISTS_MONOCLE.get());
+                        output.accept(PBMItems.ALCHEMY_BOOK.get());
+                        output.accept(PBMItems.ALCHEMY_DUST.get());
+                        output.accept(PBMItems.PHILOSOPHER_STONE.get());
                         output.accept(PBMItems.DECOCTION_1.get());
                         output.accept(PBMItems.DECOCTION_2.get());
                         output.accept(PBMItems.DECOCTION_3.get());
@@ -104,6 +109,9 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.DECOCTION_21.get());
                         output.accept(PBMItems.DECOCTION_22.get());
                         output.accept(PBMItems.DECOCTION_23.get());
+                        output.accept(PBMItems.DECOCTION_24.get());
+                        output.accept(PBMItems.DECOCTION_25.get());
+                        output.accept(PBMItems.DECOCTION_26.get());
 
                         output.accept(PBMItems.DECOCTION_6.get());
                         output.accept(PBMItems.DECOCTION_7.get());
@@ -135,6 +143,8 @@ public final class PBMCreativeTabs {
                         output.accept(PBMItems.ELIXIR_14.get());
                         output.accept(PBMItems.ELIXIR_15.get());
                         output.accept(PBMItems.ELIXIR_16.get());
+                        output.accept(PBMItems.ELIXIR_17.get());
+                        output.accept(PBMItems.ELIXIR_18.get());
                     })
                     .build());
 

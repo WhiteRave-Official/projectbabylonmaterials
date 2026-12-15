@@ -1,0 +1,17 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "operation": "duplicate",
+  "input": [
+    {
+      "tag": "minecraft:planks"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:bamboo_mosaic"
+    }
+  ],
+  "dust_cost": 4,
+  "charge_cost": 1
+}

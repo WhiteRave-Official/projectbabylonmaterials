@@ -1,0 +1,12 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "minecraft:cracked_deepslate_tiles"
+  },
+  "input_count": 1,
+  "dust_cost": 2,
+  "charge_cost": 3,
+  "result": {
+    "item": "minecraft:chiseled_deepslate"
+  }
+}

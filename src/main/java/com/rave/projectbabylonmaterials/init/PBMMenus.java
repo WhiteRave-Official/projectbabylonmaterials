@@ -4,6 +4,7 @@ import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.menu.AlchemyMixingMenu;
 import com.rave.projectbabylonmaterials.menu.CobaltFurnaceMenu;
 import com.rave.projectbabylonmaterials.menu.MagicalInfuserMenu;
+import com.rave.projectbabylonmaterials.menu.PlantIncubatorMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -23,6 +24,9 @@ public final class PBMMenus {
 
     public static final RegistryObject<MenuType<AlchemyMixingMenu>> ALCHEMY_MIXING =
             MENUS.register("alchemy_mixing", () -> IForgeMenuType.create(AlchemyMixingMenu::new));
+
+    public static final RegistryObject<MenuType<PlantIncubatorMenu>> PLANT_INCUBATOR =
+            MENUS.register("plant_incubator", () -> IForgeMenuType.create((id, inventory, buffer) -> new PlantIncubatorMenu(id, inventory)));
 
     private PBMMenus() {
     }

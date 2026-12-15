@@ -69,8 +69,12 @@ public class PBMJeiPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addRecipeClickArea(CobaltFurnaceScreen.class, 52, 38, 118, 8, COBALT_FURNACE_RECIPE_TYPE);
-        registration.addRecipeClickArea(CobaltFurnaceScreen.class, 52, 65, 118, 8, COBALT_FURNACE_RECIPE_TYPE);
+        for (int lane = 0; lane < 2; lane++) {
+            registration.addRecipeClickArea(CobaltFurnaceScreen.class,
+                    CobaltFurnaceScreen.PROGRESS_X + lane * CobaltFurnaceScreen.LANE_SPACING,
+                    CobaltFurnaceScreen.PROGRESS_Y, CobaltFurnaceScreen.PROGRESS_WIDTH, CobaltFurnaceScreen.PROGRESS_HEIGHT,
+                    COBALT_FURNACE_RECIPE_TYPE);
+        }
     }
 
     private static List<MagicalInfuserRecipe> getMagicalInfuserRecipes() {

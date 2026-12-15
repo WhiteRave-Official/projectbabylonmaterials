@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuserMenu> {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/magical_infuser_ui.png");
+    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/magical_infuser_hud.png");
     private static final ResourceLocation DUST_SLOT_ICON = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/slots/dust_slot_icon.png");
     private static final ResourceLocation INGOT_SLOT_ICON = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/slots/ingot_slot_icon.png");
     private static final int GOLD = 0xFFFFBD51;
@@ -86,8 +86,8 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
 
     public MagicalInfuserScreen(MagicalInfuserMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 280;
-        imageHeight = 206;
+        imageWidth = 204;
+        imageHeight = 201;
     }
 
     @Override
@@ -118,7 +118,7 @@ public class MagicalInfuserScreen extends AbstractContainerScreen<MagicalInfuser
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(font, title, 23, 8, GOLD, false);
-        graphics.drawString(font, playerInventoryTitle, 59, 113, GOLD, false);
+        graphics.drawString(font, playerInventoryTitle, 21, 110, GOLD, false);
     }
 
     @Override

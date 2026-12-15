@@ -1,0 +1,9 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "operation": "duplicate",
+  "input": {
+    "item": "minecraft:ancient_debris"
+  },
+  "dust_cost": 4,
+  "charge_cost": 16
+}

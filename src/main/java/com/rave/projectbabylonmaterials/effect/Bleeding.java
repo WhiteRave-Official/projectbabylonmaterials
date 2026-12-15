@@ -5,6 +5,7 @@ import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.event.BleedApplyingEvent;
 import com.rave.projectbabylonmaterials.event.BleedAppliedEvent;
 import com.rave.projectbabylonmaterials.event.BleedDamageEvent;
+import com.rave.projectbabylonmaterials.handler.ElixirCombatEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -104,6 +105,7 @@ public final class Bleeding {
         if (!(target.level() instanceof ServerLevel level) || !Float.isFinite(damage) || damage <= 0) return;
         DamageSource source = IronSpellbooksEffectCompat.createDamageSource(level, "irons_spellbooks:blood_magic");
         if (source == null) return;
+        damage *= ElixirCombatEvents.waterDamageMultiplier(owner);
         float dealt;
         boolean accepted;
         try (var bleedSource = new BleedDamageSource(source, target, detonation)) {

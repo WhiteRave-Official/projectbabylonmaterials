@@ -5,6 +5,7 @@ import com.rave.projectbabylonmaterials.init.PBMBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -69,7 +70,7 @@ public final class CharovarBlock extends WorkshopBlock {
         if (!waterBucket && !bottle && !emptyHand) {
             return InteractionResult.PASS;
         }
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof CharovarBlockEntity charovar) {
+        if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof CharovarBlockEntity charovar) {
             if (waterBucket) {
                 if (charovar.addWater()) {
                     player.setItemInHand(hand, ItemUtils.createFilledResult(held, player, new ItemStack(Items.BUCKET)));
@@ -84,7 +85,7 @@ public final class CharovarBlock extends WorkshopBlock {
                 if (charovar.getRemainingPortions() == 0 && !charovar.canBrew()) {
                     showStatus(player, charovar);
                 } else {
-                    ItemStack result = charovar.bottle();
+                    ItemStack result = charovar.bottle(serverPlayer);
                     if (result.isEmpty()) {
                         message(player, "no_result", charovar.getStirs());
                     } else {

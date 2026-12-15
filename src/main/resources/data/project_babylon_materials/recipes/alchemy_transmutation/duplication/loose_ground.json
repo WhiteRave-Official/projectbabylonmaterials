@@ -1,0 +1,32 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "operation": "duplicate",
+  "input": [
+    {
+      "item": "minecraft:dirt"
+    },
+    {
+      "item": "minecraft:coarse_dirt"
+    },
+    {
+      "item": "minecraft:rooted_dirt"
+    },
+    {
+      "item": "minecraft:gravel"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "item": "minecraft:red_sand"
+    },
+    {
+      "item": "minecraft:cobblestone"
+    },
+    {
+      "item": "minecraft:cobbled_deepslate"
+    }
+  ],
+  "dust_cost": 4,
+  "charge_cost": 1
+}

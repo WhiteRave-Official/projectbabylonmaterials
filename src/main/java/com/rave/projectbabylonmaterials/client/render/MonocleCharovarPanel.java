@@ -10,6 +10,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -27,11 +28,15 @@ import java.util.List;
 public final class MonocleCharovarPanel {
     private static final String LABEL = "gui.project_babylon_materials.monocle.";
     private static final int RANGE = 5;
+    private static final int ROW_HEIGHT = 10;
+    private static final int ICON_SIZE = 9;
+    private static final int ICON_GAP = 3;
     private static final MultiBufferSource.BufferSource BUFFERS = MultiBufferSource.immediate(new BufferBuilder(256));
+    private static final MultiBufferSource.BufferSource ICONS = MultiBufferSource.immediate(new BufferBuilder(256));
     private static ClientLevel scannedLevel;
     private static BlockPos scannedOrigin;
     private static CharovarBlockEntity nearby;
-    private static List<Component> details = List.of();
+    private static List<Row> details = List.of();
 
     private MonocleCharovarPanel() {
     }
@@ -58,7 +63,7 @@ public final class MonocleCharovarPanel {
             scannedLevel = level;
             scannedOrigin = origin;
         }
-        details = nearby == null ? List.of() : describe(nearby);
+        details = nearby == null ? List.of() : describe(client, nearby);
     }
 
     private static CharovarBlockEntity findNearby(ClientLevel level, Player player) {
@@ -85,18 +90,18 @@ public final class MonocleCharovarPanel {
         return result;
     }
 
-    private static List<Component> describe(CharovarBlockEntity charovar) {
-        List<Component> lines = new ArrayList<>();
+    private static List<Row> describe(Minecraft client, CharovarBlockEntity charovar) {
+        List<Row> lines = new ArrayList<>();
         ItemStack finished = charovar.getFinishedDecoction();
         if (!finished.isEmpty()) {
-            lines.add(finished.getHoverName());
-            lines.add(Component.translatable(LABEL + "portions", charovar.getRemainingPortions()));
+            lines.add(new Row(finished.getHoverName()));
+            lines.add(new Row(Component.translatable(LABEL + "portions", charovar.getRemainingPortions())));
             return lines;
         }
-        lines.add(charovar.getBlockState().getBlock().getName());
-        lines.add(Component.translatable(LABEL + "water", charovar.getWater(), CharovarBlockEntity.WATER_CAPACITY));
+        lines.add(new Row(charovar.getBlockState().getBlock().getName()));
+        lines.add(new Row(Component.translatable(LABEL + "water", charovar.getWater(), CharovarBlockEntity.WATER_CAPACITY)));
         if (charovar.getBlockState().getValue(CharovarBlock.BOILING)) {
-            lines.add(Component.translatable(LABEL + "boiling"));
+            lines.add(new Row(Component.translatable(LABEL + "boiling")));
         }
         List<ItemStack> grouped = new ArrayList<>();
         for (ItemStack ingredient : charovar.getIngredients()) {
@@ -113,9 +118,13 @@ public final class MonocleCharovarPanel {
             }
         }
         if (!grouped.isEmpty()) {
-            lines.add(Component.translatable(LABEL + "stirs", charovar.getStirs()));
+            lines.add(new Row(Component.translatable(LABEL + "stirs", charovar.getStirs())));
             for (ItemStack ingredient : grouped) {
-                lines.add(Component.translatable(LABEL + "ingredient", ingredient.getCount(), ingredient.getHoverName()));
+                Component label = Component.translatable(LABEL + "ingredient", ingredient.getCount(), ingredient.getHoverName());
+                var model = client.getItemRenderer().getModel(ingredient, client.level, null, 0);
+                var sprite = model.getParticleIcon();
+                int tint = client.getItemColors().getColor(ingredient, 0);
+                lines.add(new Row(label, sprite, tint));
             }
         }
         return lines;
@@ -144,13 +153,24 @@ public final class MonocleCharovarPanel {
         var matrix = pose.last().pose();
         Font font = client.font;
         for (int i = 0; i < details.size(); i++) {
-            Component line = details.get(i);
-            float x = -font.width(line) * 0.5F;
-            int y = (i - details.size() + 1) * 10;
-            font.drawInBatch(line, x, y, i == 0 ? 0xFFFFCF78 : 0xFFF4EFE4, false, matrix, BUFFERS,
+            Row row = details.get(i);
+            int iconWidth = row.icon() == null ? 0 : ICON_SIZE + ICON_GAP;
+            float x = -(font.width(row.label()) + iconWidth) * 0.5F;
+            int y = (i - details.size() + 1) * ROW_HEIGHT;
+            if (iconWidth > 0) {
+                FlatItemIcon.render(ICONS, matrix, row.icon(), row.tint(), x, y + (font.lineHeight - ICON_SIZE) * 0.5F, ICON_SIZE);
+            }
+            font.drawInBatch(row.label(), x + iconWidth, y, i == 0 ? 0xFFFFCF78 : 0xFFF4EFE4, false, matrix, BUFFERS,
                     Font.DisplayMode.NORMAL, 0xB0131417, LightTexture.FULL_BRIGHT);
         }
         BUFFERS.endBatch();
+        ICONS.endBatch();
         pose.popPose();
+    }
+
+    private record Row(Component label, TextureAtlasSprite icon, int tint) {
+        private Row(Component label) {
+            this(label, null, -1);
+        }
     }
 }

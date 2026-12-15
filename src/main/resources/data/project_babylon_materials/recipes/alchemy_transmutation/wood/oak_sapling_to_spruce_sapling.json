@@ -1,0 +1,12 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "minecraft:oak_sapling"
+  },
+  "input_count": 1,
+  "dust_cost": 1,
+  "charge_cost": 3,
+  "result": {
+    "item": "minecraft:spruce_sapling"
+  }
+}

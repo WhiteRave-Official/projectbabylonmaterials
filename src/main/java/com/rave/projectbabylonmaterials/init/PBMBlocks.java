@@ -4,8 +4,10 @@ import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
 import com.rave.projectbabylonmaterials.block.custom.AlchemyMixerBlock;
 import com.rave.projectbabylonmaterials.block.custom.CharovarBlock;
 import com.rave.projectbabylonmaterials.block.custom.CobaltFurnaceBlock;
+import com.rave.projectbabylonmaterials.block.custom.DecoctionLightBlock;
 import com.rave.projectbabylonmaterials.block.custom.JarBlock;
 import com.rave.projectbabylonmaterials.block.custom.MagicalInfuserBlock;
+import com.rave.projectbabylonmaterials.block.custom.PlantIncubatorBlock;
 import com.rave.projectbabylonmaterials.block.custom.WorkshopBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -28,6 +30,10 @@ import net.minecraftforge.registries.RegistryObject;
 public final class PBMBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, ProjectBabylonMaterials.MODID);
+
+    public static final RegistryObject<Block> DECOCTION_LIGHT = BLOCKS.register("decoction_light",
+            () -> new DecoctionLightBlock(BlockBehaviour.Properties.of().noCollission().noOcclusion()
+                    .replaceable().noLootTable().lightLevel(state -> 12).pushReaction(PushReaction.DESTROY)));
 
     public static final RegistryObject<Block> DRAGONSTEEL_BLOCK = BLOCKS.register("dragonsteel_block",
             () -> new Block(BlockBehaviour.Properties.of()
@@ -157,6 +163,13 @@ public final class PBMBlocks {
                     .pushReaction(PushReaction.BLOCK)
                     .lightLevel(state -> state.getValue(MagicalInfuserBlock.LIT) ? 10 : 0)));
 
+    public static final RegistryObject<Block> PLANT_INCUBATOR = BLOCKS.register("plant_incubator",
+            () -> new PlantIncubatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK), false));
+
+    public static final RegistryObject<Block> UPGRADED_PLANT_INCUBATOR = BLOCKS.register("upgraded_plant_incubator",
+            () -> new PlantIncubatorBlock(BlockBehaviour.Properties.copy(PLANT_INCUBATOR.get()), true));
+
     public static final RegistryObject<Block> CRIMSON_ORCHID = registerFlower("crimson_orchid");
     public static final RegistryObject<Block> COPPER_STARFLOWER = registerFlower("copper_starflower");
     public static final RegistryObject<Block> SUNBLOOM = registerFlower("sunbloom");
@@ -176,6 +189,7 @@ public final class PBMBlocks {
     public static final RegistryObject<Block> SCARLET_POPPY = registerFlower("scarlet_poppy");
 
     public static final RegistryObject<Block> STAR_GRASS = registerFlower("star_grass");
+    public static final RegistryObject<Block> CLOVER = registerFlower("clover");
     public static final RegistryObject<Block> GOLDLEAF = registerFlower("goldleaf");
 
     public static final RegistryObject<Block> MEADOWCURL = registerFlower("meadowcurl");

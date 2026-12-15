@@ -27,7 +27,8 @@ public final class PBMRenderMixinPlugin implements IMixinConfigPlugin {
         String requiredMod = switch (mixinClassName) {
             case "com.rave.projectbabylonmaterials.mixin.IronsHttpProfileMixin" -> "irons_lib";
             case "com.rave.projectbabylonmaterials.fixes.mixin.ironslib.PatreonRequestsMixin" -> "irons_lib";
-            case "com.rave.projectbabylonmaterials.mixin.EpicFightHttpProfileMixin" -> "epicfight";
+            case "com.rave.projectbabylonmaterials.mixin.EpicFightHttpProfileMixin",
+                 "com.rave.projectbabylonmaterials.mixin.EpicFightElixirStunMixin" -> "epicfight";
             case "com.rave.projectbabylonmaterials.mixin.ResourcefulHttpProfileMixin" -> "resourcefulconfig";
             default -> null;
         };

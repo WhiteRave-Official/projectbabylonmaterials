@@ -1,6 +1,7 @@
 package com.rave.projectbabylonmaterials.network;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.network.client.ClientboundAlchemyBookPacket;
 import com.rave.projectbabylonmaterials.network.client.ClientboundArmorPhotonEffectPacket;
 import com.rave.projectbabylonmaterials.network.client.ClientboundCritEffectPacket;
 import com.rave.projectbabylonmaterials.network.client.ClientboundDragonsteelCooldownPacket;
@@ -8,11 +9,14 @@ import com.rave.projectbabylonmaterials.network.client.ClientboundShadowFormAfte
 import com.rave.projectbabylonmaterials.network.client.ClientboundShadowFormStatePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.simple.SimpleChannel;
+
+import java.util.Optional;
 
 public final class PBNetwork {
 
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "main"),
             () -> PROTOCOL_VERSION,
@@ -60,6 +64,14 @@ public final class PBNetwork {
                 ClientboundArmorPhotonEffectPacket::encode,
                 ClientboundArmorPhotonEffectPacket::decode,
                 ClientboundArmorPhotonEffectPacket::handle
+        );
+        CHANNEL.registerMessage(
+                packetId++,
+                ClientboundAlchemyBookPacket.class,
+                ClientboundAlchemyBookPacket::encode,
+                ClientboundAlchemyBookPacket::decode,
+                ClientboundAlchemyBookPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT)
         );
     }
 }

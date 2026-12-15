@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "GIG",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "project_babylon_materials:steel_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "project_babylon_materials:plant_incubator"
+    },
+    "L": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "item": "project_babylon_materials:upgraded_plant_incubator"
+  }
+}

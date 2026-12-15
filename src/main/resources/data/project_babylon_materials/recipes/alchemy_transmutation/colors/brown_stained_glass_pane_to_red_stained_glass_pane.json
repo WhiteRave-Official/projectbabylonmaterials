@@ -1,0 +1,12 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "minecraft:brown_stained_glass_pane"
+  },
+  "input_count": 1,
+  "dust_cost": 1,
+  "charge_cost": 1,
+  "result": {
+    "item": "minecraft:red_stained_glass_pane"
+  }
+}

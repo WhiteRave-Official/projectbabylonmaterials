@@ -36,25 +36,25 @@ public final class CobaltFurnaceMenu extends AbstractContainerMenu {
         this.data = data;
         level = inventory.player.level();
 
-        addSlot(input(0, 34));
-        addSlot(input(1, 61));
-        addSlot(new Slot(container, FUEL, 24, 88) {
+        addSlot(input(0, 53));
+        addSlot(input(1, 126));
+        addSlot(new Slot(container, FUEL, 90, 86) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return CobaltFurnaceBlockEntity.fuelTime(stack) > 0;
             }
         });
-        addSlot(output(FIRST_OUTPUT, 34));
-        addSlot(output(FIRST_OUTPUT + 1, 61));
+        addSlot(output(FIRST_OUTPUT, 54));
+        addSlot(output(FIRST_OUTPUT + 1, 127));
         for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 29 + col * 18, 123 + row * 18));
+            for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 18 + col * 18, 113 + row * 18));
         }
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 29 + col * 18, 181));
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 18 + col * 18, 170));
         addDataSlots(data);
     }
 
-    private Slot input(int index, int y) {
-        return new Slot(container, index, 24, y) {
+    private Slot input(int index, int x) {
+        return new Slot(container, index, x, 30) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return CobaltFurnaceBlockEntity.canCook(level, stack);
@@ -62,8 +62,8 @@ public final class CobaltFurnaceMenu extends AbstractContainerMenu {
         };
     }
 
-    private Slot output(int index, int y) {
-        return new Slot(container, index, 177, y) {
+    private Slot output(int index, int x) {
+        return new Slot(container, index, x, 59) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

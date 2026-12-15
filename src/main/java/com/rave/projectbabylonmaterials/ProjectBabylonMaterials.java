@@ -7,6 +7,7 @@ import com.rave.projectbabylonmaterials.config.PBMClientConfig;
 import com.rave.projectbabylonmaterials.config.PBMServerConfig;
 import com.rave.projectbabylonmaterials.fixes.PBMFixesConfig;
 import com.rave.projectbabylonmaterials.handler.CritDamageHandler;
+import com.rave.projectbabylonmaterials.handler.ElixirHealing;
 import com.rave.projectbabylonmaterials.handler.IssSpellBalanceEvents;
 import com.rave.projectbabylonmaterials.handler.LifestealHandler;
 import com.rave.projectbabylonmaterials.handler.LivingEntityHealthHandler;
@@ -18,7 +19,9 @@ import com.rave.projectbabylonmaterials.init.PBMBlocks;
 import com.rave.projectbabylonmaterials.init.PBMCreativeTabs;
 import com.rave.projectbabylonmaterials.init.PBMEffects;
 import com.rave.projectbabylonmaterials.init.PBMEnchantments;
+import com.rave.projectbabylonmaterials.init.PBMEntities;
 import com.rave.projectbabylonmaterials.init.PBMItems;
+import com.rave.projectbabylonmaterials.init.PBMLootModifiers;
 import com.rave.projectbabylonmaterials.init.PBMMenus;
 import com.rave.projectbabylonmaterials.init.PBMRecipes;
 import com.rave.projectbabylonmaterials.network.PBNetwork;
@@ -53,8 +56,10 @@ public class ProjectBabylonMaterials {
         PBMEffects.register(modBus);
         PBMEnchantments.register(modBus);
         PBMBlockEntities.register(modBus);
+        PBMEntities.TYPES.register(modBus);
         PBMMenus.register(modBus);
         PBMRecipes.register(modBus);
+        PBMLootModifiers.MODIFIERS.register(modBus);
         forgeBus.register(ArmorSetBonusManager.class);
         forgeBus.register(CritDamageHandler.class);
         forgeBus.register(LifestealHandler.class);
@@ -64,6 +69,7 @@ public class ProjectBabylonMaterials {
         if (ModList.get().isLoaded("irons_spellbooks")) {
             forgeBus.register(IssSpellBalanceEvents.class);
             forgeBus.register(DecoctionSpellEvents.class);
+            forgeBus.register(ElixirHealing.Spellbooks.class);
         }
         if (ModList.get().isLoaded("epicfight")) forgeBus.register(DecoctionEpicFightEvents.class);
     }

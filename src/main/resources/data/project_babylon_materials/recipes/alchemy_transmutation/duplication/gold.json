@@ -1,0 +1,14 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "operation": "duplicate",
+  "input": [
+    {
+      "item": "minecraft:raw_gold"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "dust_cost": 4,
+  "charge_cost": 12
+}

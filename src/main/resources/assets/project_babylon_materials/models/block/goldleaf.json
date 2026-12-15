@@ -6,7 +6,8 @@
 	"textures": {
 		"1": "project_babylon_materials:block/herbs/goldleaf3",
 		"2": "project_babylon_materials:block/herbs/goldleaf1",
-		"3": "project_babylon_materials:block/herbs/goldleaf2"
+		"3": "project_babylon_materials:block/herbs/goldleaf2",
+		"particle": "project_babylon_materials:block/herbs/goldleaf1"
 	},
 	"elements": [
 		{

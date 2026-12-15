@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:cobblestone",
+    "minecraft:stone",
+    "minecraft:cobbled_deepslate",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:gravel",
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:clay_ball",
+    "minecraft:flint",
+    "minecraft:granite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:glass",
+    "#minecraft:logs_that_burn",
+    "#minecraft:planks",
+    "minecraft:stick",
+    "minecraft:paper",
+    "minecraft:string",
+    "minecraft:wheat",
+    "minecraft:leather"
+  ]
+}

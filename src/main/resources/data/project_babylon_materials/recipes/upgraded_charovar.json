@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "GAG",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "project_babylon_materials:steel_ingot"
+    },
+    "C": {
+      "item": "minecraft:blaze_rod"
+    },
+    "G": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "A": {
+      "item": "project_babylon_materials:charovar"
+    }
+  },
+  "result": {
+    "item": "project_babylon_materials:upgraded_charovar"
+  }
+}

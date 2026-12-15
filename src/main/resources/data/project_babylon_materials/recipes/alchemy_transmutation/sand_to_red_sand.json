@@ -1,0 +1,12 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "minecraft:sand"
+  },
+  "input_count": 1,
+  "dust_cost": 1,
+  "charge_cost": 1,
+  "result": {
+    "item": "minecraft:red_sand"
+  }
+}

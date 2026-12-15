@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#project_babylon_materials:monocle_plants",
+    "#minecraft:flowers",
+    "#minecraft:saplings",
+    "#minecraft:crops",
+    "#minecraft:leaves",
+    "minecraft:bamboo",
+    "minecraft:bamboo_sapling",
+    "minecraft:big_dripleaf",
+    "minecraft:big_dripleaf_stem",
+    "minecraft:cactus",
+    "minecraft:glow_lichen",
+    "minecraft:hanging_roots",
+    "minecraft:lily_pad",
+    "minecraft:melon",
+    "minecraft:pumpkin",
+    "minecraft:seagrass",
+    "minecraft:sea_pickle",
+    "minecraft:spore_blossom",
+    "minecraft:sugar_cane",
+    "minecraft:tall_seagrass",
+    "minecraft:vine"
+  ]
+}

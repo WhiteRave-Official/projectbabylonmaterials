@@ -1,0 +1,12 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "project_babylon_materials:deepslate_cobalt_ore"
+  },
+  "input_count": 1,
+  "dust_cost": 2,
+  "charge_cost": 6,
+  "result": {
+    "item": "project_babylon_materials:cobalt_ore"
+  }
+}

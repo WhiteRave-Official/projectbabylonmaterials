@@ -1,0 +1,13 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "input_count": 1,
+  "dust_cost": 3,
+  "charge_cost": 12,
+  "result": {
+    "item": "minecraft:netherite_scrap",
+    "count": 4
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 7,
+    "xz_spread": 3,
+    "y_spread": 1,
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "project_babylon_materials:copper_starflower"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:coral_rose"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:crimson_orchid"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:fire_lily"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:sickleleaf"
+                },
+                "weight": 2
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

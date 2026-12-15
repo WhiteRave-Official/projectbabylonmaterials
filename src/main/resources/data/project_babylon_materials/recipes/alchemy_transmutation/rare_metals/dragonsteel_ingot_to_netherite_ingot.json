@@ -1,0 +1,13 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "input": {
+    "item": "project_babylon_materials:dragonsteel_ingot"
+  },
+  "input_count": 1,
+  "dust_cost": 4,
+  "charge_cost": 24,
+  "result": {
+    "item": "minecraft:netherite_ingot",
+    "count": 2
+  }
+}

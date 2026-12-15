@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.function.Consumer;
 
 public final class CharovarBrewing {
     private static final int MIN_BATCH_SIZE = 5;
@@ -63,7 +64,8 @@ public final class CharovarBrewing {
         return (red / count << 16) | (green / count << 8) | blue / count;
     }
 
-    public static ItemStack brew(Level level, List<CharovarRecipe> recipes, List<ItemStack> contents, int stirs, int color) {
+    public static ItemStack brew(Level level, List<CharovarRecipe> recipes, List<ItemStack> contents, int stirs, int color,
+                                 Consumer<ItemStack> onRecipeBrewed) {
         if (contents.isEmpty() || stirs == 0) {
             return ItemStack.EMPTY;
         }
@@ -73,7 +75,11 @@ public final class CharovarBrewing {
             if (recipe.matches(inputs, level)) {
                 if (recipe.getStirs() == stirs) {
                     var result = recipe.assemble(inputs, level.registryAccess());
-                    return result.is(PBMItems.DECOCTION_20.get()) ? poisonOrMutant(level, recipes, contents, null, color) : result;
+                    if (result.is(PBMItems.DECOCTION_20.get())) {
+                        result = poisonOrMutant(level, recipes, contents, null, color);
+                    }
+                    onRecipeBrewed.accept(result);
+                    return result;
                 }
                 lastExactStirs = Math.max(lastExactStirs, recipe.getStirs());
             }

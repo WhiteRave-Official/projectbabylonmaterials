@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "soil=empty": {
+      "model": "project_babylon_materials:block/ugraded_plant_incubator_block_empty"
+    },
+    "soil=dirt": {
+      "model": "project_babylon_materials:block/ugraded_plant_incubator_block_with_dirt"
+    },
+    "soil=sand": {
+      "model": "project_babylon_materials:block/upgraded_plant_incubator_block_with_sand"
+    },
+    "soil=soul_sand": {
+      "model": "project_babylon_materials:block/upgraded_plant_incubator_block_with_soul_sand"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:grove"
+  ],
+  "features": [
+    "project_babylon_materials:alchemy_plants/cold"
+  ],
+  "step": "vegetal_decoration"
+}

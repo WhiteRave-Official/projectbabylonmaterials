@@ -1,0 +1,17 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "operation": "duplicate",
+  "input": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:rabbit_hide"
+    }
+  ],
+  "dust_cost": 4,
+  "charge_cost": 3
+}

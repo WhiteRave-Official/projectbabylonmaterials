@@ -1,0 +1,17 @@
+{
+  "type": "project_babylon_materials:alchemy_transmutation",
+  "operation": "duplicate",
+  "input": [
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:sea_pickle"
+    }
+  ],
+  "dust_cost": 4,
+  "charge_cost": 6
+}

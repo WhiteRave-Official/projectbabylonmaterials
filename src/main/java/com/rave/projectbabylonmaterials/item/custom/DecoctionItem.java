@@ -93,6 +93,10 @@ public class DecoctionItem extends Item {
         return effect != null;
     }
 
+    public int liquidColor() {
+        return effect == null ? 0x76604D : effect.get().getColor();
+    }
+
     protected void applyContents(ItemStack stack, LivingEntity consumer) {
         if (action != null) {
             action.accept(consumer);
@@ -125,11 +129,7 @@ public class DecoctionItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(getDescriptionId() + ".description"));
-        if (durationSeconds > 0) {
-            tooltip.add(Component.translatable("item.project_babylon_materials.decoction.duration",
-                    String.format(java.util.Locale.ROOT, "%d:%02d", durationSeconds / 60, durationSeconds % 60)));
-        }
+        DecoctionTooltip.append(tooltip, getDescriptionId(), durationSeconds);
     }
 
     public enum Dilution {

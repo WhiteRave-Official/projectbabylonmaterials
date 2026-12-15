@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:flower_forest"
+  ],
+  "features": [
+    "project_babylon_materials:alchemy_plants/meadow"
+  ],
+  "step": "vegetal_decoration"
+}

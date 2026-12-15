@@ -1,19 +1,25 @@
 package com.rave.projectbabylonmaterials.client;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.block.entity.JarBlockEntity;
 import com.rave.projectbabylonmaterials.client.gui.screen.AlchemyMixingScreen;
 import com.rave.projectbabylonmaterials.client.gui.screen.CobaltFurnaceScreen;
 import com.rave.projectbabylonmaterials.client.gui.screen.MagicalInfuserScreen;
+import com.rave.projectbabylonmaterials.client.gui.screen.PlantIncubatorScreen;
 import com.rave.projectbabylonmaterials.client.overlay.CombatStatsOverlay;
 import com.rave.projectbabylonmaterials.client.render.AlchemistsMonocleRenderer;
+import com.rave.projectbabylonmaterials.client.render.PlantIncubatorRenderer;
 import com.rave.projectbabylonmaterials.client.render.WorkshopRenderer;
 import com.rave.projectbabylonmaterials.init.PBMBlockEntities;
+import com.rave.projectbabylonmaterials.init.PBMBlocks;
+import com.rave.projectbabylonmaterials.init.PBMEntities;
 import com.rave.projectbabylonmaterials.init.PBMItems;
 import com.rave.projectbabylonmaterials.init.PBMMenus;
 import com.rave.projectbabylonmaterials.item.custom.AlchemistsMonocleItem;
 import com.rave.projectbabylonmaterials.item.custom.MixedDecoctionItem;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.Items;
@@ -30,6 +36,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class PBMClient {
     private static final ResourceLocation PULL_PROPERTY = ResourceLocation.withDefaultNamespace("pull");
     private static final ResourceLocation PULLING_PROPERTY = ResourceLocation.withDefaultNamespace("pulling");
+    private static final ResourceLocation JAR_FILL = ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "jar_fill");
 
     private PBMClient() {
     }
@@ -40,6 +47,9 @@ public final class PBMClient {
             MenuScreens.register(PBMMenus.MAGICAL_INFUSER_MENU.get(), MagicalInfuserScreen::new);
             MenuScreens.register(PBMMenus.ALCHEMY_MIXING.get(), AlchemyMixingScreen::new);
             MenuScreens.register(PBMMenus.COBALT_FURNACE.get(), CobaltFurnaceScreen::new);
+            MenuScreens.register(PBMMenus.PLANT_INCUBATOR.get(), PlantIncubatorScreen::new);
+            ItemProperties.register(PBMItems.JAR.get(), JAR_FILL, (stack, level, entity, seed) ->
+                    JarBlockEntity.modelLevel(JarBlockEntity.storedPortions(stack)) / 4.0F);
             registerRangedDrawSpeedProperties();
             if (AlchemistsMonocleItem.hasCurios()) {
                 AlchemistsMonocleRenderer.register();
@@ -62,11 +72,21 @@ public final class PBMClient {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(PBMBlockEntities.WORKSHOP.get(), context -> new WorkshopRenderer());
+        event.registerBlockEntityRenderer(PBMBlockEntities.PLANT_INCUBATOR.get(), PlantIncubatorRenderer::new);
+        event.registerEntityRenderer(PBMEntities.CONCENTRATE_FLASK.get(), ThrownItemRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, index) ->
+                index == 0 && level != null && pos != null && level.getBlockEntity(pos) instanceof JarBlockEntity jar
+                        ? jar.liquidColor() : -1, PBMBlocks.JAR.get());
     }
 
     @SubscribeEvent
     public static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, index) -> index == 0 ? MixedDecoctionItem.color(stack) : -1, PBMItems.MIXED_DECOCTION.get());
+        event.register((stack, index) -> index == 0 ? JarBlockEntity.colorOf(JarBlockEntity.storedContents(stack)) : -1, PBMItems.JAR.get());
     }
 
     private static void registerRangedDrawSpeedProperties() {

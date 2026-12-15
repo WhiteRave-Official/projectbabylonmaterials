@@ -1,0 +1,7 @@
+{
+  "type": "project_babylon_materials:alchemy_mixing",
+  "first": { "item": "project_babylon_materials:decoction_1" },
+  "second": { "item": "project_babylon_materials:decoction_16" },
+  "reagent": { "item": "minecraft:glowstone_dust" },
+  "result": { "item": "project_babylon_materials:elixir_6" }
+}

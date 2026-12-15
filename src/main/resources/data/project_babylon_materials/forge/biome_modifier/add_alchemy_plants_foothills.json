@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:cherry_grove",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_forest"
+  ],
+  "features": [
+    "project_babylon_materials:alchemy_plants/foothills"
+  ],
+  "step": "vegetal_decoration"
+}

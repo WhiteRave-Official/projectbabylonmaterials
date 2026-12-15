@@ -1,0 +1,33 @@
+{
+  "type": "project_babylon_materials:charovar",
+  "ingredients": [
+    {
+      "item": "project_babylon_materials:meadowcurl",
+      "liquid_color": "#81AA51"
+    },
+    {
+      "item": "project_babylon_materials:meadowcurl",
+      "liquid_color": "#81AA51"
+    },
+    {
+      "item": "project_babylon_materials:amber_chamomile",
+      "liquid_color": "#D99A57"
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "liquid_color": "#E2DDD1"
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "liquid_color": "#E2DDD1"
+    },
+    {
+      "item": "minecraft:honeycomb",
+      "liquid_color": "#EAAD39"
+    }
+  ],
+  "stirs": 3,
+  "result": {
+    "item": "project_babylon_materials:decoction_25"
+  }
+}

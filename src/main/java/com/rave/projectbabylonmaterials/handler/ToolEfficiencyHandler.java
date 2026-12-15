@@ -1,7 +1,9 @@
 package com.rave.projectbabylonmaterials.handler;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.effect.DecoctionEffect;
 import com.rave.projectbabylonmaterials.init.PBAttributes;
+import com.rave.projectbabylonmaterials.init.PBMEffects;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -18,10 +20,7 @@ public final class ToolEfficiencyHandler {
         }
 
         double toolEfficiency = event.getEntity().getAttributeValue(PBAttributes.TOOL_EFFICIENCY.get());
-        if (toolEfficiency <= 0.0D) {
-            return;
-        }
-
-        event.setNewSpeed((float) (event.getNewSpeed() * (1.0D + toolEfficiency)));
+        float digger = DecoctionEffect.potency(event.getEntity(), PBMEffects.DECOCTION_DIGGER.get());
+        event.setNewSpeed((float) (event.getNewSpeed() * (1.0D + Math.max(0.0D, toolEfficiency)) * (1.0D + 0.25D * digger)));
     }
 }

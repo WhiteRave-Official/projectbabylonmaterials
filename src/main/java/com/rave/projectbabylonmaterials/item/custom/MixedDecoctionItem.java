@@ -22,7 +22,7 @@ public final class MixedDecoctionItem extends DecoctionItem {
     private static final String MIXTURE = "DecoctionMixture";
     private static final String MUTANT_NAME = "MutantName";
     private static final String COMPONENT_LINE = "item.project_babylon_materials.mixed_decoction.component";
-    private static final String MUTATION_LINE = "item.project_babylon_materials.mixed_decoction.mutation";
+    private static final String MUTATION_LINE = "item.project_babylon_materials.mixed_decoction.mutation_effect";
     private static final int DEFAULT_COLOR = 0x9B758B;
 
     public MixedDecoctionItem() {
@@ -88,14 +88,22 @@ public final class MixedDecoctionItem extends DecoctionItem {
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         Contents contents = readContents(stack);
         if (contents != null) {
+            if (!contents.doses().isEmpty()) tooltip.add(DecoctionTooltip.heading("mixture"));
             for (var dose : contents.doses()) {
                 addDoseLine(tooltip, dose);
             }
             var mutation = contents.mutation();
             if (mutation != null) {
+                tooltip.add(DecoctionTooltip.heading("mutation"));
                 for (var effect : mutation.effects) {
-                    tooltip.add(Component.translatable(MUTATION_LINE, effect.displayName(), effect.seconds())
-                            .withStyle(effect.type().isBeneficial() ? ChatFormatting.GREEN : ChatFormatting.RED));
+                    ChatFormatting color = switch (effect.type().getCategory()) {
+                        case BENEFICIAL -> ChatFormatting.GREEN;
+                        case HARMFUL -> ChatFormatting.RED;
+                        case NEUTRAL -> ChatFormatting.AQUA;
+                    };
+                    var name = effect.displayName().copy().withStyle(color);
+                    tooltip.add(Component.translatable(MUTATION_LINE, name, DecoctionTooltip.duration(effect.seconds()))
+                            .withStyle(ChatFormatting.GRAY));
                 }
             }
         }
@@ -103,7 +111,7 @@ public final class MixedDecoctionItem extends DecoctionItem {
 
     private static void addDoseLine(List<Component> tooltip, Dose dose) {
         tooltip.add(Component.translatable(COMPONENT_LINE, dose.potency(),
-                Component.translatable(dose.item().getDescriptionId())).withStyle(ChatFormatting.GRAY));
+                Component.translatable(dose.item().getDescriptionId()).withStyle(ChatFormatting.WHITE)).withStyle(ChatFormatting.GRAY));
     }
 
     private static CompoundTag writeDose(ItemStack stack, int potency) {

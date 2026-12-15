@@ -1,6 +1,8 @@
 package com.rave.projectbabylonmaterials.init;
 
 import com.rave.projectbabylonmaterials.ProjectBabylonMaterials;
+import com.rave.projectbabylonmaterials.recipe.AlchemyMixingRecipe;
+import com.rave.projectbabylonmaterials.recipe.AlchemyTransmutationRecipe;
 import com.rave.projectbabylonmaterials.recipe.CharovarRecipe;
 import com.rave.projectbabylonmaterials.recipe.CobaltSmeltingRecipe;
 import com.rave.projectbabylonmaterials.recipe.HammerPlatingRecipe;
@@ -53,6 +55,28 @@ public final class PBMRecipes {
                 @Override
                 public String toString() {
                     return ProjectBabylonMaterials.MODID + ":charovar";
+                }
+            });
+
+    public static final RegistryObject<RecipeSerializer<AlchemyMixingRecipe>> ALCHEMY_MIXING_SERIALIZER =
+            SERIALIZERS.register("alchemy_mixing", AlchemyMixingRecipe.Serializer::new);
+
+    public static final RegistryObject<RecipeType<AlchemyMixingRecipe>> ALCHEMY_MIXING_TYPE =
+            RECIPE_TYPES.register("alchemy_mixing", () -> new RecipeType<>() {
+                @Override
+                public String toString() {
+                    return ProjectBabylonMaterials.MODID + ":alchemy_mixing";
+                }
+            });
+
+    public static final RegistryObject<RecipeSerializer<AlchemyTransmutationRecipe>> ALCHEMY_TRANSMUTATION_SERIALIZER =
+            SERIALIZERS.register("alchemy_transmutation", AlchemyTransmutationRecipe.Serializer::new);
+
+    public static final RegistryObject<RecipeType<AlchemyTransmutationRecipe>> ALCHEMY_TRANSMUTATION_TYPE =
+            RECIPE_TYPES.register("alchemy_transmutation", () -> new RecipeType<>() {
+                @Override
+                public String toString() {
+                    return ProjectBabylonMaterials.MODID + ":alchemy_transmutation";
                 }
             });
 

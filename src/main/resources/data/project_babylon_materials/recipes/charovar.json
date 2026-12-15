@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "IAI",
+    " I "
+  ],
+  "key": {
+    "C": {
+      "item": "project_babylon_materials:steel_ingot"
+    },
+    "S": {
+      "item": "minecraft:wooden_shovel"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "A": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "item": "project_babylon_materials:charovar"
+  }
+}

@@ -14,6 +14,7 @@ import com.rave.projectbabylonmaterials.tooltip.DescriptionBoxTooltipData;
 import com.rave.projectbabylonmaterials.tooltip.EnchantmentDetailsTooltipData;
 import com.rave.projectbabylonmaterials.tooltip.GemDetailsTooltipData;
 import com.rave.projectbabylonmaterials.tooltip.IconLabelTooltipData;
+import com.rave.projectbabylonmaterials.tooltip.JarContentsTooltipData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -82,6 +83,7 @@ public final class ArmorSetTooltipEvents {
             event.register(EnchantmentDetailsTooltipData.class, EnchantmentDetailsClientTooltip::new);
             event.register(GemDetailsTooltipData.class, GemDetailsClientTooltip::new);
             event.register(ContainerHelpTooltipData.class, ContainerHelpClientTooltip::new);
+            event.register(JarContentsTooltipData.class, JarContentsClientTooltip::new);
         }
     }
 

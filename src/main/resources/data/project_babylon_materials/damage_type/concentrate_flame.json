@@ -1,0 +1,6 @@
+{
+  "effects": "burning",
+  "exhaustion": 0.1,
+  "message_id": "project_babylon_materials.concentrate_flame",
+  "scaling": "never"
+}

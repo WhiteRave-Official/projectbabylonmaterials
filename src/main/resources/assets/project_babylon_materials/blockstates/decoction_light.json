@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "cave_air=false": { "model": "project_babylon_materials:block/decoction_light" },
+    "cave_air=true": { "model": "project_babylon_materials:block/decoction_light" }
+  }
+}

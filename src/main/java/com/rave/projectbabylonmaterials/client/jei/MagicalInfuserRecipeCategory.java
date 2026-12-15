@@ -5,7 +5,6 @@ import com.rave.projectbabylonmaterials.recipe.MagicalInfuserRecipe;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.IRecipeCategory;
@@ -22,15 +21,16 @@ import java.util.List;
 
 public class MagicalInfuserRecipeCategory implements IRecipeCategory<MagicalInfuserRecipe> {
     private static final ResourceLocation GUI_TEXTURE =
-            new ResourceLocation(ProjectBabylonMaterials.MODID, "textures/gui/container/magical_infuser.png");
-    private static final int WIDTH = 150;
-    private static final int HEIGHT = 76;
+            ResourceLocation.fromNamespaceAndPath(ProjectBabylonMaterials.MODID, "textures/gui/container/magical_infuser_hud.png");
+    private static final int WIDTH = 122;
+    private static final int HEIGHT = 79;
 
     private final IDrawable background;
     private final IDrawable icon;
 
     public MagicalInfuserRecipeCategory(IGuiHelper guiHelper) {
-        this.background = guiHelper.createDrawable(GUI_TEXTURE, 0, 0, WIDTH, HEIGHT);
+        this.background = guiHelper.drawableBuilder(GUI_TEXTURE, 10, 25, WIDTH, HEIGHT)
+                .setTextureSize(204, 201).build();
         this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK,
                 new ItemStack(com.rave.projectbabylonmaterials.init.PBMBlocks.MAGICAL_INFUSER_BLOCK.get()));
     }
@@ -57,11 +57,11 @@ public class MagicalInfuserRecipeCategory implements IRecipeCategory<MagicalInfu
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MagicalInfuserRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 68, 18)
+        builder.addSlot(RecipeIngredientRole.INPUT, 52, 7)
                 .addItemStacks(withCount(recipe.getTopIngredient().getItems(), recipe.getTopCount()));
-        builder.addSlot(RecipeIngredientRole.INPUT, 68, 55)
+        builder.addSlot(RecipeIngredientRole.INPUT, 95, 7)
                 .addItemStacks(withCount(recipe.getBottomIngredient().getItems(), recipe.getBottomCount()));
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 125, 36)
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 52, 43)
                 .addItemStack(recipe.getResult());
     }
 
@@ -69,7 +69,7 @@ public class MagicalInfuserRecipeCategory implements IRecipeCategory<MagicalInfu
     public void draw(MagicalInfuserRecipe recipe, mezz.jei.api.gui.ingredient.IRecipeSlotsView recipeSlotsView,
                      GuiGraphics guiGraphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        guiGraphics.drawString(font, Integer.toString(recipe.getCraftTime() / 20) + "s", 118, 61, 0x808080, false);
+        guiGraphics.drawString(font, Integer.toString(recipe.getCraftTime() / 20) + "s", 72, 61, 0xFFBAC0CA, false);
     }
 
     private static List<ItemStack> withCount(ItemStack[] stacks, int count) {

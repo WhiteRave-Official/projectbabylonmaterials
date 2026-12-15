@@ -178,14 +178,14 @@ public class MagicalInfuserMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int row = 0; row < 3; ++row) {
             for (int column = 0; column < 9; ++column) {
-                this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 60 + column * 18, 124 + row * 18));
+                this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 22 + column * 18, 119 + row * 18));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int column = 0; column < 9; ++column) {
-            this.addSlot(new Slot(playerInventory, column, 60 + column * 18, 182));
+            this.addSlot(new Slot(playerInventory, column, 22 + column * 18, 177));
         }
     }
 }

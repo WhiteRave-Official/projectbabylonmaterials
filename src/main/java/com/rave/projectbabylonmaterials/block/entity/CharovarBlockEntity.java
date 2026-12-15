@@ -1,5 +1,6 @@
 package com.rave.projectbabylonmaterials.block.entity;
 
+import com.rave.projectbabylonmaterials.alchemy.AlchemyCollection;
 import com.rave.projectbabylonmaterials.block.custom.CharovarBlock;
 import com.rave.projectbabylonmaterials.init.PBMBlocks;
 import com.rave.projectbabylonmaterials.recipe.CharovarBrewing;
@@ -10,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
@@ -152,8 +154,8 @@ public final class CharovarBlockEntity extends WorkshopBlockEntity {
         return true;
     }
 
-    public ItemStack bottle() {
-        if (level == null || level.isClientSide || (remainingPortions == 0 && !finishBrewing())) {
+    public ItemStack bottle(ServerPlayer brewer) {
+        if (level == null || level.isClientSide || (remainingPortions == 0 && !finishBrewing(brewer))) {
             return ItemStack.EMPTY;
         }
 
@@ -166,12 +168,13 @@ public final class CharovarBlockEntity extends WorkshopBlockEntity {
         return portion;
     }
 
-    private boolean finishBrewing() {
+    private boolean finishBrewing(ServerPlayer brewer) {
         if (!canBrew()) {
             return false;
         }
         List<ItemStack> contents = ingredients.stream().filter(stack -> !stack.isEmpty()).toList();
-        ItemStack result = CharovarBrewing.brew(level, CharovarBrewing.recipes(level, isUpgraded()), contents, stirs, liquidColor);
+        ItemStack result = CharovarBrewing.brew(level, CharovarBrewing.recipes(level, isUpgraded()), contents, stirs,
+                liquidColor, stack -> AlchemyCollection.brewDecoction(brewer, stack));
         if (result.isEmpty()) {
             return false;
         }

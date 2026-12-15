@@ -1,10 +1,9 @@
 {
   "parent": "project_babylon_materials:block/jar_empty",
-  "display": {
-    "gui": { "rotation": [30, 225, 0], "translation": [0, 2, 0], "scale": [1.15, 1.15, 1.15] },
-    "ground": { "translation": [0, 3, 0], "scale": [0.6, 0.6, 0.6] },
-    "fixed": { "translation": [0, 2, 0], "scale": [1, 1, 1] },
-    "thirdperson_righthand": { "rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.5, 0.5, 0.5] },
-    "firstperson_righthand": { "rotation": [0, 45, 0], "scale": [0.75, 0.75, 0.75] }
-  }
+  "overrides": [
+    { "predicate": { "project_babylon_materials:jar_fill": 0.25 }, "model": "project_babylon_materials:block/jar_almost_empty" },
+    { "predicate": { "project_babylon_materials:jar_fill": 0.5 }, "model": "project_babylon_materials:block/jar_half_full" },
+    { "predicate": { "project_babylon_materials:jar_fill": 0.75 }, "model": "project_babylon_materials:block/jar_almost_full" },
+    { "predicate": { "project_babylon_materials:jar_fill": 1.0 }, "model": "project_babylon_materials:block/jar_full" }
+  ]
 }

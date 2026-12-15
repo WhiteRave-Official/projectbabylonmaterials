@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 7,
+    "xz_spread": 3,
+    "y_spread": 1,
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "project_babylon_materials:sunbloom"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:cream_primrose"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:amber_chamomile"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:scarlet_poppy"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:meadowcurl"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:clover"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:rayleaf"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:goldleaf"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

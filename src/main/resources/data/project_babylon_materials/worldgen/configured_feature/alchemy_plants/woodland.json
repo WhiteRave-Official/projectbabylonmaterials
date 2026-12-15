@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "tries": 7,
+    "xz_spread": 3,
+    "y_spread": 1,
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "data": {
+                  "Name": "project_babylon_materials:dusk_cornflower"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:moon_violet"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:mint_lamium"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:comb_fern"
+                },
+                "weight": 2
+              },
+              {
+                "data": {
+                  "Name": "project_babylon_materials:star_grass"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    }
+  }
+}

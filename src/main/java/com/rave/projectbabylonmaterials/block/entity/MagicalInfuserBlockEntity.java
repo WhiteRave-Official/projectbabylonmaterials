@@ -53,6 +53,7 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
     private int fuelOperations;
     private int progress;
     private int maxProgress = DEFAULT_CRAFT_TIME;
+    private final AlchemyMixingInventory mixing = new AlchemyMixingInventory(this);
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -118,7 +119,8 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
             changed = true;
         }
 
-        boolean lit = blockEntity.fuelOperations > 0;
+        boolean mixingActive = blockEntity.isAlchemyMixer() && blockEntity.mixing.tick(level);
+        boolean lit = blockEntity.fuelOperations > 0 || mixingActive;
         if (state.getValue(MagicalInfuserBlock.LIT) != lit) {
             level.setBlock(pos, state.setValue(MagicalInfuserBlock.LIT, lit), 3);
             changed = true;
@@ -185,11 +187,18 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
     public void drops() {
         if (this.level != null) {
             Containers.dropContents(this.level, this.worldPosition, this);
+            if (isAlchemyMixer()) {
+                Containers.dropContents(this.level, this.worldPosition, mixing);
+            }
         }
     }
 
     public ContainerData getData() {
         return data;
+    }
+
+    public AlchemyMixingInventory getMixing() {
+        return mixing;
     }
 
     public boolean isAlchemyMixer() {
@@ -309,6 +318,11 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
         tag.putInt("fuel_operations", this.fuelOperations);
         tag.putInt("progress", this.progress);
         tag.putInt("max_progress", this.maxProgress);
+        if (isAlchemyMixer()) {
+            CompoundTag mixingTag = new CompoundTag();
+            mixing.save(mixingTag);
+            tag.put("AlchemyMixing", mixingTag);
+        }
     }
 
     @Override
@@ -319,6 +333,9 @@ public class MagicalInfuserBlockEntity extends BlockEntity implements WorldlyCon
         this.fuelOperations = tag.getInt("fuel_operations");
         this.progress = tag.getInt("progress");
         this.maxProgress = tag.getInt("max_progress");
+        if (isAlchemyMixer()) {
+            mixing.load(tag.getCompound("AlchemyMixing"));
+        }
         if (this.maxProgress <= 0) {
             this.maxProgress = DEFAULT_CRAFT_TIME;
         }
